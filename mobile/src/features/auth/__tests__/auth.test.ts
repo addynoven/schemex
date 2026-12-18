@@ -17,6 +17,9 @@ class MockMemoryStore implements KeyValueStore {
   }
 }
 
+// These talk to a live, seeded backend; run with RUN_LIVE_TESTS=1.
+const SKIP_LIVE = process.env.RUN_LIVE_TESTS ? false : 'needs RUN_LIVE_TESTS=1 (live backend)';
+
 describe('Auth Module Unit Tests (Email/Password & Google Auth)', () => {
   it('persists user session and clears on logout', () => {
     const memory = new MockMemoryStore();
@@ -89,7 +92,7 @@ describe('Auth Module Unit Tests (Email/Password & Google Auth)', () => {
     assert.strictEqual(isStrongPassword('12345'), false);
   });
 
-  it('syncUserToPostgres records social Google auth and returns synchronized citizen profile', async () => {
+  it('syncUserToPostgres records social Google auth and returns synchronized citizen profile', { skip: SKIP_LIVE }, async () => {
     const { authApi } = await import('../repositories/auth.api');
 
     const profile = await authApi.syncUserToPostgres({
@@ -106,7 +109,7 @@ describe('Auth Module Unit Tests (Email/Password & Google Auth)', () => {
     assert.ok(profile.id);
   });
 
-  it('syncUserToPostgres handles existing PostgreSQL user and restores their citizen state', async () => {
+  it('syncUserToPostgres handles existing PostgreSQL user and restores their citizen state', { skip: SKIP_LIVE }, async () => {
     const { authApi } = await import('../repositories/auth.api');
 
     // Ramesh exists in PostgreSQL (id: 5)

@@ -11,6 +11,9 @@ import { apiAdvisorRepository } from '../repositories/advisor.api';
 import { chatStorage } from '../storage/chat-storage';
 import type { ChatMessage, BackendChatMessageResponse } from '../models/advisor.model';
 
+// Needs live LLM keys / backend; run with RUN_LIVE_TESTS=1.
+const SKIP_LIVE = process.env.RUN_LIVE_TESTS ? false : 'needs RUN_LIVE_TESTS=1 (live LLM/backend)';
+
 test('Tool 1: executeSearchSchemesDirectory - filters strictly by state with zero leakage', () => {
   const db = getLocalDatabase();
   const res = executeSearchSchemesDirectory(db, {
@@ -70,7 +73,7 @@ test('Tool 3: executeGetSchemeDetails - fetches official required documents from
   assert.ok(res.documents.some((d) => d.name.includes('Marksheet') || d.name.includes('Income')));
 });
 
-test('Multi-Turn Conversation: Turn 1 (Goa Inquiry) -> Turn 2 (Follow-up) -> Turn 3 (History Hydration)', async () => {
+test('Multi-Turn Conversation: Turn 1 (Goa Inquiry) -> Turn 2 (Follow-up) -> Turn 3 (History Hydration)', { skip: SKIP_LIVE }, async () => {
   const db = getLocalDatabase();
   const sessionId = `test_multiturn_${Date.now()}`;
 
@@ -174,7 +177,7 @@ test('Multi-Turn Conversation: Turn 1 (Goa Inquiry) -> Turn 2 (Follow-up) -> Tur
   );
 });
 
-test('Casual Greetings & Out-of-Scope Queries - 0 schemes dumped', async () => {
+test('Casual Greetings & Out-of-Scope Queries - 0 schemes dumped', { skip: SKIP_LIVE }, async () => {
   const db = getLocalDatabase();
 
   // Greeting

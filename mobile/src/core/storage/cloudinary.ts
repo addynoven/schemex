@@ -7,7 +7,7 @@ export const CLOUDINARY_CLOUD_NAME =
 export const CLOUDINARY_API_KEY =
   process.env.EXPO_PUBLIC_CLOUDINARY_API_KEY || '818269883432412';
 export const CLOUDINARY_API_SECRET =
-  process.env.EXPO_PUBLIC_CLOUDINARY_API_SECRET || 'TWQzFg_c4N28mPs3g07qlC29HT8';
+  process.env.EXPO_PUBLIC_CLOUDINARY_API_SECRET || '';
 
 export interface CloudinaryOptimizeOptions {
   width?: number;

@@ -1,4 +1,5 @@
 import { config } from '../../../core/config/config';
+import { authFetch } from '../../../core/api/authFetch';
 import { chatStorage, type LocalChatMessage, type LocalChatSession } from '../storage/chat-storage';
 import { authStorage } from '../../auth/storage/auth.storage';
 import type { BackendChatSessionResponse } from '../models/advisor.model';
@@ -75,7 +76,7 @@ export class ChatSyncService {
           session_uid: s.session_uid,
         }));
 
-        const res = await fetch(`${baseUrl}/chat_sessions?on_conflict=session_uid`, {
+        const res = await authFetch(`${baseUrl}/chat_sessions?on_conflict=session_uid`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -133,7 +134,7 @@ export class ChatSyncService {
         }
 
         if (messagePayload.length > 0) {
-          const res = await fetch(`${baseUrl}/chat_messages`, {
+          const res = await authFetch(`${baseUrl}/chat_messages`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -150,7 +151,7 @@ export class ChatSyncService {
 
       // 3. Pull latest cloud sessions & messages from PostgreSQL to maintain cloud source-of-truth
       const pullUrl = `${baseUrl}/chat_sessions?user_id=eq.${userId}&select=id,user_id,title,language_code,created_at,updated_at,session_uid,chat_messages(id,session_id,sender,content,citations,created_at)&order=created_at.desc&limit=25`;
-      const pullRes = await fetch(pullUrl, {
+      const pullRes = await authFetch(pullUrl, {
         headers: { Accept: 'application/json' },
       });
 

@@ -8,6 +8,7 @@ import {
   signOut,
   reload,
 } from 'firebase/auth';
+import { authFetch } from '../../../core/api/authFetch';
 import { firebaseAuth } from '../../../core/api/firebase';
 import { config } from '../../../core/config/config';
 import { AppError } from '../../../core/errors/error-handler';
@@ -43,7 +44,7 @@ export class AuthApiRepository {
 
     try {
       // 1. Look up user by email in PostgreSQL
-      const lookupRes = await fetch(`${baseUrl}/users?email=eq.${encodeURIComponent(cleanEmail)}`, {
+      const lookupRes = await authFetch(`${baseUrl}/users?email=eq.${encodeURIComponent(cleanEmail)}`, {
         headers: { Accept: 'application/json' },
       });
 
@@ -60,7 +61,7 @@ export class AuthApiRepository {
         const citizenUid = `CIT-${Date.now().toString().slice(-6)}`;
         const userPhone = params.phone || `+9199${Date.now().toString().slice(-8)}`;
 
-        const createRes = await fetch(`${baseUrl}/users`, {
+        const createRes = await authFetch(`${baseUrl}/users`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -82,7 +83,7 @@ export class AuthApiRepository {
           pgUser = created[0];
 
           if (pgUser?.id) {
-            await fetch(`${baseUrl}/profiles`, {
+            await authFetch(`${baseUrl}/profiles`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -103,7 +104,7 @@ export class AuthApiRepository {
         }
       } else if (isVerified && !pgUser.is_verified) {
         // If verified now, update PostgreSQL
-        await fetch(`${baseUrl}/users?email=eq.${encodeURIComponent(cleanEmail)}`, {
+        await authFetch(`${baseUrl}/users?email=eq.${encodeURIComponent(cleanEmail)}`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
@@ -119,7 +120,7 @@ export class AuthApiRepository {
       let state = 'Maharashtra';
 
       if (pgUser?.id) {
-        const profRes = await fetch(`${baseUrl}/profiles?user_id=eq.${pgUser.id}`, {
+        const profRes = await authFetch(`${baseUrl}/profiles?user_id=eq.${pgUser.id}`, {
           headers: { Accept: 'application/json' },
         });
         if (profRes.ok) {
@@ -238,7 +239,7 @@ export class AuthApiRepository {
   async checkUserAuthProvider(email: string): Promise<string | null> {
     try {
       const baseUrl = config.apiUrl.replace(/\/+$/, '');
-      const res = await fetch(`${baseUrl}/users?email=eq.${encodeURIComponent(email.trim().toLowerCase())}`);
+      const res = await authFetch(`${baseUrl}/users?email=eq.${encodeURIComponent(email.trim().toLowerCase())}`);
       if (res.ok) {
         const rows = await res.json();
         if (rows && rows[0]?.auth_provider) {
@@ -332,7 +333,7 @@ export class AuthApiRepository {
       if (isVerified && fbUser.email) {
         // Update PostgreSQL
         const baseUrl = config.apiUrl.replace(/\/+$/, '');
-        await fetch(`${baseUrl}/users?email=eq.${encodeURIComponent(fbUser.email.toLowerCase())}`, {
+        await authFetch(`${baseUrl}/users?email=eq.${encodeURIComponent(fbUser.email.toLowerCase())}`, {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',

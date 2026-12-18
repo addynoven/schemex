@@ -3,8 +3,11 @@ import { configSchema, type AppConfig } from './config.schema';
 /**
  * Validated runtime configuration singleton.
  */
+// Live backend (Next.js route handlers on Vercel). Override with EXPO_PUBLIC_API_URL for local dev.
+const PRODUCTION_API_URL = 'https://web-omega-six-40.vercel.app/api';
+
 function loadConfig(): AppConfig {
-  let apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3001';
+  let apiUrl = process.env.EXPO_PUBLIC_API_URL || PRODUCTION_API_URL;
   if (typeof process !== 'undefined' && process.release?.name === 'node' && apiUrl.includes('10.0.2.2')) {
     apiUrl = apiUrl.replace('10.0.2.2', 'localhost');
   }
@@ -15,7 +18,7 @@ function loadConfig(): AppConfig {
     requestTimeoutMs: Number(process.env.EXPO_PUBLIC_TIMEOUT_MS) || 10000,
     cloudinaryCloudName: process.env.EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dzao8h1ay',
     cloudinaryApiKey: process.env.EXPO_PUBLIC_CLOUDINARY_API_KEY || '818269883432412',
-    cloudinaryApiSecret: process.env.EXPO_PUBLIC_CLOUDINARY_API_SECRET || 'TWQzFg_c4N28mPs3g07qlC29HT8',
+    cloudinaryApiSecret: process.env.EXPO_PUBLIC_CLOUDINARY_API_SECRET || '',
     firebase: {
       projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID || 'scheme-assistant-app',
       appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID || '1:520495266533:web:6dcd8c18d810f24fdcb20c',

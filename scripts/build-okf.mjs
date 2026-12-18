@@ -9,6 +9,8 @@ import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
+import { HISTORY } from "./lib/okf-history.mjs";
 import { slugify, toCsv, validateResource, ministryKey, parseCsv } from "./lib/okf.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,6 +30,8 @@ const RESOURCES = [
   { name: "benefits", path: "data/benefits.csv", title: "Official benefit text per scheme", fields: [
     ["id", "integer", { required: true, unique: true }], ["scheme_slug", "string", { required: true }], ["title", "string", { required: true }],
     ["benefit_type", "string"], ["details", "string"]], pk: "id", fk: "scheme_slug" },
+  { name: "source_manifest", path: "data/source_manifest.csv", title: "Provenance: official record id, URL and sha256 of the raw file each scheme was built from", fields: [
+    ["scheme_slug", "string", { required: true, unique: true }], ["source_id", "string"], ["source_url", "string", { required: true }], ["raw_sha256", "string"]], pk: "scheme_slug", fk: "scheme_slug" },
   { name: "ministries", path: "data/ministries.csv", title: "Ministries / departments with at least one active scheme", fields: [
     ["slug", "string", { required: true, unique: true }], ["name", "string", { required: true }], ["level", "string", { required: true, enum: ["central", "state"] }],
     ["schemes_count", "integer", { required: true }]], pk: "slug" },
@@ -48,7 +52,12 @@ if (check) {
     tables[r.name] = parseCsv(text).slice(1);
   }
   const slugs = new Set(tables.schemes.map((r) => r[1]));
-  for (const t of ["eligibility_rules", "benefits"]) for (const r of tables[t]) if (!slugs.has(r[1])) problems.push(`${t}: scheme_slug ${r[1]} not in schemes`);
+  for (const r of dp.resources) {
+    for (const fk of r.schema.foreignKeys ?? []) {
+      const k = r.schema.fields.findIndex((f) => f.name === fk.fields);
+      for (const row of tables[r.name]) if (!slugs.has(row[k])) problems.push(`${r.name}: ${fk.fields} ${row[k]} not in schemes`);
+    }
+  }
   const files = new Set();
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".md") && e.name !== "index.md" && files.add(e.name.slice(0, -3))));
   walk(path.join(K, "schemes"));
@@ -70,7 +79,7 @@ await c.connect();
 let schemes, rules, benefits;
 try {
   schemes = (await c.query(`SELECT id, slug, name, ministry, state, category, tags, description, application_url, source_url, eligibility_text, exclusions_text,
-      application_process, eligibility_parse_status, COALESCE(updated_at, created_at)::date::text AS last_verified_at FROM schemes WHERE status='active' ORDER BY id`)).rows;
+      application_process, source_id, eligibility_parse_status, COALESCE(updated_at, created_at)::date::text AS last_verified_at FROM schemes WHERE status='active' ORDER BY id`)).rows;
   rules = (await c.query(`SELECT r.id, s.slug AS scheme_slug, r.field_name, r.operator, r.rule_value, r.description, r.source, r.evidence
       FROM eligibility_rules r JOIN schemes s ON s.id = r.scheme_id WHERE s.status='active' AND r.source IN ('parsed','structured') ORDER BY r.id`)).rows;
   benefits = (await c.query(`SELECT b.id, s.slug AS scheme_slug, b.title, b.benefit_type, b.description AS details
@@ -108,7 +117,22 @@ const schemeRows = schemes.map((s) => ({
   source_url: s.source_url ?? "", description: s.description ?? "", eligibility_text: s.eligibility_text ?? "",
   eligibility_parse_status: s.eligibility_parse_status ?? "needs_manual_check", last_verified_at: s.last_verified_at,
 }));
-const tables = { schemes: schemeRows, eligibility_rules: rules.map((r) => ({ ...r, description: r.description ?? "", evidence: r.evidence ?? "" })), benefits: benefits.map((b) => ({ ...b, benefit_type: b.benefit_type ?? "", details: b.details ?? "" })), ministries };
+// provenance manifest: sha256 of the raw official file (if the raw dump is present on this machine)
+const rawDir = path.join(os.homedir(), "backups", "schemex", "myscheme-raw", "detail");
+const shaById = new Map();
+if (fs.existsSync(rawDir)) {
+  for (const f of fs.readdirSync(rawDir)) {
+    const b = fs.readFileSync(path.join(rawDir, f));
+    const id = /"_id":"([0-9a-f]+)"/.exec(b.toString("utf8", 0, 4000))?.[1];
+    if (id) shaById.set(id, crypto.createHash("sha256").update(b).digest("hex"));
+  }
+}
+const prevManifest = new Map();
+const prevFile = path.join(root, "knowledge", "data", "source_manifest.csv");
+if (!shaById.size && fs.existsSync(prevFile)) for (const r of parseCsv(fs.readFileSync(prevFile, "utf8")).slice(1)) prevManifest.set(r[0], r[3]);
+const manifest = schemes.filter((s) => s.source_url).map((s) => ({ scheme_slug: s.slug, source_id: s.source_id ?? "", source_url: s.source_url,
+  raw_sha256: (s.source_id && shaById.get(s.source_id)) || prevManifest.get(s.slug) || "" }));
+const tables = { source_manifest: manifest, schemes: schemeRows, eligibility_rules: rules.map((r) => ({ ...r, description: r.description ?? "", evidence: r.evidence ?? "" })), benefits: benefits.map((b) => ({ ...b, benefit_type: b.benefit_type ?? "", details: b.details ?? "" })), ministries };
 if (baseline) fs.writeFileSync(baselineFile, baseline);
 for (const r of RESOURCES) fs.writeFileSync(path.join(K, r.path), toCsv(r.schema.fields, tables[r.name]));
 
@@ -157,7 +181,7 @@ fs.writeFileSync(path.join(K, "documents", "README.md"), [
   "No document taxonomy is invented here; this folder stays empty until a real source exists.", ""].join("\n"));
 
 const stat = schemes.reduce((a, s) => ((a[s.eligibility_parse_status ?? "needs_manual_check"] = (a[s.eligibility_parse_status ?? "needs_manual_check"] ?? 0) + 1), a), {});
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString("sv-SE");
 const table = (m) => ["| Folder | Schemes |", "| :--- | ---: |", ...[...m.entries()].sort().map(([k, n]) => `| ${k} | ${n} |`)].join("\n");
 fs.writeFileSync(path.join(K, "index.md"), [
   "---", 'type: "index"', 'id: "okf-master-index"', `total_schemes: ${schemes.length}`, `total_central_categories: ${counts.central.size}`, `total_states: ${counts.states.size}`,
@@ -167,14 +191,15 @@ fs.writeFileSync(path.join(K, "index.md"), [
   "## Central schemes by category", table(counts.central), "", "## State / UT schemes", table(counts.states), ""].join("\n"));
 fs.writeFileSync(path.join(K, "_changelog.md"), [
   "---", 'type: "changelog"', 'id: "okf-changelog"', `last_revision: ${yaml(today)}`, "---", "", "# OKF change log", "",
-  `## ${today}`, `- Rebuilt from the real database by \`scripts/build-okf.mjs\`: ${schemes.length} active official schemes, ${rules.length} derived rules, ${benefits.length} benefits, ${ministries.length} ministries.`,
-  "- Removed the previous generated catalog (4,148 template schemes) and its invented document taxonomy.",
-  "- Added `eligibility_text`, `eligibility_parse_status`, rule `source` and `evidence`; dropped `required_documents` (not in the official source).", ""].join("\n"));
+  "Every data change, newest first (rendered from `scripts/lib/okf-history.mjs`; counts below are from the latest build).", "",
+  `## ${today} — build`, `- \`scripts/build-okf.mjs\`: ${schemes.length} active official schemes, ${rules.length} derived rules, ${benefits.length} benefits, ${ministries.length} ministries, ${manifest.length} provenance rows.`,
+  `- Eligibility parse status: ${["structured", "partial", "needs_manual_check"].map((k) => `${stat[k] ?? 0} ${k}`).join(", ")}.`, "",
+  ...HISTORY.flatMap((h) => [`## ${h.date} — ${h.title}`, ...h.lines.map((l) => `- ${l}`), ""])].join("\n"));
 
 const dp = {
   profile: "data-package", name: "india-welfare-schemes-okf", title: "Indian Government Welfare Schemes (official myscheme.gov.in records)",
   description: `${schemes.length} active central and state schemes with official eligibility text, benefit text, application process and deterministic structured eligibility rules.`,
-  version: "3.0.0", created: new Date().toISOString(), homepage: "https://github.com/addynoven/schemex",
+  version: "3.1.0", created: new Date().toISOString(), homepage: "https://github.com/addynoven/schemex",
   licenses: [{ name: "GODL-India", title: "Government Open Data License - India", path: "https://data.gov.in/government-open-data-license-india" }],
   sources: [{ title: "MyScheme.gov.in", path: "https://www.myscheme.gov.in" }], resources: RESOURCES,
 };
@@ -184,7 +209,7 @@ fs.writeFileSync(path.join(K, "README.md"), [
   `> Frictionless Data Package v2 · ${schemes.length} active schemes · built from official myscheme.gov.in records · license: GODL-India`, "",
   "```text", "knowledge/", "├── datapackage.json         # Frictionless descriptor (schemas, keys, licenses)", "├── index.md                 # counts by central category / state",
   "├── _changelog.md", "├── data/", `│   ├── schemes.csv          # ${schemes.length} rows, incl. official eligibility_text + parse status`, `│   ├── eligibility_rules.csv # ${rules.length} derived rules with evidence`,
-  `│   ├── benefits.csv         # ${benefits.length}`, `│   └── ministries.csv       # ${ministries.length}`, "├── schemes/central/<category>/<slug>.md and schemes/states/<state>/<slug>.md", "├── ministries/<slug>.md", "└── documents/README.md      # no document data exists in the source", "```", "",
+  `│   ├── benefits.csv         # ${benefits.length}`, `│   ├── source_manifest.csv  # provenance: official id, URL, raw sha256`, `│   └── ministries.csv       # ${ministries.length}`, "├── schemes/central/<category>/<slug>.md and schemes/states/<state>/<slug>.md", "├── ministries/<slug>.md", "└── documents/README.md      # no document data exists in the source", "```", "",
   "## Eligibility rules are derived, never guessed", "",
   "`eligibility_text` is the official text, untouched. `eligibility_rules.csv` holds rules extracted from it by a deterministic parser",
   "(`web/src/lib/eligibility-parser.ts`); every `parsed` rule carries the clause it came from in `evidence`; `structured` rules come from the scheme's",

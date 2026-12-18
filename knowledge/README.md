@@ -11,6 +11,7 @@ knowledge/
 │   ├── schemes.csv          # 4722 rows, incl. official eligibility_text + parse status
 │   ├── eligibility_rules.csv # 7012 derived rules with evidence
 │   ├── benefits.csv         # 4719
+│   ├── source_manifest.csv  # provenance: official id, URL, raw sha256
 │   └── ministries.csv       # 368
 ├── schemes/central/<category>/<slug>.md and schemes/states/<state>/<slug>.md
 ├── ministries/<slug>.md

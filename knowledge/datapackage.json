@@ -3,8 +3,8 @@
   "name": "india-welfare-schemes-okf",
   "title": "Indian Government Welfare Schemes (official myscheme.gov.in records)",
   "description": "4722 active central and state schemes with official eligibility text, benefit text, application process and deterministic structured eligibility rules.",
-  "version": "3.0.0",
-  "created": "2026-12-18T23:27:54.657Z",
+  "version": "3.1.0",
+  "created": "2026-12-18T23:44:15.165Z",
   "homepage": "https://github.com/addynoven/schemex",
   "licenses": [
     {
@@ -240,6 +240,52 @@
           }
         ],
         "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "scheme_slug",
+            "reference": {
+              "resource": "schemes",
+              "fields": "slug"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "source_manifest",
+      "path": "data/source_manifest.csv",
+      "profile": "tabular-data-resource",
+      "title": "Provenance: official record id, URL and sha256 of the raw file each scheme was built from",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "scheme_slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "raw_sha256",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "scheme_slug",
         "foreignKeys": [
           {
             "fields": "scheme_slug",

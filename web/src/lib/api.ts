@@ -16,6 +16,8 @@ export interface EligibilityRule {
   rule_value?: string;
   value?: string;
   description?: string | null;
+  source?: string | null;
+  evidence?: string | null;
 }
 
 export interface RequiredDocument {
@@ -49,6 +51,11 @@ export interface Scheme {
   launch_date?: string | null;
   created_at?: string;
   updated_at?: string;
+  eligibility_text?: string | null;
+  exclusions_text?: string | null;
+  application_process?: string | null;
+  source_url?: string | null;
+  eligibility_parse_status?: string | null;
   benefits: Benefit[];
   eligibility_rules: EligibilityRule[];
   required_documents: RequiredDocument[];
@@ -71,7 +78,7 @@ export interface SchemeExplanation {
   state?: string;
   ministry: string;
   description: string;
-  status: "eligible" | "nearly_eligible" | "ineligible";
+  status: "eligible" | "likely_eligible" | "nearly_eligible" | "needs_manual_check" | "ineligible";
   is_eligible: boolean;
   match_percentage: number;
   criteria_passed: number;
@@ -81,15 +88,21 @@ export interface SchemeExplanation {
   failed_criteria: CriterionVerdict[];
   benefits_summary: string[];
   application_url?: string | null;
+  parse_status?: string | null;
+  needs_manual_check?: boolean;
 }
 
 export interface EligibilityReport {
   total_evaluated: number;
   eligible_count: number;
+  likely_eligible_count?: number;
   nearly_eligible_count: number;
+  needs_manual_check_count?: number;
   ineligible_count: number;
   eligible_schemes: SchemeExplanation[];
+  likely_eligible_schemes?: SchemeExplanation[];
   nearly_eligible_schemes: SchemeExplanation[];
+  needs_manual_check_schemes?: SchemeExplanation[];
   ineligible_schemes: SchemeExplanation[];
 }
 

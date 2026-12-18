@@ -109,8 +109,11 @@ const AGE_BLOCK = /\b(experience|resid\w*|domicil\w*|stay|staying|lived|living|m
 
 function extractAge(c: string): Draft[] {
   if (THIRD_PARTY.test(c) || hasAlternation(c) || AGE_BLOCK.test(c)) return [];
-  const ageCtx = /\bage\b|aged|years old|years of age|senior citizens?|\byrs?\b|years/i.test(c);
-  if (!ageCtx) return [];
+  const strictCtx = /\bage\b|aged|years old|years of age|senior citizens?/i.test(c);
+  const isRange = new RegExp(`\\bbetween\\s+(?:the\\s+age\\s+of\\s+)?${NUM}\\s*(?:years?)?\\s*(?:and|to|-)\\s*${NUM}\\s*years`, "i").test(c);
+  const isBound = /\b(?:applicants?|beneficiar\w+|candidates?|persons?)\s+(?:should|must)\s+be\s+(?:at least\s+)?\d{1,3}\s*years?\s*(?:and|or)\s*(?:above|older|below|younger)/i.test(c);
+  if (!strictCtx && !isRange && !isBound) return [];
+  if (/\b(certificate|within|availed|graduation|death|ownership|enrol\w*|benefit|subsidy|loan|tenure|repay\w*|installments?)\b/i.test(c)) return [];
   if (/senior citizens?/i.test(c) && !/\d/.test(c) && !NEGATION.test(c)) return [{ field_name: "age", operator: "gte", rule_value: "60" }];
 
   let m = new RegExp(`(?:between|from)\\s+(?:the\\s+age\\s+of\\s+)?${NUM}\\s*(?:years?|yrs?)?\\s*(?:and|to|-|–)\\s*${NUM}\\s*(?:years?|yrs?)`, "i").exec(c)

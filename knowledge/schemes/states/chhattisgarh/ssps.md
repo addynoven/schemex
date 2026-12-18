@@ -45,7 +45,6 @@ Under this scheme, a monthly pension of ₹500/- is provided to Below Poverty Li
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Chhattisgarh` — Resident of Chhattisgarh
-- `age gte 18` — Age at least 18 years _(from: “Persons with disabilities who are 18 years or older and have a disability of 40% or above are eligible for the scheme”)_
 - `is_bpl eq true` — Must belong to a BPL household _(from: “The applicant's name should be included in the list of families living the Below Poverty Line”)_
 
 _The official text contains further conditions that are not listed here._

@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/sgpbj"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Pension"
@@ -39,8 +39,11 @@ The scheme "Scheme for Grant of Pension Benefits to Journalists" offers a monthl
 - The applicant should not be receiving pension/honoraria from the Central/State Government.
 - In the case of the death of the journalist, his/her spouse is eligible for 50%)of the pension.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Puducherry` — Resident of Puducherry
+- `age gte 58` — Age at least 58 years _(from: “The applicant should be 58 years or above in age at the time of application”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

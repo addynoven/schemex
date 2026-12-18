@@ -48,7 +48,6 @@ The scheme "Subsidy for the Purchase of Fiber-reinforced Plastic Cattamaran/ Val
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age lt 60` — Age under 60 years _(from: “The applicant must have been enrolled as a member of the Fishermen Co-operative Society and be above the age of 23 years and below 60 years”)_
 - `gender eq female` — Applicant must be female _(from: “In the case of women applicants, they should possess five years of fish trade experience issued by the Village Panchayat concerned”)_
 
 _The official text contains further conditions that are not listed here._

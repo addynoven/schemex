@@ -10,7 +10,7 @@ state: "Jammu and Kashmir"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/nfbsjak"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -37,11 +37,8 @@ A one-time financial assistance of ₹20,000/-.
    1. At the time of death, the deceased must have been between 18 and 59 years old.
    1. The application should be submitted within one year of the death of the primary breadwinner (husband, wife, or son).
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Jammu and Kashmir` — Resident of Jammu and Kashmir
-- `age between 18-59` — Age 18 to 59 years _(from: “At the time of death, the deceased must have been between 18 and 59 years old”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

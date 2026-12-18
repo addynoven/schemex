@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/aicte-spices"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Student"
@@ -55,10 +55,8 @@ events.
 (f) The academic background of the coordinator must be in conformity with the theme of the club.
 (g) Institute will be eligible to receive the grant under the SPICES scheme only once.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 5` — Age at least 5 years _(from: “(e) Institute should also identify a Co-coordinator who must be a faculty with at least 5 years of”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 Ex-students and ex-faculty members and other officials of the institute shall not be members of the club.

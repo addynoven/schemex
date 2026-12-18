@@ -50,7 +50,6 @@ The scheme aims to increase fish production through inland fisheries and provide
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Gujarat` — Resident of Gujarat
 - `gender eq female` — Applicant must be female _(from: “The applicant must be an Individual woman involved in inland fisheries activities”)_
-- `age gt 18` — Age over 18 years _(from: “The applicant must be above 18 years”)_
 
 _The official text contains further conditions that are not listed here._
 

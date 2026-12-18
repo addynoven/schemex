@@ -10,7 +10,7 @@ state: "Madhya Pradesh"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/cvsaakbamrsanklsay"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Empowerment"
@@ -36,11 +36,8 @@ The objective of the scheme is M.P. To assist multiple handicapped and mentally 
 - The applicant's name should be mentioned on the Samagra portal and verified on the Sparsh portal
 -  The applicant should have an age certificate for being above six years of age.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Madhya Pradesh` — Resident of Madhya Pradesh
-- `age gt 6` — Age over 6 years _(from: “The applicant should have an age certificate for being above six years of age”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline, Online

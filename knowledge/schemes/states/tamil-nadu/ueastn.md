@@ -56,7 +56,6 @@ In 2006, Tamil Nadu Government started Unemployment Assistance Scheme for the we
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
 - `annual_income lte 72000` — Annual income up to ₹72,000 _(from: “Family Annual Income should not be more than Rs. 72,000/- per annum”)_
-- `age gte 5` — Age at least 5 years _(from: “Should be registered in Employment Exchange for 5 years or more”)_
 - `is_differently_abled eq true` — Applicant must be a person with disability _(from: “Differently Abled Candidates”)_
 
 _The official text contains further conditions that are not listed here._

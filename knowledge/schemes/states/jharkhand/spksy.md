@@ -10,7 +10,7 @@ state: "Jharkhand"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/spksy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Samriddhi"
@@ -48,11 +48,8 @@ Under this scheme, girls/adolescent girls will be provided with the following fi
 
 4. The beneficiary should be between 18 and 19 years of age at the time of application for the last installment.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Jharkhand` — Resident of Jharkhand
-- `age between 18-19` — Age 18 to 19 years _(from: “The beneficiary should be between 18 and 19 years of age at the time of application for the last installment”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

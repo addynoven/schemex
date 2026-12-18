@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/labs-glwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Accident"
@@ -43,11 +43,8 @@ Under the scheme, financial assistance is provided to workers (Shramyogis) who b
 **Note 02:** The worker has to submit proof of payment of said amount by the organization.
 **Note 03:** The decision of the Welfare Commissioner will be final and the jurisdiction will be Ahmedabad.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 2` — Age at most 2 years _(from: “Note 01: Application must be made within 2 years of the accident”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

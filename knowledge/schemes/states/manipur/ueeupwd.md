@@ -41,6 +41,7 @@ An unemployment allowance of ₹400/- to ₹1,000/- per month will be provided b
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Manipur` — Resident of Manipur
 - `is_differently_abled eq true` — Applicant must be a person with disability _(from: “The applicant should be a Person with Disability”)_
+- `age between 18-48` — Age 18 to 48 years _(from: “The applicant should be in the age group of 18-48 years”)_
 - `annual_income lte 180000` — Annual income up to ₹1,80,000 _(from: “The annual family income of the applicant should not be more than ₹1,80,000/-”)_
 
 _The official text contains further conditions that are not listed here._

@@ -60,7 +60,6 @@ This programme is initiated by the Anusandhan National Research Foundation (ANRF
    1. Transfer of approved/sanctioned PM ECRG project to another institution will be considered only in the following cases: (i) From private/public/government institution to any other public/government institution (ii) General administrative transfers in government or public funded institutions. Change of institute will not be considered in any other cases.
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 2` — Age at most 2 years _(from: “The applicant is eligible to apply within two years of joining the institution”)_
 - `gender eq female` — Applicant must be female _(from: “The upper age limit is 42 years, with a relaxation of three years for SC/ST/OBC/Physically Challenged and women candidates”)_
 - `is_differently_abled eq true` — Applicant must be a person with disability _(from: “The upper age limit is 42 years, with a relaxation of three years for SC/ST/OBC/Physically Challenged and women candidates”)_
 

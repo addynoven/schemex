@@ -10,7 +10,7 @@ state: "Chhattisgarh"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/sgeds"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Agriculture"
@@ -40,11 +40,8 @@ The "State Goat Entrepreneurship Development Scheme", initiated by the Animal Hu
 1. The applicant should be the only person from a joint family applying for the grant.
 1. The applicant should be aware that a joint family receiving benefits under the scheme cannot reapply for the next five years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Chhattisgarh` — Resident of Chhattisgarh
-- `age gte 3` — Age at least 3 years _(from: “The applicant should be willing to sign a contract with the department to operate the unit for at least three years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

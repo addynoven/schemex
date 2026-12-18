@@ -10,7 +10,7 @@ state: "Tamil Nadu"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/peacedea"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Energy"
@@ -46,11 +46,8 @@ The "Detailed Energy Audit" component of this scheme is introduced to identify t
 
 The expenditure incurred towards professional charges of conducting an Energy Audit alone is eligible.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
-- `age gte 3` — Age at least 3 years _(from: “There should be a gap of a minimum of three years between the previous energy audit and the subsequent energy audit i.e. present energy audit”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

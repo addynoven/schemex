@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Women & Child"
 official_source: "https://www.myscheme.gov.in/schemes/pmrbp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Bal Puraskar"
@@ -44,10 +44,8 @@ The Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) is organized to celebrate the 
   - Social Service.
   - Sports.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 2` — Age at most 2 years _(from: “The act/incident/achievement should have been within 2 years of the last date of receipt of application/nomination for the year of consideration”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

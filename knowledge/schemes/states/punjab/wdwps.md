@@ -46,7 +46,6 @@ Amount : ₹ 1,500/- per month
 - `state eq Punjab` — Resident of Punjab
 - `annual_income lte 60000` — Annual income up to ₹60,000 _(from: “The Annual Income of Beneficiary should not be more than Rs. 60,000/-per year”)_
 - `marital_status eq widowed` — Marital status: widowed _(from: “Widow Women”)_
-- `age gt 30` — Age over 30 years _(from: “Unmarried Women: Above 30 Years”)_
 
 _The official text contains further conditions that are not listed here._
 

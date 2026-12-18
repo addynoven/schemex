@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/rpsy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -40,10 +40,8 @@ This scheme is being executed for the family members who are unable to make thei
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lt 60` — Age under 60 years _(from: “The deceased earning member should be above 18 years and below 60 years of age at the time of death”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

@@ -46,7 +46,6 @@ The scheme aims to support eligible NCC cadets through financial incentives to e
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Uttarakhand` — Resident of Uttarakhand
-- `age gte 2` — Age at least 2 years _(from: “The applicant must have completed two years of NCC training”)_
 - `is_student eq true` — Applicant must be a student _(from: “The applicant must be currently pursuing higher education”)_
 
 _The official text contains further conditions that are not listed here._

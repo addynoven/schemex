@@ -10,7 +10,7 @@ state: "Goa"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/aas"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "House"
@@ -50,11 +50,8 @@ The beneficiary shall be insured for life and property with the Insurance Agency
 1. In case the house is owned jointly and there are different family units in the same house residing separately, each such unit will be eligible for financial support.
 1. The age of the applicant should not be more than 55 years as of the date of the loan application. However, the age of the applicant is relaxed up to 58 years in case the applicant is an employee of the State/ Central Government/ Government Corporation/ Board or aided Institute.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age lte 55` — Age at most 55 years _(from: “The age of the applicant should not be more than 55 years as of the date of the loan application”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

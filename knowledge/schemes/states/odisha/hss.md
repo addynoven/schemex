@@ -43,7 +43,6 @@ NOTE 2: Weavers’ Service Centre (WSC) shall act as the lead agency in the purc
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Odisha` — Resident of Odisha
 - `occupation eq artisan` — Occupation: artisan _(from: “The applicant should be a Handloom Weaver”)_
-- `age lt 2` — Age under 2 years _(from: “The applicant should have undergone training in weaving in the last 2 years under various government programmes, including Block Level Clusters”)_
 
 _The official text contains further conditions that are not listed here._
 

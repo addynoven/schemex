@@ -10,7 +10,7 @@ state: "Madhya Pradesh"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/nfasmp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Below Poverty Line"
@@ -36,11 +36,8 @@ A one-time financial assistance of ₹20,000/-.
    1. The family of the deceased should be living Below the Poverty Line (BPL).
    1. At the time of death, the deceased should have been between 18 and 60 years old.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Madhya Pradesh` — Resident of Madhya Pradesh
-- `age between 18-60` — Age 18 to 60 years _(from: “At the time of death, the deceased should have been between 18 and 60 years old”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

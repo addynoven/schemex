@@ -44,7 +44,6 @@ Distribution of free house sites to Scheduled Caste/Other Economically Backward 
 - `state eq Puducherry` — Resident of Puducherry
 - `annual_income lte 24000` — Annual income up to ₹24,000 _(from: “The annual family income should not exceed ₹24,000”)_
 - `age gte 18` — Age at least 18 years _(from: “The applicant should have attained the age of 18 years”)_
-- `age lte 2` — Age at most 2 years _(from: “The applicant should have a bonafide intention to construct a house within 2 years”)_
 
 _The official text contains further conditions that are not listed here._
 

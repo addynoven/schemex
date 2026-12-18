@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/ddtmcp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Design"
@@ -45,11 +45,8 @@ This scheme aims to enhance the skills of craftspersons in moulding and designin
 - The applicant should be from Puducherry.
 - The applicant should be carrying out the activity in their respective crafts for at least three years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age gte 3` — Age at least 3 years _(from: “The applicant should be carrying out the activity in their respective crafts for at least three years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

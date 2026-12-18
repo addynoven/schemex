@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/igstcif-pdif"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "IGSTC"
@@ -57,10 +57,8 @@ This programme is aimed at encouraging Postdoctoral researchers/fresh PhDs in S&
 **Note 10:** Within 4 weeks of completion of the Fellowship, the awardee must submit a detailed Fellowship completion report endorsed by the host mentor in the prescribed format along with representative photos to IGSTC.
 **Note 11:** The awardee must recognize and acknowledge IGSTC Industrial Fellowship in all online/print documents, communication, reports, publications, PhD thesis, etc. on work resulting from the Fellowship.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 3` — Age at most 3 years _(from: “Postdoctoral researchers/fresh PhDs who have been awarded their PhD degree in science/engineering within 3 years of the application deadline by any Indian insti”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

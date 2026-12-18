@@ -10,7 +10,7 @@ state: "Haryana"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/sic"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Renewable Energy"
@@ -39,11 +39,8 @@ The "Solar Inverter Charger" by the Renewable Energy Department, Government of H
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Haryana` — Resident of Haryana
-- `age lt 5` — Age under 5 years _(from: “Applicants who have not installed Solar Inverter Charger in past 5 years under the Department Scheme”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 - The applicant should not have installed a Solar Inverter Charger in the past 5 years under the Department Scheme.

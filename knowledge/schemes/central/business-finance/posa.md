@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/posa"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Post Office"
@@ -59,10 +59,8 @@ The objective of the Post Office Savings Account (SB) scheme is to encourage peo
 **Note:** Upon reaching the age of 18 years, account holders must submit a new Account Opening Form (AOF) and fresh KYC documents at their Post Office to convert their minor account into an adult account.
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 10` — Age at least 10 years _(from: “The applicant can be a minor above 10 years who can open and operate the account”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

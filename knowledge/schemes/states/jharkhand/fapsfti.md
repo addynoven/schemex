@@ -10,7 +10,7 @@ state: "Jharkhand"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/fapsfti"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -46,11 +46,8 @@ The "Financial Assistance for Private Self-Financed Technical Institutions" sche
 1. The institution should have AICTE approval and affiliation with the State Board of Technical Education, Jharkhand or a recognized university.
 1. The institution must comply with AICTE norms, including having qualified faculty and proper infrastructure.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Jharkhand` — Resident of Jharkhand
-- `age gte 5` — Age at least 5 years _(from: “The institution should have been operational for at least 5 years with audited financial statements”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

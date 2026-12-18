@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/itiscbic"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Student"
@@ -52,10 +52,8 @@ The "Indirect Tax Internship Scheme" by CBIC takes Law Students/ Graduates as In
 
 Preference shall be given to students/graduates of reputed institutions.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 2` — Age at most 2 years _(from: “Law graduates who have completed a 3-year LLB course/5-year integrated LLB course for not more than two years”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 The selected candidates who failed to join on the date of joining may be debarred for a period of six months.

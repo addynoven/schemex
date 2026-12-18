@@ -43,7 +43,6 @@ The scheme “Jeevanam Self-Employment Scheme to Dependents of Crime Victims” 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Kerala` — Resident of Kerala
 - `annual_income lte 100000` — Annual income up to ₹1,00,000 _(from: “The annual income of the family should not exceed ₹1,00,000/-”)_
-- `age lte 5` — Age at most 5 years _(from: “The applicant should have applied within 5 years of the crime”)_
 
 _The official text contains further conditions that are not listed here._
 

@@ -41,7 +41,6 @@ The scheme aims to provide financial assistance of ₹20,000/- as a one-time lum
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Delhi` — Resident of Delhi
-- `age lt 60` — Age under 60 years _(from: “The deceased primary breadwinner must have been more than 18 years of age and less than 60 years of age at the time of death”)_
 - `annual_income lte 100000` — Annual income up to ₹1,00,000 _(from: “The applicant's family income from all sources must not exceed ₹1,00,000/- per annum”)_
 
 _The official text contains further conditions that are not listed here._

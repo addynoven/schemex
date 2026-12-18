@@ -10,7 +10,7 @@ state: "Himachal Pradesh"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/hkpy"
 official_portal: "https://hpahdbt.hp.gov.in/Home/Him_Kukkut_Palan_Yojna"
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Farmer"
@@ -43,11 +43,8 @@ The scheme “Him Kukkut Palan Yojna” was launched by the Department of Animal
    1. The beneficiary has to provide the certified/authenticated copy of documents establishing ownership/ possession of land on which the shed is constructed/to be constructed.
    1. In order to avail subsidy for construction of shed & store, the beneficiary has to submit the completion certificate duly verified by the officer of the rank of the Junior Engineer or above concerned Block/HPPWD sub-division.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Himachal Pradesh` — Resident of Himachal Pradesh
-- `age gt 2` — Age over 2 years _(from: “The poultry breeders who have been assisted earlier (more than two years) under different commercial broiler scheme run by the department may also apply for ben”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

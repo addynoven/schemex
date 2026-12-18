@@ -46,7 +46,6 @@ To facilitate the re-entry of women having a career break to Science research, t
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Kerala` — Resident of Kerala
 - `gender eq female` — Applicant must be female _(from: “Only women candidates are eligible to apply”)_
-- `age gte 4` — Age at least 4 years _(from: “Applicant should not have completed 4 years as on the date of Ph.D registration”)_
 
 _The official text contains further conditions that are not listed here._
 

@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/pknsjbf"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Journalist"
@@ -53,11 +53,8 @@ _*All disbursements are made through cheques._
 - The applicant should be registered with the Department of Information and Publicity, Government of Goa, and renew registration by June 30th every year.
 - The applicant should not be engaged in any other profession.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 3` — Age at least 3 years _(from: “The applicant should be working in a newspaper establishment in Goa for at least three years continuously”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 Journalists who have availed benefits under other government schemes (e.g., Kanyadan Scheme, Mediclaim, CMRY, Disaster Management Scheme) for the same purpose are ineligible.

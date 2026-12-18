@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/facttdpss"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Theatre"
@@ -52,11 +52,8 @@ _*Work on the stage set must commence only after receiving written approval from
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 5` — Age at least 5 years _(from: “The applicant must have been on the commercial tiatr stage for at least five years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 The beneficiary will not be entitled to avail the benefit again under this scheme for the next five years from the date of receiving the financial assistance.

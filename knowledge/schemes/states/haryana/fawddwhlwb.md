@@ -10,7 +10,7 @@ state: "Haryana"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/fawddwhlwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Widow"
@@ -38,11 +38,8 @@ Under this scheme, financial assistance of ₹2,00,000/- is given to the widow o
    1. There is no fixed service period requirement for the worker.
    1. The application should be submitted within two years from the date of death of the worker.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Haryana` — Resident of Haryana
-- `age lte 2` — Age at most 2 years _(from: “The application should be submitted within two years from the date of death of the worker”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

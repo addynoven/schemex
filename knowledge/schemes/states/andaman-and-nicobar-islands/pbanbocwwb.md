@@ -10,7 +10,7 @@ state: "Andaman and Nicobar Islands"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/pbanbocwwb"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Pension"
@@ -36,8 +36,11 @@ Under this scheme, pension shall be provided to the Building and Other Construct
    1. The registered construction worker, who has completed 55 years of age, is eligible to apply under the scheme.
    1. The beneficiary must have made regular contributions to the welfare fund for at least 5 years.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Andaman and Nicobar Islands` — Resident of Andaman and Nicobar Islands
+- `age gte 55` — Age at least 55 years _(from: “The registered construction worker, who has completed 55 years of age, is eligible to apply under the scheme”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online, Offline

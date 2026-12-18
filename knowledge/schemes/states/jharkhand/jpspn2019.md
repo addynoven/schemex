@@ -10,7 +10,7 @@ state: "Jharkhand"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/jpspn2019"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Pension"
@@ -45,11 +45,8 @@ NOTE: Pension payments are made directly to beneficiaries' bank accounts through
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Jharkhand` — Resident of Jharkhand
-- `age gt 2` — Age over 2 years _(from: “The applicant must not have any criminal convictions leading to imprisonment of more than two years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

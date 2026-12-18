@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/kgp-goa"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Award"
@@ -37,11 +37,8 @@ tags:
 1. The applicant should have given a substantial contribution in his/her respective field of art.
 1. The applicant should have contributed in his/her respective field of art in Goa for a minimum of 10 years out of his/her entire career as a practising artist.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 10` — Age at least 10 years _(from: “The applicant should have contributed in his/her respective field of art in Goa for a minimum of 10 years out of his/her entire career as a practising artist”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 1. The recipient of the State Cultural Award shall not be eligible.

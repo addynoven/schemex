@@ -43,7 +43,6 @@ This Scheme seeks to give assistance to young artistes of outstanding promise fo
    1. The candidate's age should not be less than 18 years and not more than 25 years as of 1st April of the year in which the application is being made. Age relaxation is not permissible.
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 5` — Age at least 5 years _(from: “The candidate should have undergone a minimum of 5 years of training with their Guru/Institutes”)_
 - `age lt 18` — Age under 18 years _(from: “The candidate's age should not be less than 18 years and not more than 25 years as of 1st April of the year in which the application is being made”)_
 
 _The official text contains further conditions that are not listed here._

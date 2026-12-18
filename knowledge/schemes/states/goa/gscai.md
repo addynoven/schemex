@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/gscai"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Culture"
@@ -44,11 +44,8 @@ A Memento and a Financial Purse to the extent of **₹ 3,00,000.**
 
 Preference will be given to the institutions involved in Cultural Education i.e. imparting Training in Music, Dance, Drama, Fine Arts etc.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 15` — Age at least 15 years _(from: “The institution should have completed 15 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

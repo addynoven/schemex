@@ -10,7 +10,7 @@ state: "Tamil Nadu"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/soefatfatftpomic"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Artist"
@@ -36,11 +36,8 @@ For Troupes, financial Assistance of ₹6,000/-.
 - The applicant should be continuously performing in the programs.
 - The applicant should have performed in the programs for more than three years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
-- `age gte 3` — Age at least 3 years _(from: “The applicant should have performed in the programs for more than three years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

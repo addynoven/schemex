@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/pmjdy"
 official_portal: "https://www.pmjdy.gov.in/"
-eligibility_parse_status: "structured"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Jan Dhan"
@@ -42,8 +42,8 @@ BCs/Bank Mitras are retail agents engaged by banks for providing banking service
 1. The applicant should be an Indian National.
 1. If minors above ten years apply, they will require support from their legal guardians for administering their PMJDY account.
 
-## 4. Machine-checkable criteria (derived, status: `structured`)
-- `age gt 10` — Age over 10 years _(from: “If minors above ten years apply, they will require support from their legal guardians for administering their PMJDY account”)_
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

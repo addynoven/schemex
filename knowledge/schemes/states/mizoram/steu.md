@@ -40,7 +40,6 @@ Under this scheme, provides a stipend of ₹650 per month to assist 25 educated 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Mizoram` — Resident of Mizoram
 - `is_differently_abled eq true` — Applicant must be a person with disability _(from: “The applicant should be a disabled person”)_
-- `age gte 3` — Age at least 3 years _(from: “The applicant should be an educated unemployed registered with an Employment Exchange for at least three years”)_
 - `is_bpl eq true` — Must belong to a BPL household _(from: “The applicant should be from the Below Poverty Line (BPL) family”)_
 
 _The official text contains further conditions that are not listed here._

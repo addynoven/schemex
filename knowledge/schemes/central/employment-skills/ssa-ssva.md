@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/ssa-ssva"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Award"
@@ -46,10 +46,8 @@ This scheme aims to recognize outstanding maritime contributions by providing to
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 5` — Age at least 5 years _(from: “The applicant should have at least 5 years of outstanding contributions”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

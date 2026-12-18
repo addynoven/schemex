@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/gfaprp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Reporter"
@@ -37,11 +37,8 @@ The scheme "Grant of Financial Assistance to the Press Reporters of Puducherry" 
 - The Newspaper/Magazine should be duly registered with the "Registrar of Newspapers, Government of India, New Delhi".
 - The Newspaper/Magazine should be registered continuously for not less than 10 years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age lt 10` — Age under 10 years _(from: “The Newspaper/Magazine should be registered continuously for not less than 10 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

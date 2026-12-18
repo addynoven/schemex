@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/gsca"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Artist"
@@ -64,8 +64,11 @@ On or before April 30.
 1. The applicant should have contributed in his/her respective field of art in Goa for a minimum of 10 years out of his/her entire career as a practising artist.
 1. No award will be presented posthumously. However, during the selection process if the death of any artist occurs after the recommendation of his name then Task Force The committee may consider his name for the award, in such circumstances award will be presented posthumously.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Goa` — Resident of Goa
+- `age gte 60` — Age at least 60 years _(from: “The applicant should have completed 60 years of age”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 1. No assistance shall be paid to the dependent after the death of the artist.

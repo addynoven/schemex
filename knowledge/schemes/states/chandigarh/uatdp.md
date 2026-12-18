@@ -37,6 +37,7 @@ The Unemployment Allowance To Disabled Person scheme provides financial support 
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Chandigarh` — Resident of Chandigarh
+- `age between 18-30` — Age 18 to 30 years _(from: “The applicant's age should be between 18-30 years”)_
 - `annual_income lte 150000` — Annual income up to ₹1,50,000 _(from: “The applicant's total family income of parents should not exceed ₹ 1,50,000/- per annum”)_
 
 _The official text contains further conditions that are not listed here._

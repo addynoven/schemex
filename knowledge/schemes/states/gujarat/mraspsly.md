@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/mraspsly"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Group Marriage"
@@ -44,11 +44,8 @@ Under the scheme, incentives are provided to couples who participate in group ma
    1. The organization/institution organizing the group wedding has to apply to the concerned authority within two years from the date of marriage.
    1. The bride must produce a certified copy of the caste certificate obtained from the competent authority of the bride.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 2` — Age at most 2 years _(from: “Applications for assistance must be made within two years of the marriage”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

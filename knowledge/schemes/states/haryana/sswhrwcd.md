@@ -52,7 +52,6 @@ The scheme aims to provide financial assistance to Haryana Domiciled Widow, Divo
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Haryana` — Resident of Haryana
 - `annual_income lte 300000` — Annual income up to ₹3,00,000 _(from: “The applicant's annual income should not exceed ₹3,00,000/- per annum”)_
-- `age between 18-55` — Age 18 to 55 years _(from: “The age of the prospective beneficiary should be between 18 and 55 years at the time of applying for the loan”)_
 
 _The official text contains further conditions that are not listed here._
 

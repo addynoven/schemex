@@ -10,7 +10,7 @@ state: "Meghalaya"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/ltmbocwwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Loan"
@@ -45,11 +45,8 @@ Under the scheme, a one-time grant will be granted to all members of the fund fo
 **Note 04:** A beneficiary is prohibited from selling the tools purchased and shall not be entitled to a second grant.
 **Note 05:** The loan amount shall be recovered in not more than sixty installments.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Meghalaya` — Resident of Meghalaya
-- `age gte 55` — Age at least 55 years _(from: “The beneficiary should have completed 55 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online, Offline

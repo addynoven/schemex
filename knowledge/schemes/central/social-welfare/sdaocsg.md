@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/sdaocsg"
 official_portal: "https://dbtyas-sports.gov.in/"
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Award"
@@ -66,10 +66,8 @@ The award for Outstanding Coaches in Sports & Games is a prestigious national sp
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 20` — Age at least 20 years _(from: “The applicant must have contributed to coaching and athlete development for 20 years or more”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 1. The applicant is a recipient of the Arjuna Award (Lifetime) (earlier known as Dhyan Chand Award).

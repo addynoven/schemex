@@ -10,7 +10,7 @@ state: "Tamil Nadu"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/peaceifiear"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Energy"
@@ -54,11 +54,8 @@ The subsidy will be released to the MSME after the implementation of the recomme
 - Cost of replacement of equipment for energy conservation/ cost of machinery/accessories newly purchased & installed for the purpose.
 - Cost of modification/ alteration made in the existing machinery/equipment/retrofit equipment for energy conservation.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
-- `age gte 3` — Age at least 3 years _(from: “There should be a gap of a minimum of three years between the previous energy audit and the subsequent energy audit i.e. present energy audit”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 - All Micro, Small, and Medium service Enterprises.

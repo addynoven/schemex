@@ -39,7 +39,6 @@ This scheme provides financial assistance to unemployed Adi Dravidar and Tribal 
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
-- `age lte 5` — Age at most 5 years _(from: “The beneficiary should have registered their name as a lawyer within 5 years”)_
 - `annual_income lte 100000` — Annual income up to ₹1,00,000 _(from: “Beneficiary’s annual family income should not exceed ₹1,00,000/-”)_
 
 _The official text contains further conditions that are not listed here._

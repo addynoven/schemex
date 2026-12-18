@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/ics-cbfte"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "International"
@@ -38,10 +38,8 @@ Registration-cum-Membership Certificate (RCMC) charges/fee paid by the first-tim
 1. The Micro and Small Enterprises with valid Udyam Registration are eligible to apply under the scheme.
    1. To claim the benefits under the scheme, the applicant's Importer Exporter Code (IEC) must not be older than 3 years on the date of export shipment.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 3` — Age at most 3 years _(from: “To claim the benefits under the scheme, the applicant's Importer Exporter Code (IEC) must not be older than 3 years on the date of export shipment”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

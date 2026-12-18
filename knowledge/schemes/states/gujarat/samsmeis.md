@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/samsmeis"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Business"
@@ -40,11 +40,8 @@ The scheme "Scheme for Assistance to Micro, Small and Medium Enterprises (MSME)"
    1. The enterprise must comply with pollution control measures.
    1. Only one type of investment (Forward Integration, Backward Integration, Diversification, or Expansion) will be eligible for subsidy.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age gte 7` — Age at least 7 years _(from: “The enterprise must remain operational for at least 7 years post-subsidy approval”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

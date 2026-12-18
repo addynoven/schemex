@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/dpgsssscl"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Stipend"
@@ -49,12 +49,8 @@ The stipend is given to law graduates for training in practice through senior la
 **Note 05:** Trainee junior advocates will have to submit a certificate of training to the senior advocate every month.
 **Note 06:** At least 15% of applicants must be from the most marginalized of the scheduled castes.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 2` — Age at most 2 years _(from: “Note 01: Application has to be made within two years of registration in Gujarat Bar Council”)_
-- `age gte 10` — Age at least 10 years _(from: “Note 02: A senior lawyer should have been practicing for at least 10 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online, Offline

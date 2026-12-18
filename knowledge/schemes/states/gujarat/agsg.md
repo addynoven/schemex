@@ -52,7 +52,6 @@ Under this scheme, junior lawyers receive stipends up to ₹10,000 per month and
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Gujarat` — Resident of Gujarat
 - `caste_category eq st` — Category: ST _(from: “The applicant should be a Scheduled Tribe (ST) youth”)_
-- `age lte 2` — Age at most 2 years _(from: “The applicant should have obtained a charter within two years of graduation”)_
 
 _The official text contains further conditions that are not listed here._
 

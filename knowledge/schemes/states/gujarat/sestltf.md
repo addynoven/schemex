@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/sestltf"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Business"
@@ -50,8 +50,11 @@ tags:
   - Only 1 person from a family can avail of the scheme benefits.
   - A maximum of 5 beneficiaries per village will be selected.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Gujarat` — Resident of Gujarat
+- `age between 18-50` — Age 18 to 50 years _(from: “The applicant's age should be between 18 years and 50 years”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

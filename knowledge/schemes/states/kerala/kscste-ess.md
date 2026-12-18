@@ -10,7 +10,7 @@ state: "Kerala"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/kscste-ess"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Emeritus"
@@ -42,11 +42,8 @@ Selected candidates are eligible for:
    1. Those who have availed Emeritus Scientist Fellowship earlier (from KSCSTE or elsewhere) are not eligible to apply.
    1. The Research Centre selected for the proposed work should be the R&D Centres of KSCSTE.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Kerala` — Resident of Kerala
-- `age lte 5` — Age at most 5 years _(from: “Candidate should apply within 5 years of superannuation”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

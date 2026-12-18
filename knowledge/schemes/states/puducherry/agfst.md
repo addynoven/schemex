@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/agfst"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Tubewell"
@@ -39,11 +39,8 @@ tags:
 - The casing pipes should have a BIS certificate and should have been purchased from an authorized dealer/ M/s.PASIC Ltd.
 - The applicant should not convert the lands for a minimum period of 10 years from the date of construction of the tubewell/filter point to any purpose other than agriculture and should execute a bond accordingly.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age gte 2` — Age at least 2 years _(from: “The applicant should have ownership of the land for at least 2 years and a clear ownership title deed in his/her name”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline, Online

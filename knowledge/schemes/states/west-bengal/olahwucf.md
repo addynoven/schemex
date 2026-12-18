@@ -46,7 +46,6 @@ The “Old Age Pension To Handloom Weavers” scheme implemented by the MSME and
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq West Bengal` — Resident of West Bengal
 - `age gte 60` — Age at least 60 years _(from: “The age of the applicant should be 60 years or above”)_
-- `age lt 10` — Age under 10 years _(from: “The applicant should have worked for at least 10 years under the cooperative society on the date of making the application”)_
 
 _The official text contains further conditions that are not listed here._
 

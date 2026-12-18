@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/pmajay-ag"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Village"
@@ -72,10 +72,8 @@ Villages will be selected in descending order of their Scheduled Caste populatio
 Villages having less than or equal to 40% Scheduled Caste population but overall high number of persons belonging to Scheduled Castes shall be taken up after covering eligible villages with more than 40% Scheduled Caste population.
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 2` — Age at most 2 years _(from: “The village should commit to utilize Gap-filling funds within 2 years from date of release”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 - Villages not meeting minimum Scheduled Caste population criteria of 40% or total population criteria of 500 are not eligible.

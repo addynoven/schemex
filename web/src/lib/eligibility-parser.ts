@@ -58,15 +58,17 @@ export function cleanClause(raw: string): string {
 const HEADING = /^(?:for|in case of|category|scheme|component|eligibility|conditions?|note|notes?)\b.*:\s*$|^.{0,80}:\s*$/i;
 
 /** Split official text into candidate clauses. Headings are returned separately. */
-export function splitClauses(text: string): { clauses: string[]; headings: string[] } {
+export function splitClauses(text: string): { clauses: string[]; headings: string[]; headingAt: number[] } {
   const clauses: string[] = [];
   const headings: string[] = [];
+  const headingAt: number[] = [];
   for (const line of text.replace(/\r/g, "").split("\n")) {
     const c = cleanClause(line.replace(/^[\s>]*[•o\-*]\s+/, "").replace(/^\s*>\s*/, ""));
     if (c.length < 4) continue;
     if (/^[\W_]*$/.test(c)) continue;
     if (HEADING.test(c) && c.length < 90) {
       headings.push(c);
+      headingAt.push(clauses.length);
       continue;
     }
     // sentences within a line
@@ -75,7 +77,7 @@ export function splitClauses(text: string): { clauses: string[]; headings: strin
       if (t.length >= 4) clauses.push(t);
     }
   }
-  return { clauses, headings };
+  return { clauses, headings, headingAt };
 }
 
 const THIRD_PARTY =
@@ -103,7 +105,7 @@ export function parseAmounts(clause: string): number[] {
 }
 
 const NUM = "(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|twenty[- ]?one|twenty[- ]?five|thirty|thirty[- ]?five|forty|forty[- ]?five|fifty|sixty|seventy)";
-const AGE_BLOCK = /\b(experience|resid\w*|domicil\w*|stay|staying|lived|living|membership|member for|since|registered for|period|duration|vintage|operation|existence|incorporat\w*|business|service of|contribution|practice|working for|employed for|of marriage|after marriage|validity|tenure|lock-?in|maturity)\b/i;
+const AGE_BLOCK = /\b(experience|resid\w*|domicil\w*|stay|staying|lived|living|membership|member for|since|registered for|period|duration|vintage|operation|existence|incorporat\w*|business|service of|contribution|practice|working for|employed for|of marriage|after marriage|validity|tenure|lock-?in|maturity|service|left|remaining|ahead|retire\w*)\b/i;
 
 function extractAge(c: string): Draft[] {
   if (THIRD_PARTY.test(c) || hasAlternation(c) || AGE_BLOCK.test(c)) return [];
@@ -281,13 +283,20 @@ export function parseEligibility(text: string | null | undefined, opts: { state?
 
   const lines = raw.split("\n").map((l) => l.trim());
   if (lines.some((l) => /^[\W_]*(?:or|and\/or)[\W_]*$/i.test(l))) return empty("alternative_tracks");
-  const { clauses, headings } = splitClauses(raw);
+  const { clauses, headings, headingAt } = splitClauses(raw);
   if (!clauses.length) return empty("no_clauses", 0);
-  if (headings.length >= 2) return empty("multiple_sections", clauses.length);
+  const altHeading = headings.findIndex((h) => /\b(?:any|at least)\s+one\s+of\s+the\s+following|\bany\s+of\s+the\s+following|\bone\s+of\s+the\s+following|\bfollowing\s+categories/i.test(h));
+  const headingsForSections = altHeading >= 0 ? headings.length - 1 : headings.length;
+  if (headingsForSections >= 2) return empty("multiple_sections", clauses.length);
 
   const drafts: Array<{ d: Draft; clause: string }> = [];
   const covered = new Set<string>();
-  for (const clause of clauses) {
+  // "...any one of the following" introduces alternative categories: clauses from there on are not conjunctive.
+  const ALT_MARKER = /\b(?:any|at least)\s+one\s+of\s+the\s+following|\bany\s+of\s+the\s+following|\beither\s+of\s+the\s+following|\bfollowing\s+categories|\bone\s+of\s+the\s+following/i;
+  const altClause = clauses.findIndex((cl) => ALT_MARKER.test(cl));
+  const altAt = altHeading >= 0 ? (altClause >= 0 ? Math.min(altClause, headingAt[altHeading]) : headingAt[altHeading]) : altClause;
+  for (const [i, clause] of clauses.entries()) {
+    if ((altAt >= 0 && i >= altAt) || /\b(?:not|never)\s+(?:be\s+)?(?:eligible|entitled|allowed)\b|\bineligible\b|\bexcluded\b/i.test(clause)) continue;
     let hit = false;
     for (const ex of EXTRACTORS) for (const d of ex(clause)) { drafts.push({ d, clause }); hit = true; }
     if (hit || isBoilerplate(clause)) covered.add(clause);
@@ -302,7 +311,9 @@ export function parseEligibility(text: string | null | undefined, opts: { state?
   const conflicted = new Set<string>();
   const ageFields = drafts.filter(({ d }) => d.field_name === "age");
   const betweens = ageFields.filter(({ d }) => d.operator === "between");
-  if (betweens.length > 1 || (betweens.length === 1 && ageFields.length > 1)) conflicted.add("age");
+  const lower = ageFields.filter(({ d }) => d.operator === "gte" || d.operator === "gt").length;
+  const upper = ageFields.filter(({ d }) => d.operator === "lte" || d.operator === "lt").length;
+  if (betweens.length > 1 || (betweens.length === 1 && ageFields.length > 1) || lower > 1 || upper > 1) conflicted.add("age");
   for (const [k, vals] of byKey) if (vals.size > 1) conflicted.add(k.split(":")[0]);
 
   const seen = new Set<string>();

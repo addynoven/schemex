@@ -75,6 +75,16 @@ describe("parseEligibility", () => {
     expect(rule(r, "age")).toMatchObject({ operator: "gte", rule_value: "60" });
   });
 
+  it("ignores exclusions, service years and alternative category lists", () => {
+    const r = parseEligibility("- (Faculty above 50 years of age is not eligible to apply)\n- The applicant should have a minimum of 10 years of service left.\n- The applicant should be at least 19 years old.\n- Must belong to any one of the following categories:\n- Women belonging to scheduled castes and scheduled tribes\n- Women whose net family income is less than Rs. 8 Lakh per annum");
+    expect(r.rules.map((x) => `${x.field_name}:${x.operator}:${x.rule_value}`)).toEqual(["age:gte:19"]);
+  });
+
+  it("drops age when two lower bounds conflict", () => {
+    const r = parseEligibility("- Applicant age should be at least 18 years.\n- Applicant age should be at least 25 years for the second component.");
+    expect(rule(r, "age")).toBeUndefined();
+  });
+
   it("is deterministic", () => {
     const t = "- The applicant should be a woman.\n- Age 18-40 years.";
     expect(parseEligibility(t)).toEqual(parseEligibility(t));

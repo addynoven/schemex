@@ -17,6 +17,14 @@
 ---
 
 ## 🔄 Ingestion, Harvesters & CDC Pipelines
+
+> **Status (2026-12-19): the four documents below are design-only. None of that pipeline is implemented in this repo.**
+> The earlier mock government API / sync-pull / compose wiring was removed (`docker-compose.sync.yml`, the prod-writing
+> `simulate_delta_sync.py`). What actually ingests data is `web/scripts/ingest-myscheme.mjs`: it reads official
+> myscheme.gov.in records, only **INSERTs new schemes** (`ON CONFLICT (slug) DO NOTHING`), never updates or deletes, and
+> backs up the tables first. `web/scripts/parse-eligibility.mjs` only replaces rules it created itself (`source` =
+> `parsed`/`structured`). `GET /api/schemes/sync` and `/version` are read-only endpoints that feed the mobile app's
+> offline cache from our own database.
 - [[Govt Scheme Domain Data Models, Ingestion CDC, and Household Graphs]] — SQLAlchemy modular domain models and CDC semantic hashing.
 - [[Government Ingestion CDC and Circuit Breaker Pipeline]] — Production CDC harvester pipeline with S3 quarantine circuit breakers.
 - [[Govt Scheme Crawler Architecture, Circuit Breakers, and Semantic Diff Triage]] — Stealth Playwright scrapers and semantic differential triage.

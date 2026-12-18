@@ -1,4 +1,5 @@
 import { AppError } from '../../../core/errors/error-handler';
+import { authFetch } from '../../../core/api/authFetch';
 import { ok, type Result } from '../../../core/errors/result';
 import { getLocalDatabase } from '../../../core/database/local-db';
 import { mmkvStorage } from '../../../core/storage/mmkv';
@@ -376,7 +377,7 @@ export class SchemesApiRepository {
       if (!userId || isNaN(userId)) return this.getSavedSchemeIds();
 
       const baseUrl = config.apiUrl.replace(/\/+$/, '');
-      const res = await fetch(`${baseUrl}/user_saved_schemes?user_id=eq.${userId}`, {
+      const res = await authFetch(`${baseUrl}/user_saved_schemes?user_id=eq.${userId}`, {
         headers: { Accept: 'application/json' },
       });
 
@@ -392,7 +393,7 @@ export class SchemesApiRepository {
         if (missingFromCloud.length > 0) {
           await Promise.all(
             missingFromCloud.map((localSlug) =>
-              fetch(`${baseUrl}/user_saved_schemes`, {
+              authFetch(`${baseUrl}/user_saved_schemes`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ user_id: userId, scheme_slug: localSlug }),
@@ -439,7 +440,7 @@ export class SchemesApiRepository {
         const userId = Number(user.id);
         if (!isNaN(userId) && userId > 0) {
           const baseUrl = config.apiUrl.replace(/\/+$/, '');
-          void fetch(`${baseUrl}/user_saved_schemes`, {
+          void authFetch(`${baseUrl}/user_saved_schemes`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ user_id: userId, scheme_slug: schemeId }),
@@ -465,7 +466,7 @@ export class SchemesApiRepository {
         const userId = Number(user.id);
         if (!isNaN(userId) && userId > 0) {
           const baseUrl = config.apiUrl.replace(/\/+$/, '');
-          void fetch(
+          void authFetch(
             `${baseUrl}/user_saved_schemes?user_id=eq.${userId}&scheme_slug=eq.${encodeURIComponent(schemeId)}`,
             {
               method: 'DELETE',

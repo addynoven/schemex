@@ -131,8 +131,7 @@ async function callGeminiWithTools(
   model: string = "gemini-3.6-flash",
 ): Promise<LlmExecutionResult | null> {
   const apiKey =
-    process.env.EXPO_PUBLIC_GEMINI_API_KEY ||
-    "AIzaSyCE3dB3FJPGWyZ0uuRZIz6YbD4bDnH9H-U";
+    process.env.EXPO_PUBLIC_GEMINI_API_KEY;
   if (!apiKey) return null;
 
   const controller = new AbortController();

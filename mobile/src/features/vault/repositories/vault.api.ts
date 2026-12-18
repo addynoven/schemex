@@ -1,4 +1,5 @@
 import { ok, type Result } from '../../../core/errors/result';
+import { authFetch } from '../../../core/api/authFetch';
 import { AppError } from '../../../core/errors/error-handler';
 import { getLocalDatabase } from '../../../core/database/local-db';
 import { mmkvStorage } from '../../../core/storage/mmkv';
@@ -147,7 +148,7 @@ export class VaultApiRepository {
     // 2. Persist document metadata to PostgreSQL via PostgREST with strict UPSERT semantics
     try {
       const baseUrl = config.apiUrl.replace(/\/+$/, '');
-      const existingRes = await fetch(
+      const existingRes = await authFetch(
         `${baseUrl}/user_documents?user_id=eq.${userId}&select=*`,
         { headers: { Accept: 'application/json' } }
       );
@@ -171,7 +172,7 @@ export class VaultApiRepository {
       if (existingDocId) {
         // UPSERT: Update existing document row in place
         documentId = existingDocId;
-        await fetch(`${baseUrl}/user_documents?id=eq.${existingDocId}`, {
+        await authFetch(`${baseUrl}/user_documents?id=eq.${existingDocId}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -187,11 +188,11 @@ export class VaultApiRepository {
 
         // Clean up any other duplicate rows from the cloud database
         for (const dupId of otherDuplicateIds) {
-          void fetch(`${baseUrl}/user_documents?id=eq.${dupId}`, { method: 'DELETE' });
+          void authFetch(`${baseUrl}/user_documents?id=eq.${dupId}`, { method: 'DELETE' });
         }
       } else {
         // INSERT: create new document record
-        const pgRes = await fetch(`${baseUrl}/user_documents`, {
+        const pgRes = await authFetch(`${baseUrl}/user_documents`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -260,7 +261,7 @@ export class VaultApiRepository {
       if (isNaN(userId)) return this.getLocalDocs();
 
       const baseUrl = config.apiUrl.replace(/\/+$/, '');
-      const res = await fetch(`${baseUrl}/user_documents?user_id=eq.${userId}&order=uploaded_at.desc`, {
+      const res = await authFetch(`${baseUrl}/user_documents?user_id=eq.${userId}&order=uploaded_at.desc`, {
         headers: { Accept: 'application/json' },
       });
 
@@ -294,7 +295,7 @@ export class VaultApiRepository {
             const olderId = doc.id < existingDoc.id ? doc.id : existingDoc.id;
             const newerDoc = doc.id > existingDoc.id ? doc : existingDoc;
             canonicalMap.set(cKey, newerDoc);
-            void fetch(`${baseUrl}/user_documents?id=eq.${olderId}`, { method: 'DELETE' });
+            void authFetch(`${baseUrl}/user_documents?id=eq.${olderId}`, { method: 'DELETE' });
           }
         }
 

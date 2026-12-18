@@ -81,7 +81,7 @@ export async function getAuthenticatedUser(request: NextRequest) {
   if (!userId && token) {
     // Mobile clients authenticate with a Firebase ID token instead of our own JWT.
     const fb = await verifyFirebaseIdToken(token);
-    if (fb) userId = await findOrCreateUserByEmail(fb.email);
+    if (fb?.emailVerified) userId = await findOrCreateUserByEmail(fb.email, "firebase");
   }
   if (!userId) return null;
   const result = await query(

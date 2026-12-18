@@ -1,0 +1,79 @@
+---
+type: "scheme"
+id: "psw"
+slug: "psw"
+title: "Pension Scheme to Widow- DNH & DD"
+ministry: "Social Welfare Department"
+ministry_ref: "../../../ministries/state-social-welfare-department.md"
+government_level: "state"
+state: "Dadra & Nagar Haveli and Daman & Diu"
+category: "Social Welfare"
+official_source: "https://www.myscheme.gov.in/schemes/psw"
+official_portal: ""
+eligibility_parse_status: "partial"
+last_verified_at: "2026-12-18"
+tags:
+  - "Widow"
+---
+
+# Pension Scheme to Widow- DNH & DD
+
+## 1. Overview
+The scheme is implemented by the Social Welfare Department, aims to provide financial assistance to widows aged between 18-59 years. The scheme offers ₹1,000/- per month to help meet their basic needs, ensuring public assistance for widows in need of support to maintain a dignified life.
+
+## 2. Benefits
+**Cash**
+
+- Under this scheme, widows receive financial assistance of ₹1,000/- per month.
+
+**Note:** The mode of fund transfer shall be Direct Benefit Transfer (DBT).
+
+## 3. Eligibility (official text)
+1. The applicant should be a domicile of the Dadra & Nagar Haveli and Daman & Diu.
+   1. The applicant should be a widow.
+   1. The applicant should be between 18 and 59 years of age.
+   1. The benefit will be discontinued if the applicant remarries or enters a live-in relationship.
+   1. The applicant's annual income should not exceed ₹1.5 lakh.
+   1. The applicant should not be receiving financial assistance under any other widow pension scheme.
+
+<br>
+
+**Special/General Conditions:** In case of non-availability of age proof the beneficiary shall be referred to Medical Board (Government Hospital) of the concerned district for verification of age. After attaining age of 60 years, the beneficiary shall be transferred to the Pension Scheme to Old Age Persons (Senior Citizen).
+<br>
+
+## 4. Machine-checkable criteria (derived, status: `partial`)
+- `state eq Dadra & Nagar Haveli and Daman & Diu` — Resident of Dadra & Nagar Haveli and Daman & Diu
+- `marital_status eq widowed` — Marital status: widowed _(from: “The applicant should be a widow”)_
+- `age between 18-59` — Age 18 to 59 years _(from: “The applicant should be between 18 and 59 years of age”)_
+- `annual_income lte 150000` — Annual income up to ₹1,50,000 _(from: “The applicant's annual income should not exceed ₹1.5 lakh”)_
+
+_The official text contains further conditions that are not listed here._
+
+## 5. Exclusions
+<br>
+
+## Application process
+Mode: Offline
+
+**Application Process:**
+**Step 1:** The applicant can collect the application form from the office of the District Panchayat or Municipal Council of the concerned district. Alternatively, the [application form](https://dnhpanchayat.in/uploads/scheme/ApplicationFormsNSAP.pdf) can be downloaded from the official website.
+**Step 2:** The applicant should carefully fill out the application form and attach all necessary documents.
+**Step 3:** The duly filled application form, addressed to the Chief Executive Officer/Chief Officer of the concerned District Panchayat/Municipal Council, should be submitted to the Gram Panchayat/District Panchayat/Municipal Council of the concerned district.
+<br>
+
+**Post Application Process:**
+**Step 1:** Field-level staff of the District Panchayat/Municipal Council will verify the submitted documents and scrutinize the application. They will also collect a life certificate from the beneficiaries annually.
+**Step 2:** The Chief Executive Officer/Chief Officer of the respective District Panchayat/Municipal Council will review and approve the applications.
+<br>
+
+**Timelines:**
+•	Application process: The application may be processed within 30 (thirty) days from the date of receipt.
+•	Payment disbursement: Once the application is approved by the Approving / Recommending authorities, the payment shall be disbursed into the bank account of the widow women by the fifth of every month.
+<br>
+
+**Grievance Redressal & Contact:**
+For any grievance, the aggrieved widow women may approach, the Chief Executive Officer/Chief Officer of District Panchayat/Municipal Council in the concerned district or District Collector of the concerned district or Department of Social Welfare.
+<br>
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

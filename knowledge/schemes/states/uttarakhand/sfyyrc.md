@@ -1,0 +1,53 @@
+---
+type: "scheme"
+id: "sfyyrc"
+slug: "sfyyrc"
+title: "State Food Scheme (Yellow Ration Card)"
+ministry: "Department Of Food & Civil Supplies"
+ministry_ref: "../../../ministries/state-department-of-food-civil-supplies.md"
+government_level: "state"
+state: "Uttarakhand"
+category: "Social Welfare"
+official_source: "https://www.myscheme.gov.in/schemes/sfyyrc"
+official_portal: ""
+eligibility_parse_status: "needs_manual_check"
+last_verified_at: "2026-12-18"
+tags:
+  - "Ration Card"
+  - "Food Distribution"
+  - "Yellow Card"
+  - "Rice"
+---
+
+# State Food Scheme (Yellow Ration Card)
+
+## 1. Overview
+The scheme aims to provide rice at subsidized rates to yellow ration card holders in the state, under which 7.50 kg of rice is distributed to each card holder every month at the rate of ₹11.00 per kg.
+
+## 2. Benefits
+**In Kind**
+
+Under this scheme, each ration card holder receives 7.50 kg of rice per month at the rate of ₹11/- per kg.
+<br>
+
+## 3. Eligibility (official text)
+- The applicant must be a resident of Uttarakhand.
+- The annual family income of the applicant should be ₹5 lakh or less.
+
+<br>
+
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+- `state eq Uttarakhand` — Resident of Uttarakhand
+
+## Application process
+Mode: Offline
+
+  - To obtain this type of ration card, the applicant must first collect the application form from the Gram Panchayat Development Officer, Supply Inspector, Regional Food Officer, or District Supply Officer of the respective area. 
+  - Along with the application, the applicant is required to submit the Aadhaar cards of all family members, a photograph of the head of the family, a mobile phone number, bank account details, gas connection details, voter ID card, PAN card, income certificate, and electricity bill to the concerned office.
+  - In rural areas, the Gram Panchayat Development Officer records the applicant’s name and forwards it with a recommendation to the Food Supply Department for further action. In urban areas, the Food Supply Department conducts an investigation, and if the application is found correct, the details are digitized. The applicant can then contact the District Supply Office within ten days to obtain the ration card.
+  - If the income of a ration card holder increases, it is the responsibility of the holder to inform the District Supply Officer. In such cases, the individual is removed from the scheme by the department. The District Supply Officer also conducts inspections from time to time, and action for removal is taken even after a proposal is passed by the Gram Panchayat. Additionally, if any third party provides information regarding ineligibility, the department investigates the matter, and if the information is found correct, the ration card of the concerned holder is cancelled.
+
+<br>
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

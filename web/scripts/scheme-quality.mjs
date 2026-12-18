@@ -39,7 +39,7 @@ export function parseCsv(text) {
 }
 
 function loadCsvSchemes() {
-  const rd = (n) => parseCsv(fs.readFileSync(path.join(dataDir, n), "utf8"));
+  const rd = (n) => (fs.existsSync(path.join(dataDir, n)) ? parseCsv(fs.readFileSync(path.join(dataDir, n), "utf8")) : []);
   const count = (rows) => rows.reduce((m, r) => m.set(r.scheme_slug, (m.get(r.scheme_slug) ?? 0) + 1), new Map());
   const b = count(rd("benefits.csv")), e = count(rd("eligibility_rules.csv")), d = count(rd("required_documents.csv"));
   return rd("schemes.csv").map((s) => ({

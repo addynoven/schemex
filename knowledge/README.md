@@ -1,4 +1,40 @@
-# knowledge/ — Open Knowledge catalog
+# Open Knowledge Framework (OKF) — Indian welfare scheme catalog
 
-The previous contents of this directory were a **generated fake set** (4,148 template schemes, deleted 2026-12-19).
-The catalog is rebuilt from the real database (official myscheme.gov.in records) by `scripts/build-okf.mjs`.
+> Frictionless Data Package v2 · 4722 active schemes · built from official myscheme.gov.in records · license: GODL-India
+
+```text
+knowledge/
+├── datapackage.json         # Frictionless descriptor (schemas, keys, licenses)
+├── index.md                 # counts by central category / state
+├── _changelog.md
+├── data/
+│   ├── schemes.csv          # 4722 rows, incl. official eligibility_text + parse status
+│   ├── eligibility_rules.csv # 7147 derived rules with evidence
+│   ├── benefits.csv         # 4719
+│   └── ministries.csv       # 368
+├── schemes/central/<category>/<slug>.md and schemes/states/<state>/<slug>.md
+├── ministries/<slug>.md
+└── documents/README.md      # no document data exists in the source
+```
+
+## Eligibility rules are derived, never guessed
+
+`eligibility_text` is the official text, untouched. `eligibility_rules.csv` holds rules extracted from it by a deterministic parser
+(`web/src/lib/eligibility-parser.ts`); every `parsed` rule carries the clause it came from in `evidence`; `structured` rules come from the scheme's
+state column. `eligibility_parse_status`:
+
+- `structured` (16): every clause was turned into a rule.
+- `partial` (2213): some rules extracted, other conditions only in the official text.
+- `needs_manual_check` (2493): nothing could be extracted reliably; read the official text. Never treat as "eligible for all".
+
+## Required documents
+
+The official source publishes no document lists, so there is no `required_documents` resource.
+
+## Rebuild and validate
+
+```bash
+node scripts/build-okf.mjs          # rebuild from the database (needs DATABASE_URL or ~/.config/schemex-neon.url)
+node scripts/build-okf.mjs --check  # offline validation against datapackage.json (also run in CI)
+frictionless validate knowledge/datapackage.json   # optional, official CLI
+```

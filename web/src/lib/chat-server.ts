@@ -238,7 +238,14 @@ async function offlineDatabaseOrchestrator(content: string): Promise<string> {
       }
 
       const evalResult = evalRes.data;
-      const statusBadge = evalResult.status === "eligible" ? "✅ **100% Eligible**" : evalResult.status === "nearly_eligible" ? "⚠️ **Nearly Eligible**" : "❌ **Ineligible**";
+      const BADGES: Record<string, string> = {
+        eligible: "✅ **Eligible**",
+        likely_eligible: "✅ **Likely Eligible** (some conditions need manual verification)",
+        nearly_eligible: "⚠️ **Nearly Eligible**",
+        needs_manual_check: "🔍 **Needs Manual Check** (read the official criteria)",
+        ineligible: "❌ **Ineligible**",
+      };
+      const statusBadge = BADGES[evalResult.status] ?? BADGES.needs_manual_check;
       return `### Eligibility Evaluation: ${targetScheme.name}\n\nBased on official database criteria:\n\n• **Match Status**: ${statusBadge} (${evalResult.match_percentage}% match)\n• **Scheme Details**: [${targetScheme.name}](/schemes/${targetScheme.slug})\n• **Category**: ${targetScheme.category || "General Welfare"}\n\n👉 Run a full profile evaluation across all central and state benefits using our [Eligibility Evaluator](/check)!`;
     }
 

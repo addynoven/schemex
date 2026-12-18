@@ -75,7 +75,7 @@ describe("Redis Query Hashing & Cache-Aside Layer", () => {
     expect(res.status).toBe("success");
     if (res.status === "success") {
       expect(res.data).toBeDefined();
-      expect(res.data.status).toBe("eligible");
+      expect(res.data.status).toBe("needs_manual_check");
     }
   });
 });

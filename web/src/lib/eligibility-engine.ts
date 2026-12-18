@@ -7,6 +7,7 @@ export type Rule = {
   operator: string;
   rule_value: string;
   description?: string;
+  source?: string | null;
 };
 
 export type SchemeRow = {
@@ -21,7 +22,16 @@ export type SchemeRow = {
   operator: string | null;
   rule_value: string | null;
   benefit_title: string | null;
+  /** structured | partial | needs_manual_check | curated | null (see docs/ELIGIBILITY_PARSING.md) */
+  eligibility_parse_status?: string | null;
 };
+
+export type EligibilityStatus =
+  | "eligible"
+  | "likely_eligible"
+  | "nearly_eligible"
+  | "needs_manual_check"
+  | "ineligible";
 
 export type CriterionExplanation = {
   field: string;
@@ -36,7 +46,7 @@ export type SchemeEvaluationResult = {
   scheme_id?: number;
   scheme_name: string;
   scheme_slug: string;
-  status: "eligible" | "nearly_eligible" | "ineligible";
+  status: EligibilityStatus;
   match_percentage: number;
   passed_criteria: CriterionExplanation[];
   failed_criteria: CriterionExplanation[];
@@ -65,6 +75,29 @@ export function calculateAge(dateOfBirthOrAge: string | number | unknown): numbe
       today.getUTCDate() >= birthDate.getUTCDate());
   if (!birthdayPassed) age -= 1;
   return age;
+}
+
+/**
+ * Canonicalise a citizen profile so rules parsed from official text can be compared to it:
+ * lower-case strings, derive age from date_of_birth, derive is_student from occupation,
+ * and fold the check-form's marital/gender labels into the rule vocabulary.
+ */
+export function normalizeProfile(input: ProfileContext): ProfileContext {
+  const ctx: ProfileContext = {};
+  for (const [k, v] of Object.entries(input)) ctx[k.toLowerCase()] = typeof v === "string" ? v.trim() : v;
+  if (ctx.age === undefined && typeof ctx.date_of_birth === "string") ctx.age = calculateAge(ctx.date_of_birth);
+  if (ctx.annual_income === undefined && ctx.income !== undefined) ctx.annual_income = ctx.income;
+  if (typeof ctx.occupation === "string" && ctx.occupation && ctx.is_student === undefined)
+    ctx.is_student = ctx.occupation.toLowerCase() === "student";
+  if (typeof ctx.gender === "string") {
+    const g = ctx.gender.toLowerCase();
+    ctx.gender = g === "other" || g.startsWith("trans") ? "transgender" : g;
+  }
+  if (typeof ctx.marital_status === "string") {
+    const m = ctx.marital_status.toLowerCase();
+    ctx.marital_status = m.includes("widow") ? "widowed" : m.includes("single") || m.includes("unmarried") ? "unmarried" : m;
+  }
+  return ctx;
 }
 
 export function comparableNumber(value: unknown): number | null {
@@ -173,6 +206,11 @@ export function criterionTitle(field: string): string {
     state: "State Residency",
     district: "District Residency",
     is_bpl: "Below Poverty Line (BPL)",
+    caste_category: "Social Category",
+    is_differently_abled: "Disability",
+    is_student: "Student Status",
+    marital_status: "Marital Status",
+    residence_area: "Rural / Urban Residence",
   };
   return (
     titles[field] ||
@@ -200,6 +238,9 @@ export function requiredCondition(rule: Rule): string {
     if (operator === "gt" || operator === ">")
       return `More than ${formattedTarget} per year`;
   }
+  if (field.startsWith("is_") && target.toLowerCase() === "true") return "Required";
+  if (field === "age" && operator === "gt") return `Over ${target} years old`;
+  if (field === "age" && operator === "lt") return `Under ${target} years old`;
   if (field === "age" && operator === "between") {
     const parts = target
       .replace(/to/gi, "-")
@@ -322,20 +363,25 @@ export function buildExplanation(
   const passed = passedCriteria.length;
   const percentage =
     total === 0 ? 0 : Math.round((passed / total) * 1000) / 10;
-  // No structured rules (e.g. ingested schemes whose criteria exist only as official text) means we
-  // cannot confirm eligibility: never report "eligible" for everyone.
-  const status =
-    total === 0
-      ? "nearly_eligible"
-      : failedCriteria.length === 0
-        ? "eligible"
-        : percentage >= 50
-          ? "nearly_eligible"
-          : "ineligible";
+  const parse = scheme.eligibility_parse_status ?? null;
+  const fullySpecified = parse === "structured" || parse === "curated" || parse === null;
+  // Hard criteria: failing any of these is disqualifying, not "nearly eligible".
+  const HARD = new Set(["state", "gender", "age", "caste_category", "is_differently_abled"]);
+  const hardFail = failedCriteria.some((c) => HARD.has(c.field));
+  const onlyStructured = scheme.rules.every((r) => (r as Rule & { source?: string }).source === "structured");
+  // No rule at all, or only the structured state column: we cannot confirm eligibility from the text.
+  // Never report "eligible" for everyone; send the citizen to the official criteria instead.
+  let status: EligibilityStatus;
+  if (hardFail) status = "ineligible";
+  else if (total === 0 || (parse === "needs_manual_check" && failedCriteria.length === 0)) status = "needs_manual_check";
+  else if (failedCriteria.length > 0) status = percentage >= 50 ? "nearly_eligible" : "ineligible";
+  else if (missingCriteria.length > 0) status = "nearly_eligible";
+  else if (onlyStructured && !fullySpecified) status = "needs_manual_check";
+  else status = fullySpecified ? "eligible" : "likely_eligible";
 
   let matchLevel = "high";
-  if (status === "nearly_eligible") matchLevel = "medium";
-  if (status === "ineligible") matchLevel = "low";
+  if (status === "likely_eligible" || status === "nearly_eligible") matchLevel = "medium";
+  if (status === "ineligible" || status === "needs_manual_check") matchLevel = "low";
 
   return {
     scheme_id: scheme.id,
@@ -348,6 +394,8 @@ export function buildExplanation(
     match_percentage: percentage,
     match_level: matchLevel,
     status,
+    parse_status: parse,
+    needs_manual_check: status === "needs_manual_check" || !fullySpecified,
     total_criteria: total,
     passed_count: passed,
     failed_count: failedCriteria.length,
@@ -377,18 +425,18 @@ export async function evaluateSchemeEligibility(
     caste_category?: string;
   }
 ): Promise<SchemeEvaluationResult> {
-  const context: ProfileContext = {
+  const context: ProfileContext = normalizeProfile({
     ...profile,
     annual_income: profile.annual_income ?? profile.income,
     income: profile.annual_income ?? profile.income,
-  };
+  });
 
   if (!process.env.DATABASE_URL) {
     return {
       scheme_name: slug,
       scheme_slug: slug,
-      status: "eligible",
-      match_percentage: 100,
+      status: "needs_manual_check",
+      match_percentage: 0,
       passed_criteria: [],
       failed_criteria: [],
       missing_criteria: [],
@@ -397,7 +445,7 @@ export async function evaluateSchemeEligibility(
 
   try {
     const schemeRes = await query(
-      `SELECT s.id, s.name, s.slug, s.state, s.ministry, s.description, s.application_url
+      `SELECT s.id, s.name, s.slug, s.state, s.ministry, s.description, s.application_url, s.eligibility_parse_status
        FROM schemes s
        WHERE s.status = 'active' AND (s.slug = $1 OR LOWER(s.slug) = LOWER($1))
        LIMIT 1`,
@@ -427,7 +475,7 @@ export async function evaluateSchemeEligibility(
 
     const schemeRow = schemeRes.rows[0] as SchemeRow;
     const rulesRes = await query(
-      `SELECT field_name, operator, rule_value, description
+      `SELECT field_name, operator, rule_value, description, source
        FROM eligibility_rules
        WHERE scheme_id = $1`,
       [schemeRow.id]
@@ -453,6 +501,7 @@ export async function evaluateSchemeEligibility(
       operator: null,
       rule_value: null,
       benefit_title: null,
+      eligibility_parse_status: schemeRow.eligibility_parse_status ?? null,
       rules: rulesRes.rows as Rule[],
       benefits: benefitsRes.rows.map((b: any) => b.benefit_title),
     };
@@ -462,7 +511,7 @@ export async function evaluateSchemeEligibility(
       scheme_id: explanation.scheme_id,
       scheme_name: explanation.scheme_name,
       scheme_slug: explanation.scheme_slug,
-      status: explanation.status as "eligible" | "nearly_eligible" | "ineligible",
+      status: explanation.status,
       match_percentage: explanation.match_percentage,
       passed_criteria: explanation.passed_criteria,
       failed_criteria: explanation.failed_criteria,

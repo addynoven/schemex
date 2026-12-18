@@ -49,6 +49,12 @@ CREATE TABLE IF NOT EXISTS schemes (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+-- Data-quality columns (additive, idempotent). status: 'active' = published; 'quarantined' = hidden.
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS quality_score SMALLINT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS quality_flags TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS data_source TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS quality_checked_at TIMESTAMPTZ;
+CREATE INDEX IF NOT EXISTS schemes_status_idx ON schemes (status);
 CREATE INDEX IF NOT EXISTS schemes_state_idx ON schemes (state);
 CREATE INDEX IF NOT EXISTS schemes_category_idx ON schemes (category);
 CREATE INDEX IF NOT EXISTS schemes_fts_idx ON schemes USING GIN (

@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
         COALESCE(s.updated_at, s.created_at)::text AS last_verified_at,
         EXTRACT(EPOCH FROM COALESCE(s.updated_at, s.created_at))::BIGINT AS updated_epoch
       FROM schemes s
-      WHERE (s.updated_at > $1 OR s.created_at > $1)
+      WHERE s.status = 'active' AND (s.updated_at > $1 OR s.created_at > $1)
       ORDER BY COALESCE(s.updated_at, s.created_at) ASC
       LIMIT $2;
     `;

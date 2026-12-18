@@ -8,7 +8,7 @@ export async function GET() {
   const start = Date.now();
   try {
     const [schemesCount, usersCount, docsCount, chatsCount] = await Promise.all([
-      query<{ count: string }>('SELECT count(*) FROM schemes'),
+      query<{ count: string }>("SELECT count(*) FROM schemes WHERE status = 'active'"),
       query<{ count: string }>('SELECT count(*) FROM users'),
       query<{ count: string }>('SELECT count(*) FROM user_documents'),
       query<{ count: string }>('SELECT count(*) FROM chat_sessions'),

@@ -1,0 +1,16 @@
+name: data-quality
+on:
+  pull_request:
+    paths: ["knowledge/data/**", "web/scripts/**", "web/db/**"]
+  push:
+    branches: [master]
+    paths: ["knowledge/data/**", "web/scripts/**", "web/db/**"]
+jobs:
+  scheme-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Scheme data-quality ratchet (no new junk rows, published count never shrinks)
+        run: node web/scripts/scheme-quality.mjs --csv --enforce

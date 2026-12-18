@@ -19,7 +19,7 @@ export async function GET(
 
     // 2. Fetch main scheme record from PostgreSQL
     const result = await query(
-      "SELECT * FROM schemes WHERE slug = $1 OR LOWER(slug) = $2 OR LOWER(name) = $2 LIMIT 1",
+      "SELECT * FROM schemes WHERE status = 'active' AND (slug = $1 OR LOWER(slug) = $2 OR LOWER(name) = $2) LIMIT 1",
       [rawSlug, slug]
     );
 

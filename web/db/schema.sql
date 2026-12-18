@@ -55,6 +55,13 @@ ALTER TABLE schemes ADD COLUMN IF NOT EXISTS quality_flags TEXT;
 ALTER TABLE schemes ADD COLUMN IF NOT EXISTS data_source TEXT;
 ALTER TABLE schemes ADD COLUMN IF NOT EXISTS quality_checked_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS schemes_status_idx ON schemes (status);
+-- Provenance + source text (ingestion). unverified_fields lists fields filled by AI/inference (never eligibility or amounts).
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS source_url TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS source_id TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS eligibility_text TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS exclusions_text TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS application_process TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS unverified_fields TEXT;
 CREATE INDEX IF NOT EXISTS schemes_state_idx ON schemes (state);
 CREATE INDEX IF NOT EXISTS schemes_category_idx ON schemes (category);
 CREATE INDEX IF NOT EXISTS schemes_fts_idx ON schemes USING GIN (

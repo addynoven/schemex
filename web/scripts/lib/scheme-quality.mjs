@@ -72,7 +72,7 @@ export function scoreScheme(s) {
   else score += 20;
 
   if ((s.benefits ?? 0) > 0) score += 10; else soft.push("no_benefits");
-  if ((s.rules ?? 0) > 0) score += 10; else soft.push("no_eligibility_rules");
+  if ((s.rules ?? 0) > 0 || String(s.eligibility_text ?? "").trim().length >= 20) score += 10; else soft.push("no_eligibility_rules");
   if ((s.docs ?? 0) > 0) score += 10; else soft.push("no_documents");
 
   return { score, hard, soft, flags: [...hard, ...soft], publish: hard.length === 0 && score >= PUBLISH_THRESHOLD };

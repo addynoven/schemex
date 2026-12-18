@@ -147,7 +147,11 @@ export async function generateAssistantReply(
   }
 
   // 3. TERTIARY OFFLINE FALLBACK: Pure Database Engine
-  const offlineContent = await offlineDatabaseOrchestrator(content);
+  let offlineContent = await offlineDatabaseOrchestrator(content);
+  if (!groqApiKey && !geminiApiKey) {
+    console.warn("[advisor] GROQ_API_KEY / GEMINI_API_KEY are not configured; serving basic search answers only.");
+    offlineContent += "\n\n_Note: the AI advisor is not fully configured right now, so this is a basic scheme-search answer._";
+  }
   const latencyMs = Math.round(performance.now() - startTime);
   const metrics: ChatMetrics = {
     latencyMs,

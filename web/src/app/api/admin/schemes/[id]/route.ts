@@ -99,8 +99,9 @@ export async function DELETE(
     if (!(await requireAdmin(request)))
       return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
     const id = Number((await context.params).id);
+    // Never hard-delete catalog rows (they carry official provenance): quarantine instead, reversible by PATCH status.
     const result = await query(
-      "DELETE FROM schemes WHERE id = $1 RETURNING id",
+      "UPDATE schemes SET status = 'quarantined', updated_at = NOW() WHERE id = $1 RETURNING id",
       [id],
     );
     if (result.rowCount === 0)

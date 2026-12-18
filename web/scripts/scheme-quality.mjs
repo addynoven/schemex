@@ -93,7 +93,8 @@ if (has("--csv") && !fs.existsSync(path.join(dataDir, "schemes.csv"))) {
         (SELECT count(*)::int FROM eligibility_rules WHERE scheme_id = s.id) AS rules,
         (SELECT count(*)::int FROM required_documents WHERE scheme_id = s.id) AS docs
       FROM schemes s ORDER BY s.id`);
-    const results = scoreAll(rows);
+    // Safety: official myscheme rows are never re-scored or re-labelled by this script (it was written for the generated catalog).
+    const results = scoreAll(rows.filter((r) => r.data_source !== "myscheme"));
     if (has("--check-urls")) await checkUrls(results);
     const sum = summarize(results);
     const before = rows.reduce((m, r) => ((m[r.status] = (m[r.status] ?? 0) + 1), m), {});

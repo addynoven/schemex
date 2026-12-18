@@ -53,7 +53,7 @@ export function ChatWelcomeHero({ userName, onSelectSuggestion }: ChatWelcomeHer
             {cleanName ? `Hello, ${cleanName}.` : 'Hello, Citizen.'}
           </h2>
           <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 leading-relaxed">
-            Autonomous Welfare Entitlement Advisor. Check eligibility, calculate DBT subsidies, and unlock 4,160+ verified central and state schemes.
+            Autonomous Welfare Entitlement Advisor. Check eligibility, calculate DBT subsidies, and unlock 4,700+ verified central and state schemes.
           </p>
 
           {/* Neubrutal Tag Chips */}

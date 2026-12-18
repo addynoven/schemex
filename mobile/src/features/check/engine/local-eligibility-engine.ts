@@ -123,6 +123,9 @@ export class LocalEligibilityEngine {
       const failedCriteria: BackendCriterionVerdict[] = [];
 
       for (const rule of rules) {
+        // Fields the offline profile cannot answer (is_student, is_bpl, marital_status,
+        // residence_area, ...) are neither passed nor failed: they need a manual check.
+        if (!LocalEligibilityEngine.KNOWN_FIELDS.has(rule.field_name.toLowerCase())) continue;
         const verdict = this.evaluateRule(rule, {
           userState,
           userIncome,
@@ -139,7 +142,7 @@ export class LocalEligibilityEngine {
         }
       }
 
-      const totalCriteria = rules.length;
+      const totalCriteria = passedCriteria.length + failedCriteria.length;
       const passedCount = passedCriteria.length;
       const matchPercentage = totalCriteria === 0 ? 100 : Math.round((passedCount / totalCriteria) * 100);
       const isEligible = failedCriteria.length === 0;
@@ -202,6 +205,10 @@ export class LocalEligibilityEngine {
       ineligible_schemes: ineligibleSchemes,
     };
   }
+
+  private static readonly KNOWN_FIELDS = new Set([
+    'state', 'annual_income', 'income', 'occupation', 'gender', 'age', 'caste_category', 'caste',
+  ]);
 
   private evaluateRule(
     rule: RuleRow,

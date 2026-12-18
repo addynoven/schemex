@@ -8,8 +8,9 @@ Last verified: 2026-12-19. If reality contradicts this file, fix this file in th
 deterministic eligibility engine, document vault, and an AI advisor.
 The **live stack is Next.js 16 (TypeScript, Turbopack) deployed on Vercel** — the entire
 backend is Next.js route handlers under `web/src/app/api/` (13 route groups).
-The old Python/FastAPI backend is **v1, archived** in `archive/backend-python`
-(~17K LOC, 46 test files) — reference only, do not resurrect.
+The old Python/FastAPI backend is **v1, history only**: it lives outside this repo (`archive/` in the owner's
+main checkout) and must never be touched, edited, deleted or copied into this repo. It is also where the fake
+catalog came from — read `docs/HISTORY.md` before trusting any old doc.
 
 ## LIVE dependency map (all cloud, verified from code)
 
@@ -29,10 +30,10 @@ Env template: `web/.env.example`. All real env files are gitignored (verified).
 - `compose.yaml` postgres/minio containers — the app never connects to them
   (no S3/MinIO SDK anywhere in `web/`; Cloudinary replaced MinIO).
   `make dev` does NOT start them; `make full-dev` does (optional local infra).
-- `archive/backend-python/` — v1 monolith. Its crown jewel is the architecture doc
-  `docs/AGENTIC_CHAT_ARCHITECTURE_PLAN.md` (v2 tool-augmented advisor blueprint).
-- `archive/scheme-backend-go/` — dead experiment.
-- Fake government API / sync-pull jobs: removed 2026-12-19. `/api/schemes/sync` is a read-only feed for the mobile app; the only ingester is `web/scripts/ingest-myscheme.mjs` (insert-only, provenance columns).
+- `archive/` (not in this repo) — v1 Python monolith and a Go experiment: history, off limits. Its architecture doc
+  `docs/AGENTIC_CHAT_ARCHITECTURE_PLAN.md` (v2 tool-augmented advisor blueprint) is the only part still relevant.
+- `docs/history/` — design docs of the old fake ingestion pipeline (code no longer exists, banner on each).
+- Fake government API / sync-pull jobs: never existed as a real API (`open_gov_data.py` was our own hand-typed feed), removed 2026-12-19; see `docs/HISTORY.md`. `/api/schemes/sync` is a read-only feed for the mobile app; the only ingester is `web/scripts/ingest-myscheme.mjs` (insert-only, provenance columns).
 - `scripts/*.py`, root `.env.example`, `root.env.example` — v1-era artifacts.
 
 ## Commands
@@ -84,6 +85,9 @@ cd web && pnpm test   # vitest
 - First `make dev` boot can take ~40s (pnpm supply-chain check) before Next boots (<1s).
 
 ## Data state (2026-12-19)
+
+Real data flow: `docs/DATA_PIPELINE.md`. Single backend for web AND mobile: the Vercel Next.js app (mobile defaults to
+`https://web-omega-six-40.vercel.app/api`; override with `EXPO_PUBLIC_API_URL`). Change log of every data change: `knowledge/_changelog.md`.
 
 4,722 active real schemes (myscheme.gov.in), 48 flagged real (quarantined), 13 quarantined curated. Eligibility is derived from official
 text by `web/src/lib/eligibility-parser.ts` (statuses structured/partial/needs_manual_check; see `docs/ELIGIBILITY_PARSING.md`). No required

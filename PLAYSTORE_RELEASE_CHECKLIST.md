@@ -11,16 +11,16 @@ This document outlines the component architecture, role divisions, and the step-
 | **Mobile Client** | React Native / Expo (SDK 52) | User interface, offline scheme browsing, AI advisor chat, and document vault. | Shipped as an Android App Bundle (`.aab`) to Google Play Store. |
 | **Identity & Auth** | Firebase Auth (Client SDK) | Manages user accounts via Email/Password (magic verification link) and 1-tap Google Sign-In. | 100% serverless; operates directly between phone and Google Auth servers. |
 | **Database (Source of Truth)** | Neon PostgreSQL (migrated from Aiven 2026-12) | Cloud persistence for 21 relational tables: citizen accounts, profiles, vault metadata, chat sessions. | Remains primary source of truth; accessed securely via the Cloud API Bridge. |
-| **Local Scheme Cache** | Embedded SQLite (`schemes.db`, 8.3 MB) | Stores all 4,147 government schemes, benefits, and eligibility rules locally on the device. | **0ms latency, 100% offline.** Scheme queries do NOT hit the network or database server. |
+| **Local Scheme Cache** | Embedded SQLite (`schemes.db`, ~8 MB) | Stores all 4,722 active official schemes, benefits, and eligibility rules locally on the device. | **0ms latency, 100% offline.** Scheme queries do NOT hit the network or database server. |
 | **Document Vault Storage** | Cloudinary (`dzao8h1ay`) | Stores binary files (Aadhaar, income certificates, ration cards) in secure HTTPS cloud storage. | Direct client-to-Cloudinary upload using an **Unsigned Upload Preset**. |
 | **AI Advisor Intelligence** | Google Gemini API | Powers natural language scheme recommendations and advisory chat conversations. | Direct or proxied LLM inference. |
-| **API Bridge (Current Gap)** | PostgREST / Vercel Serverless | Bridges mobile HTTP requests (`fetch`) to Neon PostgreSQL for users, profiles, vault, and chat sync. | **Vercel Serverless Functions** (Free Hobby tier, no credit card required) replacing local Docker PostgREST. |
+| **API Bridge (Current Gap)** | PostgREST / Vercel Serverless | Bridges mobile HTTP requests (`fetch`) to Neon PostgreSQL for users, profiles, vault, and chat sync. | **Vercel Serverless Functions** (Free Hobby tier, no credit card required) replacing local Docker PostgREST. Delta sync of the catalog: `GET /api/schemes/version` and `GET /api/schemes/sync?since=` (read-only, active schemes only). |
 
 ---
 
 ## 2. Key Architecture Insight: Minimal API Surface
 
-Because all **4,147 schemes** are bundled in the embedded `schemes.db` database inside the mobile app:
+Because all **4,722 schemes** are bundled in the embedded `schemes.db` database inside the mobile app:
 - **No heavy backend database server is needed to serve scheme searches.**
 - The cloud API only handles sync for **4 user-specific tables**:
   1. `users` (Account records, verification status)

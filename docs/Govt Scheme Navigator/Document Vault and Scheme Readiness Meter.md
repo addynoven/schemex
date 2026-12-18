@@ -13,6 +13,9 @@ tags:
 timestamp: 2026-08-25T00:00:00Z
 ---
 
+> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
+
+
 # Document Vault & Scheme Readiness Meter
 
 A secure cloud storage and document classification engine that tracks citizen welfare certificates and computes an algorithmic **Scheme Application Readiness Score ($0\text{--}100\%$)** based on mandatory document fulfillment.

@@ -71,7 +71,7 @@ src/
     ├── check/         # Instant eligibility evaluation flow
     ├── onboarding/    # Language preferences (English/Hindi)
     ├── profile/       # Profile management & account actions
-    ├── schemes/       # Search, filter, and bookmark 4,160+ schemes
+    ├── schemes/       # Search, filter, and bookmark 4,700+ schemes
     ├── support/       # FAQ directory & grievance support
     └── vault/         # Document upload, Cloudinary sync & OCR facts
 ```

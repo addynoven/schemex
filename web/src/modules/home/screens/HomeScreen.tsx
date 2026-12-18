@@ -61,7 +61,7 @@ export function HomeScreen({ initialSessionId }: { initialSessionId?: number | s
           <div className="flex items-center gap-2">
             <span className="font-black text-black dark:text-white">:: Welfare Advisor</span>
             <span className="text-black dark:text-emerald-500">·</span>
-            <span className="text-slate-600 dark:text-slate-300 font-mono text-[11px] font-bold">4,160+ Schemes Indexed</span>
+            <span className="text-slate-600 dark:text-slate-300 font-mono text-[11px] font-bold">4,700+ Schemes Indexed</span>
           </div>
 
           <div className="flex items-center gap-2">

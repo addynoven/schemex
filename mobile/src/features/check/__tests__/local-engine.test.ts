@@ -4,11 +4,11 @@ import { localEligibilityEngine, type EligibilityEvaluationInput } from '../engi
 import { getLocalDatabase } from '../../../core/database/local-db';
 
 describe('Local-First Embedded Engine & Database Tests', () => {
-  it('local SQLite database contains all 4,147 schemes', () => {
+  it('local SQLite database contains the real catalog (4,700+ active schemes)', () => {
     const db = getLocalDatabase();
     const countRow = db.getFirstSync<{ count: number }>('SELECT COUNT(*) as count FROM schemes');
     assert.ok(countRow);
-    assert.strictEqual(countRow.count, 4147);
+    assert.ok(countRow.count >= 4700, `expected the real catalog, got ${countRow.count}`);
   });
 
   it('local database contains all eligibility rules, benefits, and documents', () => {
@@ -17,9 +17,9 @@ describe('Local-First Embedded Engine & Database Tests', () => {
     const benefitsCount = db.getFirstSync<{ count: number }>('SELECT COUNT(*) as count FROM benefits');
     const docsCount = db.getFirstSync<{ count: number }>('SELECT COUNT(*) as count FROM required_documents');
 
-    assert.ok(rulesCount && rulesCount.count > 9000);
+    assert.ok(rulesCount && rulesCount.count > 6000);
     assert.ok(benefitsCount && benefitsCount.count > 4000);
-    assert.ok(docsCount && docsCount.count > 14000);
+    assert.ok(docsCount && docsCount.count === 0 /* documents are not published by the official source */);
   });
 
   it('evaluates low-income farmer in Goa in under 100ms offline', () => {

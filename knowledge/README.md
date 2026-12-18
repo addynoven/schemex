@@ -32,6 +32,10 @@ state column. `eligibility_parse_status`:
 
 The official source publishes no document lists, so there is no `required_documents` resource.
 
+## Provenance and history
+
+`data/source_manifest.csv` gives the official record id, URL and sha256 of the raw file for each scheme. `_changelog.md` records every data change with counts and dates. How the data is produced: `docs/DATA_PIPELINE.md`; how the earlier generated catalog was found and removed: `docs/HISTORY.md`.
+
 ## Rebuild and validate
 
 ```bash

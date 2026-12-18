@@ -1,5 +1,5 @@
 // Auto-generated from backend/knowledge/documents (Ground Truth OKF Registry)
-// Total 50 Canonical Government Documents across 4,143+ Schemes
+// Canonical document taxonomy (curated, not from the official source)
 
 export interface KnowledgeDocument {
   id: string;

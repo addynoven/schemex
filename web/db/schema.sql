@@ -67,6 +67,15 @@ CREATE INDEX IF NOT EXISTS schemes_category_idx ON schemes (category);
 CREATE INDEX IF NOT EXISTS schemes_fts_idx ON schemes USING GIN (
   to_tsvector('english', coalesce(name, '') || ' ' || coalesce(description, '') || ' ' || coalesce(ministry, '')));
 
+-- Structured eligibility derived from the official text (additive; the original eligibility_text is never modified).
+-- eligibility_parse_status: structured | partial | needs_manual_check | curated (hand-authored rules)
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS eligibility_parse_status TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS eligibility_parse_reason TEXT;
+ALTER TABLE schemes ADD COLUMN IF NOT EXISTS eligibility_parsed_at TIMESTAMPTZ;
+-- source: parsed (from a clause of the text) | structured (from a structured column) | NULL (legacy/curated); evidence = the clause
+ALTER TABLE eligibility_rules ADD COLUMN IF NOT EXISTS source TEXT;
+ALTER TABLE eligibility_rules ADD COLUMN IF NOT EXISTS evidence TEXT;
+
 CREATE TABLE IF NOT EXISTS benefits (
   id SERIAL PRIMARY KEY,
   scheme_id INTEGER NOT NULL REFERENCES schemes(id) ON DELETE CASCADE,

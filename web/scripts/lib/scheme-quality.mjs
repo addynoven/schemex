@@ -47,7 +47,7 @@ export function scoreScheme(s) {
   let score = 0;
 
   // name (15)
-  if (name.length < 5 || name.length > 160) hard.push("bad_name_length");
+  if (name.length < 5 || name.length > 400) hard.push("bad_name_length");
   else if (/\bPhase[- ]?\d+\b/i.test(name)) hard.push("phase_clone_name");
   else if (SCRAPER_BOILERPLATE.test(name)) hard.push("scraper_boilerplate_name");
   else if (PLACEHOLDER_NAME.test(name)) hard.push("placeholder_name");

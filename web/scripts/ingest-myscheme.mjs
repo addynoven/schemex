@@ -128,6 +128,7 @@ function plan(mapped, existing) {
 function report(mapped, missing, listed, results, skipped) {
   const sum = summarize(results);
   console.log(JSON.stringify({ listed, detail_missing: missing, mapped: mapped.length, skipped_existing: skipped, ...sum,
+    with_eligibility_text: results.filter((r) => r.scheme.eligibility_text).length,
     closed: results.filter((r) => r.scheme.closed).length,
     by_category: results.filter((r) => r.publish).reduce((m, r) => ((m[r.scheme.category] = (m[r.scheme.category] ?? 0) + 1), m), {}) }, null, 1));
   const pub = results.filter((r) => r.publish);
@@ -135,7 +136,7 @@ function report(mapped, missing, listed, results, skipped) {
   console.log("20 samples (id, name | ministry | state | category | score):");
   for (let i = 0, n = 0; i < pub.length && n < 20; i += step, n++) {
     const s = pub[i].scheme;
-    console.log(`- ${s.slug} | ${s.name} | ${s.ministry} | ${s.state} | ${s.category} | ${pub[i].score}`);
+    console.log(`- ${s.slug} | ${s.name} | ${s.ministry} | ${s.state} | ${s.category} | ${pub[i].score} | eligibility_text: ${s.eligibility_text ? "yes" : "no"}`);
   }
 }
 
@@ -162,22 +163,26 @@ else if (cmd === "plan") {
     console.log(`backup written: ${file}`);
     await c.query("BEGIN");
     try {
-      for (let i = 0; i < results.length; i += 100) {
-        for (const r of results.slice(i, i + 100)) {
-          const s = r.scheme;
-          const ins = await c.query(
-            `INSERT INTO schemes (slug,name,ministry,state,category,tags,description,status,application_url,official_website,launch_date,
-               source_url,source_id,eligibility_text,exclusions_text,application_process,unverified_fields,
-               quality_score,quality_flags,data_source,quality_checked_at)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,'myscheme',NOW())
-             ON CONFLICT (slug) DO NOTHING RETURNING id`,
-            [s.slug, s.name, s.ministry, s.state, s.category, s.tags, s.description, r.publish ? "active" : "quarantined", s.application_url,
-             s.official_website, s.launch_date, s.source_url, s.source_id, s.eligibility_text, s.exclusions_text, s.application_process,
-             s.unverified_fields, r.score, r.flags.join(",")],
-          );
-          if (ins.rows[0] && s.benefit)
-            await c.query("INSERT INTO benefits (scheme_id,title,description,benefit_type) VALUES ($1,$2,$3,$4)", [ins.rows[0].id, s.benefit.title, s.benefit.description, s.benefit.benefit_type]);
-        }
+      const cols = ["slug","name","ministry","state","category","tags","description","status","application_url","official_website","launch_date",
+        "source_url","source_id","eligibility_text","exclusions_text","application_process","unverified_fields","quality_score","quality_flags"];
+      const types = ["text","text","text","text","text","text","text","text","text","text","date","text","text","text","text","text","text","int","text"];
+      for (let i = 0; i < results.length; i += 500) { // batched: one round trip per 500 rows
+        const chunk = results.slice(i, i + 500);
+        const vals = chunk.map(({ scheme: s, publish, score, flags }) => [s.slug, s.name, s.ministry, s.state, s.category, s.tags, s.description,
+          publish ? "active" : "quarantined", s.application_url, s.official_website, s.launch_date, s.source_url, s.source_id,
+          s.eligibility_text, s.exclusions_text, s.application_process, s.unverified_fields, score, flags.join(",")]);
+        const arrays = cols.map((_, k) => vals.map((v) => v[k]));
+        const ins = await c.query(
+          `INSERT INTO schemes (${cols.join(",")},data_source,quality_checked_at)
+           SELECT ${cols.map((n) => "v." + n).join(",")}, 'myscheme', NOW()
+           FROM unnest(${cols.map((_, k) => `$${k + 1}::${types[k]}[]`).join(",")}) AS v(${cols.join(",")})
+           ON CONFLICT (slug) DO NOTHING RETURNING id, slug`, arrays);
+        const idBySlug = new Map(ins.rows.map((r) => [r.slug, r.id]));
+        const ben = chunk.filter((r) => r.scheme.benefit && idBySlug.has(r.scheme.slug));
+        if (ben.length)
+          await c.query(
+            "INSERT INTO benefits (scheme_id,title,description,benefit_type) SELECT * FROM unnest($1::int[],$2::text[],$3::text[],$4::text[])",
+            [ben.map((r) => idBySlug.get(r.scheme.slug)), ben.map((r) => r.scheme.benefit.title), ben.map((r) => r.scheme.benefit.description), ben.map((r) => r.scheme.benefit.benefit_type)]);
       }
       await c.query("COMMIT");
     } catch (e) { await c.query("ROLLBACK"); throw e; }

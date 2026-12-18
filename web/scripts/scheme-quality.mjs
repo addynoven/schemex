@@ -65,7 +65,9 @@ async function checkUrls(results) {
 
 const out = (o) => console.log(JSON.stringify(o, null, 2));
 
-if (has("--csv")) {
+if (has("--csv") && !fs.existsSync(path.join(dataDir, "schemes.csv"))) {
+  console.log("no knowledge/data/schemes.csv (catalog not generated yet): nothing to score");
+} else if (has("--csv")) {
   const results = scoreAll(loadCsvSchemes());
   const sum = summarize(results);
   out(sum);

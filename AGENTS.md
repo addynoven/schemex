@@ -15,7 +15,7 @@ The old Python/FastAPI backend is **v1, archived** in `archive/backend-python`
 
 | Service | Role | Where |
 |---|---|---|
-| Neon PostgreSQL (free; was Aiven until 2026-12) | all app data | `DATABASE_URL` in `web/.env.local` / Vercel env; restore with `pnpm db:setup` (see README) |
+| Neon PostgreSQL (free; was Aiven until 2026-12) | all app data | `DATABASE_URL` in `web/.env.local` / Vercel env; schema via `pnpm db:setup` (schema only); data via `web/scripts/ingest-myscheme.mjs` (see README) |
 | Cloudinary | document file storage | `web/src/app/api/vault/documents/*` |
 | Firebase Auth | sign-in / sign-up (live path) | `web/src/modules/auth/repositories/auth.repository.ts`, `web/src/lib/firebase.ts` |
 | Groq API | primary LLM (chat advisor) | `web/src/lib/chat-server.ts` |

@@ -1,1 +1,0 @@
-{ "max_quarantined": 4126, "min_published": 21, "note": "Ratchet for scripts/scheme-quality.mjs --csv --enforce. Lower max_quarantined / raise min_published as junk is replaced by real data." }

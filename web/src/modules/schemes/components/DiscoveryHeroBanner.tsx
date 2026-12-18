@@ -14,7 +14,7 @@ export function DiscoveryHeroBanner({ onCheckEligibility }: DiscoveryHeroBannerP
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCFCE7] border border-[#BBF7D0] text-[#166534] text-xs font-bold">
           <ShieldCheck className="h-3.5 w-3.5 text-[#166534]" />
-          Verified Directory · 4,148+ Government Schemes
+          Verified Directory · 4,700+ Government Schemes
         </div>
 
         <span className="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">

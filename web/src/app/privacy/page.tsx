@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               </h2>
               <p className="mb-2">Your data is strictly used for:</p>
               <ul className="list-disc list-inside space-y-1 pl-2 text-slate-400">
-                <li>Matching your profile against 4,140+ official government scheme eligibility rules.</li>
+                <li>Matching your profile against the official eligibility criteria of 4,700+ government schemes.</li>
                 <li>Securely organizing your documents in your personal encrypted vault.</li>
                 <li>Restoring your chat consultations and saved schemes across devices when you log in.</li>
                 <li>We <strong className="text-white">never</strong> sell, monetize, or share your data with commercial third-party advertisers.</li>

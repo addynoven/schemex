@@ -109,7 +109,9 @@ if (has("--csv")) {
       for (const r of results) {
         const synthetic = r.hard.some((h) => h.startsWith("synthetic") || h === "phase_clone_name");
         cols.id.push(r.scheme.id); cols.status.push(r.publish ? "active" : "quarantined"); cols.score.push(r.score);
-        cols.flags.push(r.flags.join(",")); cols.src.push(synthetic ? "generated_template" : "curated");
+        cols.flags.push(r.flags.join(","));
+        const prev = r.scheme.data_source;
+        cols.src.push(synthetic ? "generated_template" : prev && prev !== "generated_template" ? prev : "curated");
       }
       await client.query( // one round trip instead of one per row
         `UPDATE schemes s SET status=v.status, quality_score=v.score, quality_flags=v.flags, data_source=v.src, quality_checked_at=NOW()

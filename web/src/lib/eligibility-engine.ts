@@ -321,10 +321,12 @@ export function buildExplanation(
   const total = scheme.rules.length;
   const passed = passedCriteria.length;
   const percentage =
-    total === 0 ? 100 : Math.round((passed / total) * 1000) / 10;
+    total === 0 ? 0 : Math.round((passed / total) * 1000) / 10;
+  // No structured rules (e.g. ingested schemes whose criteria exist only as official text) means we
+  // cannot confirm eligibility: never report "eligible" for everyone.
   const status =
     total === 0
-      ? "eligible"
+      ? "nearly_eligible"
       : failedCriteria.length === 0
         ? "eligible"
         : percentage >= 50

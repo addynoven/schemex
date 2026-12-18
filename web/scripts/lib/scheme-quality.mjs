@@ -47,7 +47,7 @@ export function scoreScheme(s) {
   let score = 0;
 
   // name (15)
-  if (name.length < 5 || name.length > 160) hard.push("bad_name_length");
+  if (name.length < 5 || name.length > 400) hard.push("bad_name_length");
   else if (/\bPhase[- ]?\d+\b/i.test(name)) hard.push("phase_clone_name");
   else if (SCRAPER_BOILERPLATE.test(name)) hard.push("scraper_boilerplate_name");
   else if (PLACEHOLDER_NAME.test(name)) hard.push("placeholder_name");
@@ -72,7 +72,7 @@ export function scoreScheme(s) {
   else score += 20;
 
   if ((s.benefits ?? 0) > 0) score += 10; else soft.push("no_benefits");
-  if ((s.rules ?? 0) > 0) score += 10; else soft.push("no_eligibility_rules");
+  if ((s.rules ?? 0) > 0 || String(s.eligibility_text ?? "").trim().length >= 20) score += 10; else soft.push("no_eligibility_rules");
   if ((s.docs ?? 0) > 0) score += 10; else soft.push("no_documents");
 
   return { score, hard, soft, flags: [...hard, ...soft], publish: hard.length === 0 && score >= PUBLISH_THRESHOLD };

@@ -5,7 +5,7 @@ total_schemes: 4722
 total_central_categories: 8
 total_states: 36
 total_ministries: 368
-last_updated: "2026-12-18"
+last_updated: "2026-12-19"
 ---
 
 # Open Knowledge Framework — master index

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateAssistantReply, saveChatMessage } from "@/lib/chat-server";
 import { query } from "@/lib/db";
+import { rateLimit } from "@/lib/rate-limit";
+import { authorize, isDenied, type AuthContext } from "@/lib/route-auth";
 
-async function resolveSession(rawParam: string) {
+async function resolveSession(rawParam: string, auth: AuthContext) {
   const isNumeric = /^\d+$/.test(rawParam);
   let sessionRes;
   if (isNumeric) {
@@ -16,7 +18,8 @@ async function resolveSession(rawParam: string) {
       [rawParam]
     );
   }
-  return sessionRes.rows[0] || null;
+  const row = sessionRes.rows[0];
+  return row && (auth.isAdmin || row.user_id === auth.user.id) ? row : null;
 }
 
 export async function POST(
@@ -24,6 +27,10 @@ export async function POST(
   context: { params: Promise<{ sessionId: string }> },
 ) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
+    const limited = rateLimit(`advisor:${auth.user.id}`, 20, 60_000);
+    if (limited) return limited;
     const rawParam = (await context.params).sessionId;
     const { content } = await request.json();
 
@@ -34,18 +41,19 @@ export async function POST(
       );
     }
 
-    let session = await resolveSession(rawParam);
+    let session = await resolveSession(rawParam, auth);
 
     // If session doesn't exist yet, auto-provision it
     if (!session) {
       const createRes = await query(
         `INSERT INTO chat_sessions (user_id, title, language_code, session_uid, created_at, updated_at)
-         VALUES (1, 'New Welfare Consultation', 'en', $1, NOW(), NOW())
-         ON CONFLICT (session_uid) DO UPDATE SET title = EXCLUDED.title, updated_at = NOW()
+         VALUES ($2, 'New Welfare Consultation', 'en', $1, NOW(), NOW())
+         ON CONFLICT (session_uid) DO UPDATE SET updated_at = NOW() WHERE chat_sessions.user_id = EXCLUDED.user_id
          RETURNING id, user_id, title, session_uid`,
-        [rawParam]
+        [rawParam, auth.user.id]
       );
       session = createRes.rows[0];
+      if (!session) return NextResponse.json({ error: "Chat session not found" }, { status: 404 });
     }
 
     const cleanContent = String(content).trim();

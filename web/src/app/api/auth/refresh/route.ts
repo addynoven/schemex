@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     const token =
       getToken(request) ||
       (await request.json().catch(() => ({}))).refresh_token;
-    const userId = token ? getUserIdFromToken(token) : null;
+    const userId = token ? getUserIdFromToken(token, true) : null;
     if (!userId)
       return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
     const result = await query<{ role: string }>(

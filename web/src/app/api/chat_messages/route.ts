@@ -1,15 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { authorize, isDenied } from '@/lib/route-auth';
 
 // POST /api/chat_messages
 export async function POST(request: NextRequest) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const body = await request.json();
     const items = Array.isArray(body) ? body : [body];
     const inserted: any[] = [];
 
     for (const msg of items) {
-      const sessionId = Number(msg.session_id) || 1;
+      const sessionId = Number(msg.session_id);
+      const own = await query('SELECT 1 FROM chat_sessions WHERE id = $1 AND user_id = $2', [sessionId, auth.userId]);
+      if (!own.rowCount) continue;
       const sender = msg.sender || 'user';
       const content = msg.content || '';
       const citations = Array.isArray(msg.citations) ? msg.citations : [];
@@ -30,6 +35,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(inserted, { status: 201 });
   } catch (error: any) {
     console.error('Failed to insert chat_messages:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

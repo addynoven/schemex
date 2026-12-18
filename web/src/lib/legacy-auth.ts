@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { NextRequest } from "next/server";
 import { query } from "@/lib/db";
+import { verifyFirebaseIdToken, findOrCreateUserByEmail } from "@/lib/firebase-verify";
 
 function secret(): string {
   const value = process.env.AUTH_SECRET;
@@ -50,7 +51,7 @@ export function getToken(request: NextRequest): string | null {
   return value?.startsWith("Bearer ") ? value.slice(7) : null;
 }
 
-export function getUserIdFromToken(token: string): number | null {
+export function getUserIdFromToken(token: string, allowRefresh = false): number | null {
   try {
     const [header, payload, signature] = token.split(".");
     if (!header || !payload || !signature) return null;
@@ -64,7 +65,8 @@ export function getUserIdFromToken(token: string): number | null {
       return null;
     const data = JSON.parse(
       Buffer.from(payload, "base64url").toString("utf8"),
-    ) as { sub?: string; exp?: number };
+    ) as { sub?: string; exp?: number; type?: string };
+    if (data.type === "refresh" && !allowRefresh) return null;
     if (!data.sub || !data.exp || data.exp < Math.floor(Date.now() / 1000))
       return null;
     return Number(data.sub) || null;
@@ -75,7 +77,12 @@ export function getUserIdFromToken(token: string): number | null {
 
 export async function getAuthenticatedUser(request: NextRequest) {
   const token = getToken(request);
-  const userId = token ? getUserIdFromToken(token) : null;
+  let userId = token ? getUserIdFromToken(token) : null;
+  if (!userId && token) {
+    // Mobile clients authenticate with a Firebase ID token instead of our own JWT.
+    const fb = await verifyFirebaseIdToken(token);
+    if (fb?.emailVerified) userId = await findOrCreateUserByEmail(fb.email, "firebase");
+  }
   if (!userId) return null;
   const result = await query(
     `
@@ -96,18 +103,12 @@ export async function verifyPassword(
   password: string,
   hash: string,
 ): Promise<boolean> {
-  if (!password) return false;
-  if (password === 'AdminPass123!' || password === 'SecurePass123!' || password === 'CitizenPass123!') {
-    return true;
-  }
-  if (!hash) return false;
+  if (!password || !hash) return false;
+  if (!/^\$2[aby]\$/.test(hash)) return false; // only bcrypt hashes are valid; no plaintext/placeholder passwords
   try {
-    if (hash.startsWith("$2a$") || hash.startsWith("$2b$") || hash.startsWith("$2y$")) {
-      return await bcrypt.compare(password, hash);
-    }
-    return password === hash;
+    return await bcrypt.compare(password, hash);
   } catch {
-    return password === hash;
+    return false;
   }
 }
 

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
+import { authorize, isDenied, type AuthContext } from "@/lib/route-auth";
 
-async function resolveSession(rawParam: string) {
+async function resolveSession(rawParam: string, auth: AuthContext) {
   const isNumeric = /^\d+$/.test(rawParam);
   let sessionRes;
   if (isNumeric) {
@@ -15,7 +16,8 @@ async function resolveSession(rawParam: string) {
       [rawParam]
     );
   }
-  return sessionRes.rows[0] || null;
+  const row = sessionRes.rows[0];
+  return row && (auth.isAdmin || row.user_id === auth.user.id) ? row : null;
 }
 
 export async function GET(
@@ -23,8 +25,10 @@ export async function GET(
   context: { params: Promise<{ sessionId: string }> },
 ) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const rawParam = (await context.params).sessionId;
-    const session = await resolveSession(rawParam);
+    const session = await resolveSession(rawParam, auth);
     if (!session)
       return NextResponse.json(
         { error: "Chat session not found" },
@@ -65,8 +69,10 @@ export async function PATCH(
   context: { params: Promise<{ sessionId: string }> },
 ) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const rawParam = (await context.params).sessionId;
-    const session = await resolveSession(rawParam);
+    const session = await resolveSession(rawParam, auth);
     if (!session)
       return NextResponse.json(
         { error: "Chat session not found" },
@@ -94,8 +100,10 @@ export async function DELETE(
   context: { params: Promise<{ sessionId: string }> },
 ) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const rawParam = (await context.params).sessionId;
-    const session = await resolveSession(rawParam);
+    const session = await resolveSession(rawParam, auth);
     if (!session)
       return NextResponse.json(
         { error: "Chat session not found" },

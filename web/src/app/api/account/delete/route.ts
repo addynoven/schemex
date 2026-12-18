@@ -1,26 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { authorize, isDenied } from '@/lib/route-auth';
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const userId = Number(body.userId);
-    const email = body.email ? String(body.email).trim().toLowerCase() : null;
-
-    if (!userId && !email) {
-      return NextResponse.json({ error: 'Missing userId or email' }, { status: 400 });
-    }
-
-    // Resolve user ID if only email provided
-    let resolvedUserId = userId;
-    if (!resolvedUserId && email) {
-      const uRes = await query<{ id: number }>('SELECT id FROM users WHERE LOWER(email) = $1', [email]);
-      if (uRes.rows[0]) {
-        resolvedUserId = uRes.rows[0].id;
-      } else {
-        return NextResponse.json({ error: 'User not found' }, { status: 404 });
-      }
-    }
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
+    const body = await request.json().catch(() => ({}));
+    // Users may only delete themselves; admins may name another user.
+    const resolvedUserId = auth.isAdmin && Number(body.userId) ? Number(body.userId) : auth.user.id;
 
     // Cascade delete: chat_messages, chat_sessions, user_documents, profiles, users
     await query(
@@ -39,6 +27,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error: any) {
     console.error('Failed to purge user:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

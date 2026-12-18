@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
+import { authorize, isDenied } from '@/lib/route-auth';
 
 export async function GET(
   request: NextRequest,
@@ -7,7 +8,10 @@ export async function GET(
 ) {
   try {
     const { searchParams } = new URL(request.url);
-    const userId = Number(searchParams.get("user_id"));
+    const claimed = Number(searchParams.get("user_id")) || null;
+    const auth = await authorize(request, claimed);
+    if (isDenied(auth)) return auth;
+    const userId = auth.userId;
     const schemeId = Number((await context.params).schemeId);
     if (!userId || !schemeId || isNaN(userId) || userId > 2147483647 || userId < 1) {
       return NextResponse.json(

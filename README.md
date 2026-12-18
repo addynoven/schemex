@@ -112,6 +112,8 @@ make dev
 | `make db-up` / `make db-down` | Optional local Postgres + MinIO via Docker |
 | `make up` / `make down` | Full stack in Docker (web in production mode) |
 
+**Production deploys:** production runs on Vercel (project `web`), which is not git-connected; after merging to `master`, deploy manually with `cd web && vercel deploy --prod`.
+
 **Database provider (2026-12):** PostgreSQL moved from Aiven (its free instance was powered off and the host stopped resolving) to **Neon** (free plan, project `schemex`, AWS us-east-1, Postgres 18, database `neondb`). Neon scales to zero but wakes on the next connection, so the data is never lost to idling. Schema: `web/db/schema.sql`; data: `knowledge/data/*.csv`.
 
 ---

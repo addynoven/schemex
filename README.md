@@ -21,7 +21,7 @@ Next.js 16 Route Handlers & Official TypeScript MCP Server
       │            \                  \                    \
       ▼             ▼                  ▼                    ▼
 PostgreSQL      Eligibility        AI Advisor           Document Vault
-(Aiven Cloud)   Engine             Vercel AI SDK        Cloudinary
+(Neon)          Engine             Vercel AI SDK        Cloudinary
                 Deterministic      Groq (Llama 3.3)     (Files) +
                 Rule Evaluation    -> Gemini Failover   Firebase Auth
 ```
@@ -107,10 +107,49 @@ make dev
 | `make full-dev` | Also start optional local Docker Postgres/MinIO first |
 | `make lint` | oxlint the web app |
 | `make clean` | Remove Next.js build/dev caches |
-| `cd web && pnpm test` | Run Vitest unit & multi-turn advisor suite (24 tests) |
+| `cd web && pnpm test` | Run the Vitest suite |
 | `python3 scripts/eval_advisor.py` | Run 25-query benchmark evaluation suite against live API |
 | `make db-up` / `make db-down` | Optional local Postgres + MinIO via Docker |
 | `make up` / `make down` | Full stack in Docker (web in production mode) |
+
+**Database provider (2026-12):** PostgreSQL moved from Aiven (its free instance was powered off and the host stopped resolving) to **Neon** (free plan, project `schemex`, AWS us-east-1, Postgres 18, database `neondb`). Neon scales to zero but wakes on the next connection, so the data is never lost to idling. Schema: `web/db/schema.sql`; data: `knowledge/data/*.csv`.
+
+---
+
+## Run and restore
+
+**Run locally**
+
+```bash
+cd web && pnpm install
+cp .env.example .env.local        # fill in values; never commit .env.local
+pnpm dev                          # http://localhost:3000
+pnpm test                         # vitest
+```
+
+**Restore / rebuild the database** (new empty Postgres, e.g. a new Neon project):
+
+```bash
+cd web
+DATABASE_URL='<pooled connection string>' pnpm db:setup   # creates tables, imports ~4,147 schemes with benefits, rules and documents
+```
+
+The script is idempotent: it re-applies the schema and reloads the scheme tables (user tables are untouched). Then set `DATABASE_URL` on Vercel (Production) and redeploy:
+
+```bash
+cd web
+vercel env rm DATABASE_URL production --yes
+vercel env add DATABASE_URL production --sensitive      # paste the connection string
+vercel deploy --prod
+```
+
+The Vercel project is **not** git-connected, so merging to `master` does not deploy; run `vercel deploy --prod` from `web/`.
+
+**Required production env vars:** `DATABASE_URL`, `AUTH_SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY` (advisor; without them it falls back to basic search answers), Cloudinary variables for the vault. Optional: `REDIS_URL`/`VALKEY_URL` (cache). Firebase web config has built-in defaults. In Firebase Console > Authentication > Settings > Authorized domains, add the Vercel domain or Google sign-in is blocked.
+
+**Make an admin:** sign in once with Google, then `UPDATE users SET role='admin' WHERE email='<your email>';` (admin is never granted automatically).
+
+**Mobile:** `cd mobile && pnpm install && pnpm typecheck && pnpm test`. The app defaults to the live API (`https://web-omega-six-40.vercel.app/api`); override with `EXPO_PUBLIC_API_URL`. Native builds are done on the Mac, not on the server.
 
 ---
 
@@ -118,7 +157,7 @@ make dev
 
 **v1 (2025, `archive/backend-python/`)** — FastAPI modular monolith: SQLAlchemy, Alembic, Valkey caching, MinIO object storage, LangGraph chat orchestration. Fully tested (46 test files).
 
-**The Hosting Pivot (2026-11)** — Free-tier Python hosting (Render/Fly/Koyeb) suffers from cold starts and sleeps after inactivity, resulting in broken demo URLs and high downtime. Rather than fighting fragile free hosting, the backend was ported into **Next.js 16 route handlers serverless on Vercel** (always-on, sub-second boot, zero infrastructure overhead) with cloud-managed PostgreSQL (Aiven) and Cloudinary replacing MinIO. Python is retained strictly where it shines: in developer-facing evaluation CLI benchmarks (`scripts/eval_advisor.py`).
+**The Hosting Pivot (2026-11)** — Free-tier Python hosting (Render/Fly/Koyeb) suffers from cold starts and sleeps after inactivity, resulting in broken demo URLs and high downtime. Rather than fighting fragile free hosting, the backend was ported into **Next.js 16 route handlers serverless on Vercel** (always-on, sub-second boot, zero infrastructure overhead) with cloud-managed PostgreSQL and Cloudinary replacing MinIO. Python is retained strictly where it shines: in developer-facing evaluation CLI benchmarks (`scripts/eval_advisor.py`).
 
 ---
 

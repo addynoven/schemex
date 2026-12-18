@@ -17,7 +17,7 @@ export async function GET() {
         COUNT(*)::text AS total_schemes,
         COALESCE(MAX(updated_at), MAX(created_at), NOW())::text AS last_updated_at,
         EXTRACT(EPOCH FROM COALESCE(MAX(updated_at), MAX(created_at), NOW()))::BIGINT::text AS version
-      FROM schemes;
+      FROM schemes WHERE status = 'active';
     `;
 
     const res = await query<VersionRow>(sql);

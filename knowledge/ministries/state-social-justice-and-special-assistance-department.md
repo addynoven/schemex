@@ -1,0 +1,68 @@
+---
+type: "ministry"
+id: "state-social-justice-and-special-assistance-department"
+name: "Social Justice and Special Assistance Department"
+level: "state"
+schemes_count: 56
+---
+
+# Social Justice and Special Assistance Department
+
+56 active scheme(s):
+
+- [Aam Aadmi Bima Yojana (Maharashtra)](../schemes/states/maharashtra/aabym.md)
+- [Award Of Stipend To VJNT And SBC Students Studying In ITI](../schemes/states/maharashtra/awvsssi.md)
+- [Financial Assistance For Aids And Appliances For Disabled Persons](../schemes/states/maharashtra/faaadp.md)
+- [Financial Assistance To Disabled For Self Employment](../schemes/states/maharashtra/fadse.md)
+- [Financial Assistance To Self-Employment For Trained Disabled Persons](../schemes/states/maharashtra/fasetdp.md)
+- [Financial Assistance to Newlyweds under Kanyadan Yojana (Vijabhaj)](../schemes/states/maharashtra/fatnukyv.md)
+- [Grant In Aid To Old Age Home](../schemes/states/maharashtra/gaoah.md)
+- [Homes For Intellectually Impaired Persons](../schemes/states/maharashtra/hiip.md)
+- [Incentive given to Encourage Inter caste Marriages](../schemes/states/maharashtra/igteicm.md)
+- [Indira Gandhi National Disability Pension Scheme (Maharashtra)](../schemes/states/maharashtra/igndpsm.md)
+- [Indira Gandhi National Old Age Pension Scheme (Maharashtra)](../schemes/states/maharashtra/igoapsm.md)
+- [Indira Gandhi National Widow Pension Scheme (Maharashtra)](../schemes/states/maharashtra/ignwpsm.md)
+- [Karma Veer Dadasaheb Gaikwad Sabalikaran & Swabhiman Yojana](../schemes/states/maharashtra/kvdgssy.md)
+- [Karmaveer Padmashri Dadasaheb Gaikwad Birth Centenary And Prize Distribution](../schemes/states/maharashtra/kpdgbcpd.md)
+- [LIDCOM 50% Subsidy Scheme](../schemes/states/maharashtra/l50ss.md)
+- [LIDCOM Education Loan Scheme](../schemes/states/maharashtra/lels.md)
+- [LIDCOM Gattai Stall Scheme](../schemes/states/maharashtra/lgss.md)
+- [LIDCOM Margin Money Loan Scheme](../schemes/states/maharashtra/lmmls.md)
+- [LIDCOM Training Scheme](../schemes/states/maharashtra/lts.md)
+- [Long Term-Loan to SC Co-op Spinning Mills under Special Component Plan](../schemes/states/maharashtra/ltltscosmuscp.md)
+- [Mahila Kisan Yojana (Maharashtra)](../schemes/states/maharashtra/mkym.md)
+- [Mahila Samridhi Yojana (Maharashtra)](../schemes/states/maharashtra/msym.md)
+- [Maintenance Allowance To Backward Class Students Under Training In Sainik Schools](../schemes/states/maharashtra/mabcstss.md)
+- [Maintenance Allowance To VJNT And SBC Students Studying In Professional Courses And Living In Hostel Attached To Professional Colleges](../schemes/states/maharashtra/pmavssspc.md)
+- [Matrimonial Incentives](../schemes/states/maharashtra/mi-maha.md)
+- [Merit Awards](../schemes/states/maharashtra/ma-maha.md)
+- [Meritorious Scholarships To Vjnt And Sbc Students Studying In Secondary Schools](../schemes/states/maharashtra/msvss.md)
+- [Micro Credit Finance](../schemes/states/maharashtra/mcf.md)
+- [National Family Benefit Scheme (Maharashtra)](../schemes/states/maharashtra/nfbsm.md)
+- [Non-Governmental Aided Organization (Special Schools And Vocational Training Centre) For Disabled](../schemes/states/maharashtra/ngaossandvtd.md)
+- [Opening And Maintenance Of Public School (Vidya Niketan) For Vimukta Jatis And Nomadic Tribes](../schemes/states/maharashtra/omps.md)
+- [Opening And Running Junior Colleges For VJNT Students Run By Voluntary Agencies](../schemes/states/maharashtra/orjcvsrva.md)
+- [Post-Matric Scholarship To VJNT Students - Maharashtra](../schemes/states/maharashtra/pmsvs-maharashtra.md)
+- [Providing Mini Tractor and its Sub Parts to the Self Help Group of Scheduled Castes](../schemes/states/maharashtra/pmtaispttshgosc.md)
+- [Providing Tin stalls to Gatai Kamgar](../schemes/states/maharashtra/ptstgk.md)
+- [Rajarshri Chhatrapati Shahu Maharaj Merit Scholarship](../schemes/states/maharashtra/rcsmms.md)
+- [Ramai Awas (Gharkul) Scheme for SC & Nav-Buddha (Urban and Rural)](../schemes/states/maharashtra/rassnb.md)
+- [Sanjay Gandhi Niradhar Grant Scheme](../schemes/states/maharashtra/sgngs.md)
+- [Savitribai Phule Scholarship For V.J.N.T And S.B.C Girls Students Studying In 8th To 10 Std](../schemes/states/maharashtra/sps.md)
+- [Savitribai Phule Scholarship For V.J.N.T. And S.B.C. Girl Students Studying In 5th To 7th Standard](../schemes/states/maharashtra/spsvsgs.md)
+- [Shahu, Phule, Ambedkar Award](../schemes/states/maharashtra/spaa.md)
+- [Shravanbal Seva State Pension Scheme](../schemes/states/maharashtra/sbssps.md)
+- [Special Education And Vocational Training Through Government Institutions](../schemes/states/maharashtra/sevtgi.md)
+- [State Post-metric Scholarship For Disabled](../schemes/states/maharashtra/spmsd.md)
+- [State Pre-metric Scholarship For Disabled](../schemes/states/maharashtra/spremsd.md)
+- [Stipends To Trainees In Industrial Training Institute](../schemes/states/maharashtra/stiti.md)
+- [Swarnima](../schemes/states/maharashtra/sma.md)
+- [Term Loan Scheme](../schemes/states/maharashtra/tls.md)
+- [The Scheme Of State Award For Disabled](../schemes/states/maharashtra/tssad.md)
+- [Training Of Motor Driving To VJNT, SBS & OBC](../schemes/states/maharashtra/tmdvso.md)
+- [Tuition Fees And Examination Fees To Vjnt Students](../schemes/states/maharashtra/tfefvs.md)
+- [Tuition Fees And Examination Fees To Vjnt/sbc Students Studying In High Schools](../schemes/states/maharashtra/tfefvssshs.md)
+- [Vasantrao Naik Merit Awards To The Vjnt Students Who Came First In State Or First In Board Of 10th And 12th Standard Examination](../schemes/states/maharashtra/vnmatv.md)
+- [Vasantrao Naik Tanda / Basti Development Scheme](../schemes/states/maharashtra/vntbds.md)
+- [Vocational Training For VJNT And SBC Candidates Studying In Government Industrial Training Institute](../schemes/states/maharashtra/vtvscsgit.md)
+- [Yashwantrao Chavan Mukta Vasahat Yojana for VJNTs](../schemes/states/maharashtra/ycmvyfvjnts.md)

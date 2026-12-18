@@ -1,0 +1,1 @@
+{ "max_quarantined": 425, "min_published": 4297, "note": "Ratchet for web/scripts/scheme-quality.mjs --csv --enforce over the regenerated catalog (real data). The CSV scorer is stricter than the DB (it also counts missing derived rules/documents). Lower max_quarantined / raise min_published as data improves; never loosen." }

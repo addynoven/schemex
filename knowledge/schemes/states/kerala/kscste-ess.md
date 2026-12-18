@@ -1,0 +1,75 @@
+---
+type: "scheme"
+id: "kscste-ess"
+slug: "kscste-ess"
+title: "KSCSTE Emeritus Scientist Scheme"
+ministry: "Science and Technology Department"
+ministry_ref: "../../../ministries/state-science-and-technology-department.md"
+government_level: "state"
+state: "Kerala"
+category: "Social Welfare"
+official_source: "https://www.myscheme.gov.in/schemes/kscste-ess"
+official_portal: ""
+eligibility_parse_status: "partial"
+last_verified_at: "2026-12-18"
+tags:
+  - "Emeritus"
+  - "Scientist"
+  - "Superannuated"
+  - "Research"
+  - "Fellowship"
+---
+
+# KSCSTE Emeritus Scientist Scheme
+
+## 1. Overview
+The scheme “KSCSTE Emeritus Scientist Scheme” helps to provide opportunity to superannuated outstanding scientists to pursue research in their respective field of specialization and to harness their knowledge and erudition for the development of State.
+
+## 2. Benefits
+**Cash**
+
+Selected candidates are eligible for:
+1.	Monthly fellowship of ₹31,000/- for a maximum period of 3 years.
+2.	An annual Contingent grant of ₹1,00,000/- eligible for the entire project duration.
+3.	Technical Assistance in the form of a Project Fellow can be appointed to support research activity.
+4.	Fellowship will be given for a period not exceeding three years, (Maximum duration of the project - 3 Years).
+
+## 3. Eligibility (official text)
+1. Applicant should be a Permanent Resident of Kerala.
+   1. Candidates should be retired scientists/academicians in Kerala by birth or domicile and should have worked as a scientist/academician in reputed institutions with commendable scientific achievements.
+   1. Candidate should apply within 5 years of superannuation.
+   1. The candidate should have published a minimum of 3 peer-reviewed research papers with SCI-indexed journals with an impact factor greater than 2.0 or should have filed at least one patent in the last 3 years of application.
+   1. Those who have availed Emeritus Scientist Fellowship earlier (from KSCSTE or elsewhere) are not eligible to apply.
+   1. The Research Centre selected for the proposed work should be the R&D Centres of KSCSTE.
+
+## 4. Machine-checkable criteria (derived, status: `partial`)
+- `state eq Kerala` — Resident of Kerala
+- `age lte 5` — Age at most 5 years _(from: “Candidate should apply within 5 years of superannuation”)_
+
+_The official text contains further conditions that are not listed here._
+
+## Application process
+Mode: Online
+
+Eligible applicants may apply online in the KSCSTE Web Portal for New applications at the following link: [https://submit.kscste.kerala.gov.in/](https://submit.kscste.kerala.gov.in/)
+> **Scrutiny of the Application:**
+
+Preliminary scrutiny of the application is carried out for verification of basic eligibility conditions and supporting documents.
+> **Peer review:**
+
+All eligible applications are subjected to peer review by five subject experts (3 within & 2 outside the state) in the relevant area of research. Proposals with at least three reviews graded greater than 5 (on 10 point scale) are only considered for further processing.
+> **Presentation before Expert Committee:**
+
+Proposals that have passed the peer review requirements will be invited for presentation before the Programme Advisory Committee. One or two reviewers will serve as additional Subject Expert during the PAC meeting. On favorable recommendation by the PAC, the proposal will be considered for funding by KSCSTE. The applicants will be informed of the decision and will be asked to execute an Agreement as per the guidelines of the scheme.
+> **Contact Details:**
+
+Scientist-in-charge (KSCSTE-ESS), Kerala State Council for Science Technology and Environment,
+Sasthra Bhavan, Pattom, Thiruvananthapuram – 695004,
+Tel: +91 471 2548402, E-mail : jaya.kscste@kerala.gov.in, sasthrabodhini2011@gmail.com
+> **For queries:**
+
+E-mail : jaya.kscste@kerala.gov.in, sasthrabodhini2011@gmail.com
+Tel: 0471-2548402
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

@@ -1,0 +1,302 @@
+{
+  "profile": "data-package",
+  "name": "india-welfare-schemes-okf",
+  "title": "Indian Government Welfare Schemes (official myscheme.gov.in records)",
+  "description": "4722 active central and state schemes with official eligibility text, benefit text, application process and deterministic structured eligibility rules.",
+  "version": "3.0.0",
+  "created": "2026-12-18T23:22:41.264Z",
+  "homepage": "https://github.com/addynoven/schemex",
+  "licenses": [
+    {
+      "name": "GODL-India",
+      "title": "Government Open Data License - India",
+      "path": "https://data.gov.in/government-open-data-license-india"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MyScheme.gov.in",
+      "path": "https://www.myscheme.gov.in"
+    }
+  ],
+  "resources": [
+    {
+      "name": "schemes",
+      "path": "data/schemes.csv",
+      "profile": "tabular-data-resource",
+      "title": "Active schemes (official myscheme.gov.in records)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "ministry",
+            "type": "string"
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "is_central",
+            "type": "integer",
+            "constraints": {
+              "enum": [
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "benefit_summary",
+            "type": "string"
+          },
+          {
+            "name": "rules_count",
+            "type": "integer"
+          },
+          {
+            "name": "application_url",
+            "type": "string"
+          },
+          {
+            "name": "source_url",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "eligibility_text",
+            "type": "string"
+          },
+          {
+            "name": "eligibility_parse_status",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "structured",
+                "partial",
+                "needs_manual_check"
+              ]
+            }
+          },
+          {
+            "name": "last_verified_at",
+            "type": "date"
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "eligibility_rules",
+      "path": "data/eligibility_rules.csv",
+      "profile": "tabular-data-resource",
+      "title": "Structured eligibility rules derived from the official text",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "scheme_slug",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "field_name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "operator",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rule_value",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "parsed",
+                "structured"
+              ]
+            }
+          },
+          {
+            "name": "evidence",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "scheme_slug",
+            "reference": {
+              "resource": "schemes",
+              "fields": "slug"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "benefits",
+      "path": "data/benefits.csv",
+      "profile": "tabular-data-resource",
+      "title": "Official benefit text per scheme",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "scheme_slug",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "benefit_type",
+            "type": "string"
+          },
+          {
+            "name": "details",
+            "type": "string"
+          }
+        ],
+        "primaryKey": "id",
+        "foreignKeys": [
+          {
+            "fields": "scheme_slug",
+            "reference": {
+              "resource": "schemes",
+              "fields": "slug"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ministries",
+      "path": "data/ministries.csv",
+      "profile": "tabular-data-resource",
+      "title": "Ministries / departments with at least one active scheme",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "slug",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "central",
+                "state"
+              ]
+            }
+          },
+          {
+            "name": "schemes_count",
+            "type": "integer",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "slug"
+      }
+    }
+  ]
+}

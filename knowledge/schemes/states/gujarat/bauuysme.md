@@ -1,0 +1,71 @@
+---
+type: "scheme"
+id: "bauuysme"
+slug: "bauuysme"
+title: "Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Raising Capital through SME Exchange"
+ministry: "Industries and Mines Department"
+ministry_ref: "../../../ministries/state-industries-and-mines-department.md"
+government_level: "state"
+state: "Gujarat"
+category: "Business & Finance"
+official_source: "https://www.myscheme.gov.in/schemes/bauuysme"
+official_portal: ""
+eligibility_parse_status: "needs_manual_check"
+last_verified_at: "2026-12-18"
+tags:
+  - "Business"
+  - "Entrepreneurship"
+  - "MSMEs"
+  - "Start Up"
+  - "Scheduled Caste"
+  - "Scheduled Tribe"
+---
+
+# Dr.Babasaheb Ambedkar Udyog Uday Yojana: Assistance for Raising Capital through SME Exchange
+
+## 1. Overview
+The scheme "Dr.Babasaheb Ambedkar Udyog Uday Yojana" aims to support SC/ST entrepreneurs and strengthen MSMEs, making them globally competitive.
+
+## 2. Benefits
+**Cash**
+
+- **Financial Assistance:** MSMEs can receive up to 30% of the total expenditure incurred for raising capital through SME Exchange with a maximum up to ₹5,00,000/-.  - **Support from GVFL:** Gujarat Venture Finance Limited (GVFL) may take equity in enterprises registered with the SME Exchange.
+
+## 3. Eligibility (official text)
+1. The firm must be a Micro/Small/Medium enterprise run by SC/ST entrepreneur.
+   1. The enterprise must have successfully raised equity capital through an SME Exchange.
+   1. Enterprise shall have to apply within one year from the listing date in SME Exchange.
+
+> **Note:** 
+
+  - **SC/ST Enterprise:** SC/ST Enterprise means the enterprise in which contribution of SC/ST entrepreneur is 51% or more.
+
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+- `state eq Gujarat` — Resident of Gujarat
+
+## 5. Exclusions
+<br>
+
+## Application process
+Mode: Online
+
+> **Registration Process:**
+
+**Step-1:** Visit the [Investor Facilitation Portal (IFP)](https://ifp.gujarat.gov.in/DIGIGOV/) portal. Click on "New Investor Registration" to access the registration form.
+**Step-2:** Fill in the Registration Form. Click on "Submit". 
+**Step-3:** Verify the E-mail ID using the link sent on your registered E-mail ID.
+**Step-4:** After verification, you will be registered successfully.
+<br>
+
+> **Post-Registration Process:**
+
+**Step-1:** Visit the [Investor Facilitation Portal (IFP)](https://ifp.gujarat.gov.in/DIGIGOV/) portal. Click on "Login".
+**Step-2:** Enter the email address and password you used during registration.
+**Step-3:** Click the "Login" button to access your account.
+**Step-4:** Now fill in the required details and mandatory documents about your business to complete the application process.
+<br>
+
+> **Helpdesk****:** [Contact Here.](https://ifp.gujarat.gov.in/DIGIGOV/IFP-pages/contact.jsp?pagedisp=static)
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

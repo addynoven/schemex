@@ -1,0 +1,74 @@
+---
+type: "scheme"
+id: "otfs-t"
+slug: "otfs-t"
+title: "One Time Financial Support for Economically Weaker Meritorious ST Students"
+ministry: "Department Of Tribal Welfare"
+ministry_ref: "../../../ministries/state-department-of-tribal-welfare.md"
+government_level: "state"
+state: "Tripura"
+category: "Education"
+official_source: "https://www.myscheme.gov.in/schemes/otfs-t"
+official_portal: ""
+eligibility_parse_status: "partial"
+last_verified_at: "2026-12-18"
+tags:
+  - "Financial Assistance"
+  - "Student"
+  - "Schedule Tribe"
+  - "Professional Courses"
+---
+
+# One Time Financial Support for Economically Weaker Meritorious ST Students
+
+## 1. Overview
+The "One Time Financial Support for Economically Weaker Meritorious ST Students" scheme aims to provide financial assistance ₹1,00,000/- to the economically weaker meritorious schedule tribe students to pursue different professional & other courses in government-recognized institutes/colleges.
+
+## 2. Benefits
+**Cash**
+
+> **Financial Support:** 
+
+A one-time financial support of ₹1,00,000/- will be provided to selected students in two installments:
+
+- 1st Installment: ₹50,000/- released immediately after selection.- 2nd Installment: ₹50,000/- upon production of pass certificates for the 1st year course.
+
+## 3. Eligibility (official text)
+1. The student should be a domicile of Tripura.
+1. The student should belong to the Scheduled Tribe (ST) community.
+1. The student should have passed Class 10th (Madhyamik) for pre-12th courses or Class 12th (H.S level) for post-12th courses in 2022 with at least 45% marks.1. The student must have taken admission in any professional course listed in [Annexure-A and Annexure-B](https://twd.tripura.gov.in/sites/default/files/Notification_for_Public_Domain-OTFS.pdf) during the academic year 2022-23, with a course duration of at least 2 years.
+
+## 4. Machine-checkable criteria (derived, status: `partial`)
+- `state eq Tripura` — Resident of Tripura
+- `caste_category eq st` — Category: ST _(from: “The student should belong to the Scheduled Tribe (ST) community”)_
+
+_The official text contains further conditions that are not listed here._
+
+## 5. Exclusions
+- The scheme will not prevent eligible candidates from receiving the Post Matric Scholarship as per the norms.
+- Courses listed in [Annexure-C](https://twd.tripura.gov.in/sites/default/files/Notification_for_Public_Domain-OTFS.pdf) are not recommended under the OTFS scheme.
+
+## Application process
+Mode: Online
+
+> ***NSP Registration Process for Fresh Application:***
+
+**Step 01**: The students applying for the scholarship for the first time need to "Register" using the icon “New Registration” at the NSP Portal URL - [https://scholarships.gov.in/](https://scholarships.gov.in/), by providing accurate and correct information as per their documents.
+**Step 02:** After successfully getting the registration done, students will get their “Student Registration ID”.
+**Step 03:** Through “Student Registration ID” students will be able to login into the account using the icon “Fresh Application” at NSP Portal.
+<br>
+
+> ***Application Process for "One-Time Financial Support":***
+
+_All eligible students will receive an auto-generated message from the portal notifying them of their eligibility._
+
+  - Go to [https://bms.tripura.gov.in](https://bms.tripura.gov.in/bms/index.jsp?NICBMSSecurity=66M5-CY12-7G0E-I60I-4VPI-W8WY-5AKG-269V) and select &quot;**Citizen Login**.&quot;
+
+  - If you haven’t registered yet, click on "**Register here**" and fill in your Name, Email ID, and Mobile number.  - After receiving the OTP on your mobile number or email ID, enter it to complete the verification.
+  - Once the profile page is open, fill in the ration card number to fetch your details.
+  - You will receive a message confirming that your profile is complete.
+  - Click on "**Apply Online**" and select the scheme titled "One-Time Financial Support for Economically Weaker Meritorious ST Students" **Enroll**  - Select "**Proceed**" to open the application form.  - Fill in your bank details and upload the required documents.
+  - Enter your NSP Registration ID and Academic details, then click "**Next**."  - Select "**Final Submit**" to complete your application.  - An Application ID will be generated. Click on "**View and Print Acknowledgement Slip**" for your records.
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

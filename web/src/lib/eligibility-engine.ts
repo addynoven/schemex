@@ -432,9 +432,10 @@ export async function evaluateSchemeEligibility(
     );
 
     const benefitsRes = await query(
-      `SELECT benefit_title
-       FROM scheme_benefits
-       WHERE scheme_id = $1`,
+      `SELECT title AS benefit_title
+       FROM benefits
+       WHERE scheme_id = $1
+       ORDER BY id`,
       [schemeRow.id]
     );
 

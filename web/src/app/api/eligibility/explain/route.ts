@@ -26,8 +26,8 @@ export async function POST(request: NextRequest) {
         b.title AS benefit_title
       FROM schemes s
       LEFT JOIN eligibility_rules er ON er.scheme_id = s.id
-      LEFT JOIN scheme_benefits b ON b.scheme_id = s.id
-      WHERE s.is_active = true
+      LEFT JOIN benefits b ON b.scheme_id = s.id
+      WHERE s.status = 'active'
       ORDER BY s.id ASC
     `);
 

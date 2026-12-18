@@ -80,6 +80,20 @@ Scheme Navigator provides an official TypeScript MCP Server (`@modelcontextproto
 
 ---
 
+## Download (mobile)
+
+Latest builds: [Releases](https://github.com/addynoven/schemex/releases/latest). Each file has a `.sha256` next to it.
+
+**Android** — download `scheme-navigator-1.0.0.apk` (arm64-v8a, Android 7.0+), allow "Install unknown apps" for your browser or file manager, and open it.
+
+**iOS** — the `.ipa` is deliberately **unsigned** (no Apple developer account is attached to this project), so iOS will not run it directly. You re-sign it yourself with your own Apple ID; a free Apple ID works, but the signature lasts **7 days** and the app must be refreshed after that (AltStore does this automatically while its companion app is running).
+
+- **AltStore** (recommended): install [AltServer](https://altstore.io) on a Mac or Windows PC and AltStore on your iPhone. In AltStore open *Sources* → *+* and add
+  `https://raw.githubusercontent.com/addynoven/schemex/master/apps.json`, then install *Scheme Navigator*.
+- **Sideloadly**: download `scheme-navigator-unsigned.ipa` from the release, open [Sideloadly](https://sideloadly.io), drag the IPA in, enter your Apple ID and press *Start*. On the phone trust your profile under *Settings → General → VPN & Device Management*.
+
+Free Apple IDs are limited to 3 sideloaded apps at once. The iOS build targets iOS 15.1+.
+
 ## Quick Start
 
 Prerequisites: Node.js 20+, pnpm. Docker is optional (only for `make full-dev`).

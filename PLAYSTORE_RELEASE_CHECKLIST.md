@@ -10,11 +10,11 @@ This document outlines the component architecture, role divisions, and the step-
 | :--- | :--- | :--- | :--- |
 | **Mobile Client** | React Native / Expo (SDK 52) | User interface, offline scheme browsing, AI advisor chat, and document vault. | Shipped as an Android App Bundle (`.aab`) to Google Play Store. |
 | **Identity & Auth** | Firebase Auth (Client SDK) | Manages user accounts via Email/Password (magic verification link) and 1-tap Google Sign-In. | 100% serverless; operates directly between phone and Google Auth servers. |
-| **Database (Source of Truth)** | Aiven PostgreSQL Cloud (`defaultdb`) | Cloud persistence for 21 relational tables: citizen accounts, profiles, vault metadata, chat sessions. | Remains primary source of truth; accessed securely via the Cloud API Bridge. |
+| **Database (Source of Truth)** | Neon PostgreSQL (migrated from Aiven 2026-12) | Cloud persistence for 21 relational tables: citizen accounts, profiles, vault metadata, chat sessions. | Remains primary source of truth; accessed securely via the Cloud API Bridge. |
 | **Local Scheme Cache** | Embedded SQLite (`schemes.db`, 8.3 MB) | Stores all 4,147 government schemes, benefits, and eligibility rules locally on the device. | **0ms latency, 100% offline.** Scheme queries do NOT hit the network or database server. |
 | **Document Vault Storage** | Cloudinary (`dzao8h1ay`) | Stores binary files (Aadhaar, income certificates, ration cards) in secure HTTPS cloud storage. | Direct client-to-Cloudinary upload using an **Unsigned Upload Preset**. |
 | **AI Advisor Intelligence** | Google Gemini API | Powers natural language scheme recommendations and advisory chat conversations. | Direct or proxied LLM inference. |
-| **API Bridge (Current Gap)** | PostgREST / Vercel Serverless | Bridges mobile HTTP requests (`fetch`) to Aiven PostgreSQL for users, profiles, vault, and chat sync. | **Vercel Serverless Functions** (Free Hobby tier, no credit card required) replacing local Docker PostgREST. |
+| **API Bridge (Current Gap)** | PostgREST / Vercel Serverless | Bridges mobile HTTP requests (`fetch`) to Neon PostgreSQL for users, profiles, vault, and chat sync. | **Vercel Serverless Functions** (Free Hobby tier, no credit card required) replacing local Docker PostgREST. |
 
 ---
 
@@ -34,14 +34,14 @@ This tiny footprint easily fits within Vercel's free serverless tier indefinitel
 
 ## 3. Play Store Release Todo List
 
-### Phase 1: Cloud API Bridge (Vercel Serverless + Aiven PostgreSQL)
-- [ ] Create a lightweight API bridge project (`api/` or Vercel serverless) with `pg` connecting to Aiven PostgreSQL.
+### Phase 1: Cloud API Bridge (Vercel Serverless + Neon PostgreSQL)
+- [ ] Create a lightweight API bridge project (`api/` or Vercel serverless) with `pg` connecting to Neon PostgreSQL.
 - [ ] Expose endpoints matching the mobile app's contract:
   - `GET /users?email=eq.<email>` & `POST /users` (Account lookup & provisioning)
   - `GET /profiles?user_id=eq.<id>` & `POST /profiles` (Citizen profile management)
   - `GET /user_documents?user_id=eq.<id>` & `POST /user_documents` (Vault metadata sync)
   - `POST /chat_sessions` & `POST /chat_messages` (Chat synchronization)
-- [ ] Deploy to Vercel (free, no credit card required) and verify SSL connection to Aiven.
+- [ ] Deploy to Vercel (free, no credit card required) and verify SSL connection to Neon.
 - [ ] Update `mobile/.env` `EXPO_PUBLIC_API_URL` to point to the live Vercel HTTPS endpoint.
 - [ ] Verify complete auth, vault, and chat sync on physical phone without running local Docker.
 

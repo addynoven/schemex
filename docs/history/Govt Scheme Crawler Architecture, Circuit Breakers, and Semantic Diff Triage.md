@@ -13,6 +13,9 @@ tags:
 timestamp: 2026-08-28T00:00:00Z
 ---
 
+> **HISTORICAL DESIGN: this document describes code that no longer exists.** It belongs to the August 2026 Python backend, whose "ingestion" produced a generated catalog of template schemes, not official data (see [../HISTORY.md](../HISTORY.md)). The real, current data flow is in [../DATA_PIPELINE.md](../DATA_PIPELINE.md). Kept unmodified below for the record.
+
+
 # Govt Scheme Crawler Architecture & Circuit Breaker Invariants
 
 An enterprise data harvesting systems architecture derived from **Scheme-Backend (`app/modules/ingestion/`)**, analyzing stealth scraping, SHA-256 semantic deduplication, automated quarantine circuit breakers, and differential schema update classification.

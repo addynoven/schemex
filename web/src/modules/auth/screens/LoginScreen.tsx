@@ -81,7 +81,7 @@ export function LoginScreen() {
                 Sovereign Citizen Gateway
               </h1>
               <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed max-w-sm">
-                Deterministic eligibility calculation across 4,160+ central and state welfare entitlements. Direct benefit transfer verification.
+                Deterministic eligibility calculation across 4,700+ central and state welfare entitlements. Direct benefit transfer verification.
               </p>
             </div>
 
@@ -267,7 +267,7 @@ export function LoginScreen() {
           <footer className="relative z-20 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-white/80">
             <div className="flex items-center gap-4">
               <div>
-                <span className="block text-base font-black text-white leading-none">4,160+</span>
+                <span className="block text-base font-black text-white leading-none">4,700+</span>
                 <span className="text-[10px] text-emerald-200/80 font-medium">Synced Schemes</span>
               </div>
               <div className="w-px h-6 bg-white/20" />

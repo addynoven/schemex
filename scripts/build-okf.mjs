@@ -217,6 +217,7 @@ fs.writeFileSync(path.join(K, "README.md"), [
   `- \`structured\` (${stat.structured ?? 0}): every clause was turned into a rule.`, `- \`partial\` (${stat.partial ?? 0}): some rules extracted, other conditions only in the official text.`,
   `- \`needs_manual_check\` (${stat.needs_manual_check ?? 0}): nothing could be extracted reliably; read the official text. Never treat as "eligible for all".`, "",
   "## Required documents", "", "The official source publishes no document lists, so there is no `required_documents` resource.", "",
+  "## Provenance and history", "", "`data/source_manifest.csv` gives the official record id, URL and sha256 of the raw file for each scheme. `_changelog.md` records every data change with counts and dates. How the data is produced: `docs/DATA_PIPELINE.md`; how the earlier generated catalog was found and removed: `docs/HISTORY.md`.", "",
   "## Rebuild and validate", "", "```bash", "node scripts/build-okf.mjs          # rebuild from the database (needs DATABASE_URL or ~/.config/schemex-neon.url)",
   "node scripts/build-okf.mjs --check  # offline validation against datapackage.json (also run in CI)", "frictionless validate knowledge/datapackage.json   # optional, official CLI", "```", ""].join("\n"));
 console.log(`built knowledge/: ${schemes.length} schemes, ${rules.length} rules, ${benefits.length} benefits, ${ministries.length} ministries; parse status ${JSON.stringify(stat)}`);

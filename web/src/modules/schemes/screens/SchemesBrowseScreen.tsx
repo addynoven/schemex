@@ -353,7 +353,7 @@ export function SchemesBrowseScreen() {
                 </span>
                 <span className="text-black dark:text-emerald-500 font-bold">•</span>
                 <span className="font-mono text-[11px] text-slate-700 dark:text-emerald-400 font-black">
-                  4,162 Schemes Synchronized
+                  4,722 Schemes Synchronized
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black text-black dark:text-white tracking-tight">
@@ -368,7 +368,7 @@ export function SchemesBrowseScreen() {
             <div className="flex items-center gap-3 self-start xl:self-auto">
               <div className="flex flex-col px-4 py-2.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
                 <span className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">Total Schemes</span>
-                <span className="text-xl font-black text-black dark:text-white font-mono">4,162</span>
+                <span className="text-xl font-black text-black dark:text-white font-mono">4,722</span>
               </div>
               <div className="flex flex-col px-4 py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
                 <span className="text-[10px] font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Filtered Matches</span>

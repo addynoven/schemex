@@ -13,6 +13,9 @@ tags:
 timestamp: 2026-08-25T00:00:00Z
 ---
 
+> **HISTORICAL DESIGN: this document describes code that no longer exists.** It belongs to the August 2026 Python backend, whose "ingestion" produced a generated catalog of template schemes, not official data (see [../HISTORY.md](../HISTORY.md)). The real, current data flow is in [../DATA_PIPELINE.md](../DATA_PIPELINE.md). Kept unmodified below for the record.
+
+
 # Stealth Harvester & Anti-Bot Crawler Architecture
 
 A production web scraping engine designed to reliably harvest thousands of dynamic JavaScript-rendered government portals (e.g. MyScheme) while bypassing anti-bot challenges and preventing empty shell writes.

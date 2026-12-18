@@ -26,7 +26,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'All',
     title: 'All Categories',
-    count: 4148,
+    count: 4722,
     icon: <Layers className="h-5 w-5 text-[#0E6245]" />,
     badgeBg: 'bg-emerald-50 border-emerald-200',
     badgeText: 'text-[#166534]',
@@ -34,7 +34,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Agriculture',
     title: 'Agriculture & Farmers',
-    count: 802,
+    count: 857,
     icon: <Wheat className="h-5 w-5 text-emerald-700" />,
     badgeBg: 'bg-emerald-50 border-emerald-200',
     badgeText: 'text-emerald-800',
@@ -42,7 +42,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Education',
     title: 'Education & Scholarships',
-    count: 668,
+    count: 1093,
     icon: <GraduationCap className="h-5 w-5 text-purple-600" />,
     badgeBg: 'bg-purple-50 border-purple-200',
     badgeText: 'text-purple-800',
@@ -50,7 +50,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Healthcare',
     title: 'Healthcare & Insurance',
-    count: 446,
+    count: 211,
     icon: <HeartPulse className="h-5 w-5 text-rose-600" />,
     badgeBg: 'bg-rose-50 border-rose-200',
     badgeText: 'text-rose-800',
@@ -58,7 +58,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Women & Child',
     title: 'Women & Child Welfare',
-    count: 545,
+    count: 382,
     icon: <Users className="h-5 w-5 text-pink-600" />,
     badgeBg: 'bg-pink-50 border-pink-200',
     badgeText: 'text-pink-800',
@@ -66,7 +66,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Business & Finance',
     title: 'Business & Mudra MSME',
-    count: 305,
+    count: 684,
     icon: <Briefcase className="h-5 w-5 text-sky-600" />,
     badgeBg: 'bg-sky-50 border-sky-200',
     badgeText: 'text-sky-800',
@@ -74,7 +74,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Housing',
     title: 'Housing & Urban Awas',
-    count: 312,
+    count: 105,
     icon: <Home className="h-5 w-5 text-teal-600" />,
     badgeBg: 'bg-teal-50 border-teal-200',
     badgeText: 'text-teal-800',
@@ -82,7 +82,7 @@ const CATEGORIES: CategoryItem[] = [
   {
     id: 'Social Welfare',
     title: 'Social Security & Pension',
-    count: 429,
+    count: 1084,
     icon: <Sparkles className="h-5 w-5 text-amber-600" />,
     badgeBg: 'bg-amber-50 border-amber-200',
     badgeText: 'text-amber-800',

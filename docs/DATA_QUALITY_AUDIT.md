@@ -1,3 +1,5 @@
+> **Historical audit (2026-12-18)** of the generated catalog, which has since been deleted. See [HISTORY.md](HISTORY.md).
+
 # Scheme data quality audit (2026-12-18)
 
 ## Findings (production Neon DB, identical to `knowledge/data/*.csv`)

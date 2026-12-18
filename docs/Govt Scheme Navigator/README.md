@@ -1,49 +1,23 @@
-# Govt Scheme Navigator — Project Documentation
+# Govt Scheme Navigator: documentation index
 
-> Dedicated workspace for the **Government Benefits Navigator (GovShemex / Scheme-Backend)** public digital infrastructure project.
+> **Read this first.** What exists today: [../DATA_PIPELINE.md](../DATA_PIPELINE.md) (real data flow), [../ELIGIBILITY_PARSING.md](../ELIGIBILITY_PARSING.md)
+> (how eligibility is derived), [../DATA_VERIFICATION.md](../DATA_VERIFICATION.md), [../HISTORY.md](../HISTORY.md) (what the fake catalog was and how it was removed).
+> The documents in this folder are **design documents**: they describe intended features, several of which are not built. Status is listed
+> per document below. Documents about the old fake ingestion pipeline were moved to [../history/](../history/) with a banner.
 
----
+## Status of the design documents
 
-## 🏛️ Master System Blueprint
-- [[Govt Scheme Navigator System Architecture]] — End-to-end system architecture, 9-line architectural axiom, and 8-phase execution roadmap.
+| Document | Status |
+|---|---|
+| Govt Scheme Navigator System Architecture | Vision and roadmap. The live system is Next.js route handlers on Vercel + Neon Postgres, not the Python stack described. |
+| Household Welfare Graph and Family Eligibility Engine | Design. Single-citizen eligibility is built (`web/src/lib/eligibility-engine.ts`); the household graph is not. |
+| Document Vault and Scheme Readiness Meter | Partly built (vault upload to Cloudinary, readiness API). The official source publishes no required-document lists, so scheme readiness cannot be computed from real data yet. |
+| In-Memory Bitmask Rule Engine Architecture | Design only; the live engine evaluates rules per request. |
+| Two-Stage Query Rewriter and Multi-Engine Router | Design only; the advisor uses tool calls (`web/src/lib/chat-tools.ts`). |
+| Multimodal Vision OCR and Citizen Fact Provenance | Design; partly prototyped. |
+| Voice-First Indic Kiosk Gateway Architecture, Gemini Live Voice Kiosk Gateway ... | Design only. |
+| GovShemex Flutter Client State Architecture ... | Obsolete: the Flutter app was removed; the client is the Expo app in `mobile/` and the Next.js web app. |
+| Indian Administrative Hierarchy and Fiscal Revenue Architecture | Background reference, not about this codebase. |
+| Ingestion / crawler / harvester / domain-model documents | **Moved to [../history/](../history/)**: they describe code that no longer exists. |
 
----
-
-## ⚡ Core Eligibility & Query Engine
-- [[In-Memory Bitmask Rule Engine Architecture]] — Microsecond $(<0.05\text{ms})$ eligibility rule evaluation via pre-compiled integer bitmasks.
-- [[Two-Stage Query Rewriter and Multi-Engine Router]] — Conversational Indic query normalization and tri-path dispatching (SQL Bitmask, OKF, RAG).
-- [[Household Welfare Graph and Family Eligibility Engine]] — Multi-member relational graph modeling family entitlement discovery.
-
----
-
-## 🔄 Ingestion, Harvesters & CDC Pipelines
-
-> **Status (2026-12-19): the four documents below are design-only. None of that pipeline is implemented in this repo.**
-> The earlier mock government API / sync-pull / compose wiring was removed (`docker-compose.sync.yml`, the prod-writing
-> `simulate_delta_sync.py`). What actually ingests data is `web/scripts/ingest-myscheme.mjs`: it reads official
-> myscheme.gov.in records, only **INSERTs new schemes** (`ON CONFLICT (slug) DO NOTHING`), never updates or deletes, and
-> backs up the tables first. `web/scripts/parse-eligibility.mjs` only replaces rules it created itself (`source` =
-> `parsed`/`structured`). `GET /api/schemes/sync` and `/version` are read-only endpoints that feed the mobile app's
-> offline cache from our own database.
-- [[Govt Scheme Domain Data Models, Ingestion CDC, and Household Graphs]] — SQLAlchemy modular domain models and CDC semantic hashing.
-- [[Government Ingestion CDC and Circuit Breaker Pipeline]] — Production CDC harvester pipeline with S3 quarantine circuit breakers.
-- [[Govt Scheme Crawler Architecture, Circuit Breakers, and Semantic Diff Triage]] — Stealth Playwright scrapers and semantic differential triage.
-- [[Stealth Harvester and Anti-Bot Crawler Architecture]] — Anti-bot evasion, persistent browser contexts, and checkpointing.
-
----
-
-## 📄 Document Vault & Multimodal Vision OCR
-- [[Document Vault and Scheme Readiness Meter]] — MinIO encrypted certificate storage, alias matching, and readiness score ($0\text{--}100\%$).
-- [[Multimodal Vision OCR and Citizen Fact Provenance]] — Gemini Vision OCR fact extraction, verification modals, and DPDP 2023 audit trails.
-
----
-
-## 🎙️ Voice & Kiosk Gateways
-- [[Voice-First Indic Kiosk Gateway Architecture]] — 24kHz bidirectional WebSocket gateway, Indic STT/TTS, and Gemini Live tool calling.
-- [[Gemini Live Voice Kiosk Gateway and Multimodal Vision OCR Architecture]] — FastAPI implementation blueprint for real-time kiosk voice and camera OCR.
-
----
-
-## 📱 Client & Domain Context
-- [[GovShemex Flutter Client State Architecture, Provider Models, and Kiosk Ergonomics]] — Flutter multi-target state architecture and offline SQLite caching.
-- [[Indian Administrative Hierarchy and Fiscal Revenue Architecture]] — Domain reference on administrative tiers, revenue, and land records.
+Wiki-style `[[links]]` inside the design documents to the moved documents now resolve to `docs/history/`.

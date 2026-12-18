@@ -13,6 +13,9 @@ tags:
 timestamp: 2026-08-28T00:00:00Z
 ---
 
+> **HISTORICAL DESIGN: this document describes code that no longer exists.** It belongs to the August 2026 Python backend, whose "ingestion" produced a generated catalog of template schemes, not official data (see [../HISTORY.md](../HISTORY.md)). The real, current data flow is in [../DATA_PIPELINE.md](../DATA_PIPELINE.md). Kept unmodified below for the record.
+
+
 # Govt Scheme Domain Data Models & Ingestion CDC Architecture
 
 A specialized data architecture model derived from **Scheme-Backend**, analyzing multi-source scheme scraping, change data capture (CDC), encrypted MinIO document vaults, and multi-member household eligibility graphs.

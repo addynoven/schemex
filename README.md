@@ -49,6 +49,8 @@ annual income 572, is_student 416, occupation 315, gender 258, caste/category 25
 `POST /api/eligibility/explain` returns `eligible`, `likely_eligible`, `nearly_eligible` (missing info or soft failure), `needs_manual_check`
 and `ineligible` buckets; hard failures (state, gender, age, caste, disability) are always `ineligible`.
 
+How the data gets here (and how the earlier generated catalog was found and removed): [docs/DATA_PIPELINE.md](docs/DATA_PIPELINE.md) and [docs/HISTORY.md](docs/HISTORY.md). Web and mobile share one backend, the Vercel Next.js app; the mobile app ships an offline seed rebuilt from the same database and delta-syncs via `/api/schemes/version` and `/api/schemes/sync`.
+
 The open catalog in [`knowledge/`](knowledge/README.md) (Frictionless data package + markdown pages) is regenerated from the database with
 `node scripts/build-okf.mjs` and validated offline in CI with `node scripts/build-okf.mjs --check`.
 
@@ -173,10 +175,14 @@ pnpm test                         # vitest
 
 ```bash
 cd web
-DATABASE_URL='<pooled connection string>' pnpm db:setup   # creates tables, imports ~4,147 schemes with benefits, rules and documents
+export DATABASE_URL='<pooled connection string>'
+pnpm db:setup                                     # schema only (idempotent, additive)
+node scripts/ingest-myscheme.mjs plan             # dry run from the raw official files (see docs/DATA_PIPELINE.md)
+node scripts/ingest-myscheme.mjs apply            # insert-only, backs up tables first
+node scripts/parse-eligibility.mjs apply          # derive structured eligibility (backs up first)
 ```
 
-The script is idempotent: it re-applies the schema and reloads the scheme tables (user tables are untouched). Then set `DATABASE_URL` on Vercel (Production) and redeploy:
+Then set `DATABASE_URL` on Vercel (Production) and redeploy:
 
 ```bash
 cd web
@@ -197,7 +203,7 @@ The Vercel project is **not** git-connected, so merging to `master` does not dep
 
 ## Architecture Evolution & Hosting Postmortem
 
-**v1 (2025, `archive/backend-python/`)** — FastAPI modular monolith: SQLAlchemy, Alembic, Valkey caching, MinIO object storage, LangGraph chat orchestration. Fully tested (46 test files).
+**v1 (2025, Python; kept outside this repo as history)** — FastAPI modular monolith: SQLAlchemy, Alembic, Valkey caching, MinIO object storage, LangGraph chat orchestration. Fully tested (46 test files).
 
 **The Hosting Pivot (2026-11)** — Free-tier Python hosting (Render/Fly/Koyeb) suffers from cold starts and sleeps after inactivity, resulting in broken demo URLs and high downtime. Rather than fighting fragile free hosting, the backend was ported into **Next.js 16 route handlers serverless on Vercel** (always-on, sub-second boot, zero infrastructure overhead) with cloud-managed PostgreSQL and Cloudinary replacing MinIO. Python is retained strictly where it shines: in developer-facing evaluation CLI benchmarks (`scripts/eval_advisor.py`).
 

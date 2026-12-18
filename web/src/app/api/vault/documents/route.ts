@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
+import { authorize, isDenied } from '@/lib/route-auth';
 
 function cloudinaryUrl(fileKey: string | null): string | null {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
@@ -11,7 +12,10 @@ function cloudinaryUrl(fileKey: string | null): string | null {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const userId = Number(searchParams.get("user_id"));
+    const claimed = Number(searchParams.get("user_id")) || null;
+    const auth = await authorize(request, claimed);
+    if (isDenied(auth)) return auth;
+    const userId = auth.userId;
     if (!userId)
       return NextResponse.json(
         { error: "user_id is required" },

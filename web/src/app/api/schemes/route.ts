@@ -119,7 +119,7 @@ export async function GET(request: NextRequest) {
   } catch (error: any) {
     console.error("Failed to query schemes:", error);
     return NextResponse.json(
-      { error: error.message || "Internal Server Error" },
+      { error: "Internal Server Error" },
       { status: 500 },
     );
   }

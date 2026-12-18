@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { authorize, isDenied } from '@/lib/route-auth';
 import { query } from '@/lib/db';
 
 function parseEqParam(val: string | null): string | null {
@@ -11,14 +12,14 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const userId = parseEqParam(searchParams.get('user_id'));
+    const auth = await authorize(request, userId);
+    if (isDenied(auth)) return auth;
 
     let sql = 'SELECT * FROM profiles WHERE 1=1';
     const params: unknown[] = [];
 
-    if (userId) {
-      params.push(Number(userId));
-      sql += ` AND user_id = $${params.length}`;
-    }
+    params.push(auth.userId);
+    sql += ` AND user_id = $${params.length}`;
 
     sql += ' ORDER BY id DESC LIMIT 50';
 
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(res.rows);
   } catch (error: any) {
     console.error('Failed to query profiles:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -34,7 +35,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const userId = Number(body.user_id);
+    const auth = await authorize(request, body.user_id);
+    if (isDenied(auth)) return auth;
+    const userId = auth.userId;
     const fullName = body.full_name || 'Citizen';
     const dob = body.date_of_birth || '1995-01-01';
     const gender = body.gender || 'prefer_not_to_say';
@@ -59,7 +62,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(res.rows, { status: 201 });
   } catch (error: any) {
     console.error('Failed to create profile:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -69,10 +72,8 @@ export async function PATCH(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const userId = parseEqParam(searchParams.get('user_id'));
     const body = await request.json();
-
-    if (!userId) {
-      return NextResponse.json({ error: 'Missing user_id parameter' }, { status: 400 });
-    }
+    const auth = await authorize(request, userId);
+    if (isDenied(auth)) return auth;
 
     const setClauses: string[] = [];
     const params: unknown[] = [];
@@ -104,7 +105,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     setClauses.push(`updated_at = NOW()`);
-    params.push(Number(userId));
+    params.push(auth.userId);
 
     const sql = `
       UPDATE profiles 
@@ -117,6 +118,6 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json(res.rows);
   } catch (error: any) {
     console.error('Failed to update profile:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

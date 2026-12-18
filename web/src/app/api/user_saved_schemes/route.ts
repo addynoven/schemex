@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { authorize, isDenied } from '@/lib/route-auth';
 
 function parseEqParam(val: string | null): string | null {
   if (!val) return null;
@@ -11,7 +12,9 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const rawUserId = parseEqParam(searchParams.get('user_id'));
-    const parsedId = Number(rawUserId);
+    const auth = await authorize(request, rawUserId);
+    if (isDenied(auth)) return auth;
+    const parsedId = auth.userId;
 
     if (!rawUserId || isNaN(parsedId) || parsedId > 2147483647 || parsedId < 1) {
       return NextResponse.json([]);
@@ -28,19 +31,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(res.rows);
   } catch (error: any) {
     console.error('Failed to get user_saved_schemes:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
 // POST /api/user_saved_schemes
 export async function POST(request: NextRequest) {
   try {
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const body = await request.json();
     const items = Array.isArray(body) ? body : [body];
     const results: any[] = [];
 
     for (const item of items) {
-      const userId = Number(item.user_id);
+      if (item.user_id && Number(item.user_id) !== auth.userId && !auth.isAdmin) continue;
+      const userId = auth.userId;
       const schemeSlug = String(item.scheme_slug || '').trim();
 
       if (!userId || !schemeSlug) continue;
@@ -70,7 +76,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(results, { status: 201 });
   } catch (error: any) {
     console.error('Failed to post user_saved_schemes:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -79,6 +85,8 @@ export async function DELETE(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     let userId = parseEqParam(searchParams.get('user_id'));
+    const auth = await authorize(request, userId);
+    if (isDenied(auth)) return auth;
     let schemeSlug = parseEqParam(searchParams.get('scheme_slug'));
 
     if (!userId || !schemeSlug) {
@@ -100,12 +108,12 @@ export async function DELETE(request: NextRequest) {
 
     await query(
       `DELETE FROM user_saved_schemes WHERE user_id = $1 AND scheme_slug = $2`,
-      [Number(userId), schemeSlug]
+      [auth.userId, schemeSlug]
     );
 
     return NextResponse.json({ success: true, deleted: { user_id: Number(userId), scheme_slug: schemeSlug } });
   } catch (error: any) {
     console.error('Failed to delete user_saved_schemes:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

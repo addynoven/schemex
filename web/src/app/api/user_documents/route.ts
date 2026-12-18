@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { authorize, isDenied } from '@/lib/route-auth';
 import { query } from '@/lib/db';
 
 function parseEqParam(val: string | null): string | null {
@@ -11,14 +12,14 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const userId = parseEqParam(searchParams.get('user_id'));
+    const auth = await authorize(request, userId);
+    if (isDenied(auth)) return auth;
 
     let sql = 'SELECT * FROM user_documents WHERE 1=1';
     const params: unknown[] = [];
 
-    if (userId) {
-      params.push(Number(userId));
-      sql += ` AND user_id = $${params.length}`;
-    }
+    params.push(auth.userId);
+    sql += ` AND user_id = $${params.length}`;
 
     sql += ' ORDER BY uploaded_at DESC LIMIT 100';
 
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(res.rows);
   } catch (error: any) {
     console.error('Failed to query user_documents:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -34,7 +35,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const userId = Number(body.user_id) || 1;
+        const auth = await authorize(request, body.user_id);
+    if (isDenied(auth)) return auth;
+    const userId = auth.userId;
     const householdMemberId = body.household_member_id ? Number(body.household_member_id) : null;
     const citizenUid = body.citizen_uid || `CIT-${userId}`;
     const documentType = body.document_type || 'generic';
@@ -71,7 +74,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(res.rows, { status: 201 });
   } catch (error: any) {
     console.error('Failed to insert user_document:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
@@ -79,16 +82,18 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
+    const auth = await authorize(request, null);
+    if (isDenied(auth)) return auth;
     const id = parseEqParam(searchParams.get('id'));
 
     if (!id) {
       return NextResponse.json({ error: 'Missing document id parameter' }, { status: 400 });
     }
 
-    const res = await query('DELETE FROM user_documents WHERE id = $1 RETURNING id', [Number(id)]);
+    const res = await query('DELETE FROM user_documents WHERE id = $1 AND user_id = $2 RETURNING id', [Number(id), auth.userId]);
     return NextResponse.json(res.rows);
   } catch (error: any) {
     console.error('Failed to delete user_document:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

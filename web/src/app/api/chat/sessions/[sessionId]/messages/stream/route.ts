@@ -1,9 +1,10 @@
 import { NextRequest } from "next/server";
 import { generateAssistantReply, saveChatMessage } from "@/lib/chat-server";
 import { query } from "@/lib/db";
-import { getAuthenticatedUser } from "@/lib/legacy-auth";
+import { rateLimit } from "@/lib/rate-limit";
+import { authorize, isDenied, type AuthContext } from "@/lib/route-auth";
 
-async function resolveSession(rawParam: string) {
+async function resolveSession(rawParam: string, auth: AuthContext) {
   const isNumeric = /^\d+$/.test(rawParam);
   let sessionRes;
   if (isNumeric) {
@@ -17,13 +18,18 @@ async function resolveSession(rawParam: string) {
       [rawParam]
     );
   }
-  return sessionRes.rows[0] || null;
+  const row = sessionRes.rows[0];
+  return row && (auth.isAdmin || row.user_id === auth.user.id) ? row : null;
 }
 
 export async function POST(
   request: NextRequest,
   context: { params: Promise<{ sessionId: string }> },
 ) {
+  const auth = await authorize(request, null);
+  if (isDenied(auth)) return auth;
+  const limited = rateLimit(`advisor:${auth.user.id}`, 20, 60_000);
+  if (limited) return limited;
   const rawParam = (await context.params).sessionId;
   const { content } = await request.json();
   const encoder = new TextEncoder();
@@ -38,19 +44,19 @@ export async function POST(
         if (!rawParam || !String(content || "").trim())
           throw new Error("sessionId and content are required");
 
-        let session = await resolveSession(rawParam);
+        let session = await resolveSession(rawParam, auth);
 
         if (!session) {
-          const authUser = await getAuthenticatedUser(request);
-          const userId = authUser?.id || 1;
+          const userId = auth.user.id;
           const createRes = await query(
             `INSERT INTO chat_sessions (user_id, title, language_code, session_uid, created_at, updated_at)
              VALUES ($1, 'New Welfare Consultation', 'en', $2, NOW(), NOW())
-             ON CONFLICT (session_uid) DO UPDATE SET title = EXCLUDED.title, updated_at = NOW()
+             ON CONFLICT (session_uid) DO UPDATE SET updated_at = NOW() WHERE chat_sessions.user_id = EXCLUDED.user_id
              RETURNING id, user_id, title, session_uid`,
             [userId, rawParam]
           );
           session = createRes.rows[0];
+          if (!session) throw new Error("Chat session not found");
         }
 
         const cleanContent = String(content).trim();

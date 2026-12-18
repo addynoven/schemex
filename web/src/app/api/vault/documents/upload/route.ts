@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
+import { authorize, isDenied } from '@/lib/route-auth';
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -12,8 +13,11 @@ export async function POST(request: NextRequest) {
   try {
     const form = await request.formData();
     const file = form.get("file");
-    const userId = Number(form.get("user_id"));
-    if (!(file instanceof File) || !userId) {
+    const claimed = Number(form.get("user_id")) || null;
+    const auth = await authorize(request, claimed);
+    if (isDenied(auth)) return auth;
+    const userId = auth.userId;
+    if (!(file instanceof File)) {
       return NextResponse.json(
         { error: "file and user_id are required" },
         { status: 400 },

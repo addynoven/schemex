@@ -33,43 +33,16 @@ export const authRepository = {
     idToken?: string
   }): Promise<UserMeResponse> {
     const cleanEmail = params.email.trim().toLowerCase()
-    const password = params.password || 'SecurePass123!'
 
-    // 1. Try logging in or registering against backend PostgreSQL API
-    let loginRes = await request<AuthTokenResponse>(`/api/auth/login`, {
+    // The server verifies the Firebase ID token and creates the account on first sign-in.
+    const loginRes = await request<AuthTokenResponse>(`/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: cleanEmail,
-        password,
         auth_provider: params.authProvider,
+        id_token: params.idToken,
       }),
     })
-
-    if (!loginRes.ok) {
-      const regRes = await request<any>(`/api/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: cleanEmail,
-          password,
-          full_name: params.fullName || 'Google Citizen',
-          phone: params.phone || undefined,
-        }),
-      })
-
-      if (regRes.ok) {
-        loginRes = await request<AuthTokenResponse>(`/api/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: cleanEmail,
-            password,
-            auth_provider: params.authProvider,
-          }),
-        })
-      }
-    }
 
     if (loginRes.ok && loginRes.data?.access_token) {
       setCitizenToken(loginRes.data.access_token)
@@ -90,12 +63,7 @@ export const authRepository = {
       return meRes.data
     }
 
-    return {
-      id: 1,
-      email: cleanEmail,
-      role: 'citizen',
-      avatar_url: params.avatarUrl,
-    }
+    throw new Error('Sign-in could not be completed. Please try again.')
   },
 
   // Firebase Google Popup Sign In (Law: Google-only auth, one way in)
@@ -111,7 +79,6 @@ export const authRepository = {
         phone: fbUser.phoneNumber || undefined,
         avatarUrl: fbUser.photoURL || undefined,
         authProvider: 'google',
-        password: 'SecurePass123!',
         idToken,
       })
     } catch (err: any) {

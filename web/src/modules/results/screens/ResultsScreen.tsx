@@ -27,7 +27,7 @@ import {
 
 export function ResultsScreen() {
   const [report, setReport] = useState<EligibilityReport | null>(null)
-  const [activeTab, setActiveTab] = useState<'eligible' | 'nearly_eligible' | 'all'>('eligible')
+  const [activeTab, setActiveTab] = useState<'eligible' | 'likely_eligible' | 'nearly_eligible' | 'needs_manual_check' | 'all'>('eligible')
 
   useEffect(() => {
     const data = getSavedEligibilityReport()
@@ -60,12 +60,25 @@ export function ResultsScreen() {
     )
   }
 
+  const likely = report.likely_eligible_schemes ?? []
+  const manual = report.needs_manual_check_schemes ?? []
   const displayedSchemes: SchemeExplanation[] =
     activeTab === 'eligible'
       ? report.eligible_schemes
+      : activeTab === 'likely_eligible'
+      ? likely
       : activeTab === 'nearly_eligible'
       ? report.nearly_eligible_schemes
-      : [...report.eligible_schemes, ...report.nearly_eligible_schemes, ...report.ineligible_schemes]
+      : activeTab === 'needs_manual_check'
+      ? manual
+      : [...report.eligible_schemes, ...likely, ...report.nearly_eligible_schemes, ...manual, ...report.ineligible_schemes]
+  const TAB_LABELS: Array<[typeof activeTab, string, number]> = [
+    ['eligible', 'Eligible', report.eligible_count],
+    ['likely_eligible', 'Likely eligible', report.likely_eligible_count ?? likely.length],
+    ['nearly_eligible', 'Nearly eligible', report.nearly_eligible_count],
+    ['needs_manual_check', 'Needs manual check', report.needs_manual_check_count ?? manual.length],
+    ['all', 'All', report.total_evaluated],
+  ]
 
   return (
     <AppLayout>
@@ -120,7 +133,7 @@ export function ResultsScreen() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-black" />
               <span>Eligibility audit complete ({report.total_evaluated} schemes processed)</span>
             </div>
-            <span className="font-mono text-emerald-700 dark:text-emerald-400 font-black">Status: Ready for Instant Disbursement</span>
+            <span className="font-mono text-emerald-700 dark:text-emerald-400 font-black">Matched against official eligibility text</span>
           </div>
         </NbCard>
 
@@ -142,7 +155,7 @@ export function ResultsScreen() {
             </div>
             <div className="my-4">
               <div className="text-3xl font-black text-black dark:text-white">{report.eligible_count} <span className="text-xl text-emerald-600 dark:text-emerald-400">Schemes</span></div>
-              <p className="text-xs text-black/70 dark:text-white/70 mt-1 font-medium">100% eligibility confirmed. Zero missing papers.</p>
+              <p className="text-xs text-black/70 dark:text-white/70 mt-1 font-medium">Every official criterion matched your profile.</p>
             </div>
             <div className="text-xs font-black text-emerald-700 dark:text-emerald-400 pt-3 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between">
               <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500 border border-black" /> Pre-filled & ready</span>
@@ -199,6 +212,20 @@ export function ResultsScreen() {
           </NbCard>
         </section>
 
+        <nav aria-label="Result groups" className="flex flex-wrap gap-2">
+          {TAB_LABELS.map(([key, label, n]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key)}
+              aria-pressed={activeTab === key}
+              className={`px-3 py-1.5 rounded-xl border-2 border-black text-xs font-black ${activeTab === key ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}
+            >
+              {label} ({n})
+            </button>
+          ))}
+        </nav>
+
         {/* 3. Main Master Split Workspace */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -217,7 +244,7 @@ export function ResultsScreen() {
                 </div>
                 {activeTab === 'eligible' && (
                   <NbBadge nbVariant="emerald" className="text-[10px]">
-                    Zero Pending Blockers
+                    All criteria matched
                   </NbBadge>
                 )}
               </div>
@@ -242,7 +269,15 @@ export function ResultsScreen() {
                             <div className="flex flex-wrap items-center gap-2 mb-2">
                               {is100 ? (
                                 <NbBadge nbVariant="emerald" className="text-[10px]">
-                                  100% Eligible
+                                  Eligible
+                                </NbBadge>
+                              ) : scheme.status === 'likely_eligible' ? (
+                                <NbBadge nbVariant="emerald" className="text-[10px]">
+                                  Likely eligible · verify conditions
+                                </NbBadge>
+                              ) : scheme.status === 'needs_manual_check' ? (
+                                <NbBadge nbVariant="outline" className="text-[10px]">
+                                  Needs manual check
                                 </NbBadge>
                               ) : isNearly ? (
                                 <NbBadge nbVariant="amber" className="text-[10px]">

@@ -11,7 +11,7 @@ export async function GET(
     const slug = decodeURIComponent(rawSlug).toLowerCase().trim();
 
     // 1. Try Redis cache first (eliminates 4 PostgreSQL table joins)
-    const cacheKey = `scheme:detail:${slug}`;
+    const cacheKey = `scheme:detail:v2:${slug}`;
     const cached = await cacheGet<any>(cacheKey);
     if (cached) {
       return NextResponse.json(cached);
@@ -36,7 +36,7 @@ export async function GET(
     ).catch(() => ({ rows: [] }));
 
     const rulesRes = await query(
-      "SELECT id, scheme_id, field_name, operator, rule_value, description FROM eligibility_rules WHERE scheme_id = $1 ORDER BY id ASC",
+      "SELECT id, scheme_id, field_name, operator, rule_value, description, source, evidence FROM eligibility_rules WHERE scheme_id = $1 ORDER BY id ASC",
       [scheme.id]
     ).catch(() => ({ rows: [] }));
 
@@ -45,60 +45,12 @@ export async function GET(
       [scheme.id]
     ).catch(() => ({ rows: [] }));
 
-    let benefits = benefitsRes.rows || [];
-    let eligibility_rules = rulesRes.rows || [];
-    let required_documents = docsRes.rows || [];
+    const benefits = benefitsRes.rows || [];
+    const eligibility_rules = rulesRes.rows || [];
+    const required_documents = docsRes.rows || [];
 
-    // Fallbacks if database relational tables are empty for a scheme
-    if (benefits.length === 0) {
-      benefits = [
-        {
-          id: 1,
-          title: scheme.benefit_type || "Government Welfare Benefit",
-          description:
-            scheme.benefit_summary ||
-            scheme.description ||
-            "Verified government welfare assistance and financial support.",
-        },
-      ];
-    }
-
-    if (eligibility_rules.length === 0) {
-      eligibility_rules = [
-        {
-          id: 1,
-          field_name: "state",
-          operator: "eq",
-          rule_value: scheme.state || "ALL_INDIA",
-          description: `Citizen residing in ${
-            scheme.state === "ALL_INDIA" ? "any Indian State/UT" : scheme.state
-          }.`,
-        },
-      ];
-    }
-
-    if (required_documents.length === 0) {
-      required_documents = [
-        {
-          id: 1,
-          document_name: "Aadhaar Card (Identity Proof)",
-          is_mandatory: true,
-          description: "Aadhaar card linked with active mobile number for e-KYC.",
-        },
-        {
-          id: 2,
-          document_name: "Income Certificate",
-          is_mandatory: true,
-          description: "Issued by Tehsildar / Revenue Authority.",
-        },
-        {
-          id: 3,
-          document_name: "Bank Passbook",
-          is_mandatory: true,
-          description: "Aadhaar-linked bank account passbook for DBT.",
-        },
-      ];
-    }
+    // No fabricated fallbacks: benefits, rules and documents are returned exactly as stored.
+    // Required documents are not published by the official source, so the list is empty for most schemes.
 
     const payload = {
       ...scheme,

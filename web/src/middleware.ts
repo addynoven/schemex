@@ -9,6 +9,11 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/api') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/privacy') ||
+    // Public discovery flow: anyone can browse real schemes and run the eligibility check
+    pathname === '/schemes' ||
+    pathname.startsWith('/schemes/') ||
+    pathname === '/check' ||
+    pathname === '/results' ||
     pathname.startsWith('/delete-account') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico') ||

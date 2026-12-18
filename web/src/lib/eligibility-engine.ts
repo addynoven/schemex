@@ -394,6 +394,16 @@ export function buildExplanation(
     match_percentage: percentage,
     match_level: matchLevel,
     status,
+    is_eligible: status === "eligible",
+    criteria_passed: passed,
+    criteria_total: total,
+    summary_reason:
+      status === "eligible" ? "All official eligibility criteria were matched against your profile."
+      : status === "likely_eligible" ? "You match every criterion we could check automatically; the official text has further conditions to verify."
+      : status === "needs_manual_check" ? "Eligibility could not be determined automatically. Read the official criteria."
+      : status === "nearly_eligible" ? "Some criteria are unmet or missing information."
+      : failedCriteria[0]?.reason ?? "Does not meet the official criteria.",
+    benefits_summary: scheme.benefits,
     parse_status: parse,
     needs_manual_check: status === "needs_manual_check" || !fullySpecified,
     total_criteria: total,

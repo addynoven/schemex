@@ -119,7 +119,9 @@ export function SchemeDetailScreen({ slug: propSlug }: { slug?: string } = {}) {
   if (savedReport && slug) {
     userExplanation = [
       ...savedReport.eligible_schemes,
+      ...(savedReport.likely_eligible_schemes ?? []),
       ...savedReport.nearly_eligible_schemes,
+      ...(savedReport.needs_manual_check_schemes ?? []),
       ...savedReport.ineligible_schemes,
     ].find((s) => s.scheme_slug === slug)
   }
@@ -335,42 +337,33 @@ export function SchemeDetailScreen({ slug: propSlug }: { slug?: string } = {}) {
               <span>Eligibility Requirements</span>
             </div>
 
-            {!scheme.eligibility_rules || scheme.eligibility_rules.length === 0 ? (
-              <p className="text-xs text-black/60 dark:text-white/60">Universal scheme with no restrictive rules.</p>
+            {scheme.eligibility_text ? (
+              <div className="rounded-xl border-2 border-black dark:border-emerald-500/40 p-4 text-xs whitespace-pre-line leading-relaxed text-black/80 dark:text-white/80 max-h-80 overflow-y-auto">
+                <span className="block mb-2 text-[10px] font-black uppercase tracking-wider text-black/50 dark:text-white/50">Official eligibility text</span>
+                {scheme.eligibility_text}
+              </div>
+            ) : (
+              <p className="text-xs text-black/60 dark:text-white/60">The official source does not list eligibility criteria for this scheme. Check the official page.</p>
+            )}
+            {scheme.eligibility_parse_status === 'needs_manual_check' ||
+            !scheme.eligibility_rules || scheme.eligibility_rules.filter((r) => r.source !== 'structured').length === 0 ? (
+              <p className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                Needs manual check: we could not turn this text into automatic checks. Read the official criteria above.
+              </p>
             ) : (
               <div className="flex flex-col gap-2.5">
-                {scheme.eligibility_rules.map((rule) => {
-                  const rawField = rule.field_name || rule.field || 'Condition'
-                  const fieldLabel = rawField.replace(/_/g, ' ')
-                  const operatorLabel =
-                    rule.operator === 'eq'
-                      ? '='
-                      : rule.operator === 'lte'
-                      ? '≤'
-                      : rule.operator === 'gte'
-                      ? '≥'
-                      : rule.operator === 'between'
-                      ? 'between'
-                      : rule.operator
-                  const ruleVal = rule.rule_value || rule.value || ''
-
-                  return (
-                    <div
-                      key={rule.id}
-                      className="p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 flex items-start gap-3 text-xs"
-                    >
-                      <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 border border-black mt-1 shrink-0" />
-                      <div className="flex flex-col gap-0.5">
-                        <span className="font-black text-black dark:text-white capitalize">
-                          {fieldLabel}: {operatorLabel} {ruleVal}
-                        </span>
-                        {rule.description && (
-                          <p className="text-black/60 dark:text-white/60 text-[11px] font-medium">{rule.description}</p>
-                        )}
-                      </div>
+                <span className="text-[10px] font-black uppercase tracking-wider text-black/50 dark:text-white/50">
+                  Automatically checkable criteria{scheme.eligibility_parse_status === 'partial' ? ' (the text has more conditions than listed here)' : ''}
+                </span>
+                {scheme.eligibility_rules.map((rule) => (
+                  <div key={rule.id} className="p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 flex items-start gap-3 text-xs">
+                    <div className="h-2.5 w-2.5 rounded-full bg-emerald-500 border border-black mt-1 shrink-0" />
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-black text-black dark:text-white">{rule.description || `${rule.field_name} ${rule.operator} ${rule.rule_value}`}</span>
+                      {rule.evidence && <p className="text-black/60 dark:text-white/60 text-[11px] font-medium">From: “{rule.evidence}”</p>}
                     </div>
-                  )
-                })}
+                  </div>
+                ))}
               </div>
             )}
           </NbCard>
@@ -389,7 +382,7 @@ export function SchemeDetailScreen({ slug: propSlug }: { slug?: string } = {}) {
               <p className="text-xs text-black/70 dark:text-white/70 font-medium">
                 {docReadiness
                   ? docReadiness.summary
-                  : `${scheme.required_documents?.length || 0} document(s) required to verify eligibility and apply.`}
+                  : scheme.required_documents?.length ? `${scheme.required_documents.length} document(s) required to verify eligibility and apply.` : 'The official source does not publish a document list for this scheme. Check the official page or application process.'}
               </p>
             </div>
 

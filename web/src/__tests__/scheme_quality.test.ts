@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-// @ts-expect-error plain ESM module shared with the CLI
 import { scoreScheme, scoreAll, summarize, isGovUrl } from "../../scripts/lib/scheme-quality.mjs";
 
 const good = {

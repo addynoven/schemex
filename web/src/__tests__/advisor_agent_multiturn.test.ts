@@ -49,7 +49,7 @@ describe('Mobile-Aligned Multilingual AI Advisor Agent Suite', () => {
     const res = await generateAssistantReply('Am I eligible for PM-Kisan as a farmer in MP?')
     expect(res).toContain('Eligibility Evaluation')
     expect(res).toContain('PM-Kisan')
-    expect(res).toContain('Eligible')
+    expect(res).toContain('Manual Check') // no DB in tests: never claims eligibility
     expect(res).toContain('/check')
   })
 })

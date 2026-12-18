@@ -32,6 +32,7 @@ Env template: `web/.env.example`. All real env files are gitignored (verified).
 - `archive/backend-python/` — v1 monolith. Its crown jewel is the architecture doc
   `docs/AGENTIC_CHAT_ARCHITECTURE_PLAN.md` (v2 tool-augmented advisor blueprint).
 - `archive/scheme-backend-go/` — dead experiment.
+- Fake government API / sync-pull jobs: removed 2026-12-19. `/api/schemes/sync` is a read-only feed for the mobile app; the only ingester is `web/scripts/ingest-myscheme.mjs` (insert-only, provenance columns).
 - `scripts/*.py`, root `.env.example`, `root.env.example` — v1-era artifacts.
 
 ## Commands

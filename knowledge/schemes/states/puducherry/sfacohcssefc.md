@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/sfacohcssefc"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -35,11 +35,8 @@ The Arts and Culture Department launched the "Scheme of Financial Assistance for
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age gte 2` — Age at least 2 years _(from: “The institution should have a standing of at least 2 years in the field”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

@@ -43,7 +43,6 @@ Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste / Sche
 1. New industries graduating to medium scale due to loan.
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 3` — Age at most 3 years _(from: “SC/ST units graduated from small to medium scale within 3 years of graduation”)_
 - `caste_category in sc,st` — Category: SC / ST _(from: “SC/ST units graduated from small to medium scale within 3 years of graduation”)_
 
 _The official text contains further conditions that are not listed here._

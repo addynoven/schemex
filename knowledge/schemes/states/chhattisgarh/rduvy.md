@@ -10,7 +10,7 @@ state: "Chhattisgarh"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/rduvy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Agriculture"
@@ -50,11 +50,8 @@ The "Rajya Dairy Udhyamita Vikas Yojna", under the Animal Husbandry Department o
 1. The applicant should be the only eligible beneficiary from a joint family.
 1. The applicant should not own at least two high-breed dairy animals at the time of applying for the scheme.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Chhattisgarh` — Resident of Chhattisgarh
-- `age lte 5` — Age at most 5 years _(from: “The applicant should ensure that the purchased animal is in milk production, not older than five years, and capable of producing at least 10 liters of milk per ”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

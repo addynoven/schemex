@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/setcmssdc"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Technical Competence"
@@ -48,11 +48,8 @@ The "Scheme for Enhancement of Technical Competence and Manpower" under the Guja
   - At least 75% of industry-sponsored trainees must be provided employment.
   - The training center must be operational for at least 5 years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age gte 5` — Age at least 5 years _(from: “The training center must be operational for at least 5 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

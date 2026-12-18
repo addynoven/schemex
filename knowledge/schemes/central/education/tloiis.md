@@ -46,7 +46,6 @@ The Lokpal of India Internship Scheme offers students exposure to anti-corruptio
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `is_student eq true` — Applicant must be a student _(from: “The applicant should be a student”)_
-- `age gte 2` — Age at least 2 years _(from: “The undergraduate student must have completed at least two years of study in the undergraduate course”)_
 
 _The official text contains further conditions that are not listed here._
 

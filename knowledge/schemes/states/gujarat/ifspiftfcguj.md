@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/ifspiftfcguj"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Fish"
@@ -43,11 +43,8 @@ Scheduled Tribe beneficiaries are eligible for 60% assistance of the unit cost o
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age gt 18` — Age over 18 years _(from: “The applicant must be above 18 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

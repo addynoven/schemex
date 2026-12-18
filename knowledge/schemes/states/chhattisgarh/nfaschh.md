@@ -10,7 +10,7 @@ state: "Chhattisgarh"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/nfaschh"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Family"
@@ -40,11 +40,8 @@ Under this scheme, financial assistance of ₹20,000/- is provided to the bereav
 **Note 1:** The term "family" includes the husband, wife, minor children, unmarried daughters, and dependent parents.
 **Note 2:** If there is more than one earning member in the family, assistance will be provided only upon the death of the member whose income contributes the most to the family.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Chhattisgarh` — Resident of Chhattisgarh
-- `age between 18-59` — Age 18 to 59 years _(from: “At the time of death, the deceased primary breadwinner should have been between 18 and 59 years old”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

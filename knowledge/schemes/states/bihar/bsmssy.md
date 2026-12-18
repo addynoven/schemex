@@ -10,7 +10,7 @@ state: "Bihar"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/bsmssy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Madarsa"
@@ -43,11 +43,8 @@ Under this scheme, basic facilities and infrastructure will be provided to madra
    1. The Madarsa should have been recognized for at least two years.
    1. The Madarsa should adhere to all relevant state regulations and guidelines for educational institutions.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Bihar` — Resident of Bihar
-- `age gte 2` — Age at least 2 years _(from: “The Madarsa should have been recognized for at least two years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

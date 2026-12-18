@@ -10,7 +10,7 @@ state: "West Bengal"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/lps"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Folk"
@@ -41,8 +41,11 @@ The scheme “Lokprasar Prakalpo Scheme” was launched by the Department of Inf
 - The applicants above 60 years will be eligible for pension. 
 - The applicant must be a resident of West Bengal.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq West Bengal` — Resident of West Bengal
+- `age between 18-60` — Age 18 to 60 years _(from: “The applicant must be between 18 to 60 years”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

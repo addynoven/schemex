@@ -10,7 +10,7 @@ state: "Delhi"
 category: "Housing"
 official_source: "https://www.myscheme.gov.in/schemes/pchcw"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Construction"
@@ -43,8 +43,11 @@ The "Purchase/Construction of House for the Construction Workers" by the Delhi B
 - The applicant should have a minimum of 10 years to 15 years of service for superannuation.
 - The applicant should have been registered with the Board for not less than three years.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Delhi` — Resident of Delhi
+- `age between 18-60` — Age 18 to 60 years _(from: “The applicant should be between 18 and 60 years”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

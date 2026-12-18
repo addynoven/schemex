@@ -52,7 +52,6 @@ The Scheme for Loan and Advances to the Beneficiary for Construction of House wa
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Tripura` — Resident of Tripura
-- `age gte 5` — Age at least 5 years _(from: “The worker must be a registered construction worker for at least 5 years”)_
 - `occupation eq construction` — Occupation: construction _(from: “The worker must be a registered construction worker for at least 5 years”)_
 - `annual_income lte 300000` — Annual income up to ₹3,00,000 _(from: “The worker's annual income should not exceed ₹3,00,000/-”)_
 - `caste_category eq ews` — Category: EWS _(from: “The worker should belong to the economically weaker section (EWS) category”)_

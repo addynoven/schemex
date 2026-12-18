@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Housing"
 official_source: "https://www.myscheme.gov.in/schemes/sndaygbocwwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Awas"
@@ -40,11 +40,8 @@ In urban areas, where EWS/LIG houses have been allotted by Local Self-Government
 **Note 01:** The construction worker should be registered in this scheme for at least 2 years.
 **Note 02:** Application for this scheme has to be made after one year of house allotment.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age gte 2` — Age at least 2 years _(from: “Note 01: The construction worker should be registered in this scheme for at least 2 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

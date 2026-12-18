@@ -28,7 +28,33 @@ PostgreSQL      Eligibility        AI Advisor           Document Vault
 
 ---
 
+## Data and eligibility (real numbers, 2026-12-19)
+
+The catalog is **4,722 active schemes** taken from official myscheme.gov.in records (`web/scripts/ingest-myscheme.mjs`, insert-only, with
+provenance columns); 48 more real rows are quarantined by the quality pass. The earlier generated catalog (4,126 template schemes) and the
+hand-written curated set were deleted or verified/quarantined (see [docs/DATA_VERIFICATION.md](docs/DATA_VERIFICATION.md)).
+
+The source gives official eligibility **prose** (4,719 of 4,722 schemes have it) but no structured rules, and no required-document lists.
+A deterministic parser (`web/src/lib/eligibility-parser.ts`, no LLM; details in [docs/ELIGIBILITY_PARSING.md](docs/ELIGIBILITY_PARSING.md))
+derives rules from the text, each with the clause it came from:
+
+| Parse status | Schemes | Meaning |
+|:---|---:|:---|
+| `structured` | 15 | every clause became a rule: result can be **eligible** |
+| `partial` | 2,116 | some rules extracted, other conditions only in the text: best result is **likely eligible** |
+| `needs_manual_check` | 2,591 | nothing reliably extractable (or alternative tracks): never "eligible", read the official text |
+
+2,131 schemes have at least one rule derived from the text. Rules by field (schemes): state 4,013 (from the structured state column), age 790,
+annual income 572, is_student 416, occupation 315, gender 258, caste/category 256, BPL 148, disability 143, residence area 50, marital status 47.
+`POST /api/eligibility/explain` returns `eligible`, `likely_eligible`, `nearly_eligible` (missing info or soft failure), `needs_manual_check`
+and `ineligible` buckets; hard failures (state, gender, age, caste, disability) are always `ineligible`.
+
+The open catalog in [`knowledge/`](knowledge/README.md) (Frictionless data package + markdown pages) is regenerated from the database with
+`node scripts/build-okf.mjs` and validated offline in CI with `node scripts/build-okf.mjs --check`.
+
 ## 🔬 AI Advisor Quantitative Benchmark (25 Citizen Queries)
+
+> Measured against the previous (since deleted) catalog; re-run `scripts/eval_advisor.py` before quoting these numbers.
 
 Evaluated against the live API via [`scripts/eval_advisor.py`](scripts/eval_advisor.py):
 

@@ -10,7 +10,7 @@ state: "Goa"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/isscpswhse"
 official_portal: "https://dwcd.goa.gov.in/wp-content/uploads/2017/07/notification.pdf"
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Internship"
@@ -41,11 +41,8 @@ The interns shall be paid ₹ 15,000/- lumpsum as internship allowance per month
 1. The applicant should have passed out as a post-graduate within three years prior to applying for the internship.
 1. The applicant should have obtained at least 50% marks in aggregate in the final year of the postgraduation.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age lte 3` — Age at most 3 years _(from: “The applicant should have passed out as a post-graduate within three years prior to applying for the internship”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

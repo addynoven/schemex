@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/mbs-goa"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Bus"
@@ -58,11 +58,8 @@ The scheme provides a subsidy of ₹3/- per kilometer operated, 50% reimbursemen
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age lte 15` — Age at most 15 years _(from: “The bus to be operated under this scheme must not be older than 15 years from the date of its initial registration”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

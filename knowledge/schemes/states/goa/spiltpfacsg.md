@@ -10,7 +10,7 @@ state: "Goa"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/spiltpfacsg"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Grant"
@@ -46,11 +46,8 @@ The Department/Government may restrict the number of institutions/individuals ac
 1. Any individual from the Goan community, who has been a resident of Goa for 15 years or more.
 1. The individual must be involved in a long-term project in the field of Art and Culture and should have contributed at least 15 years in the relevant field.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 15` — Age at least 15 years _(from: “The individual must be involved in a long-term project in the field of Art and Culture and should have contributed at least 15 years in the relevant field”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

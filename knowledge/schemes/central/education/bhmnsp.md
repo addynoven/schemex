@@ -48,7 +48,6 @@ Begum Hazrat Mahal National scholarship is a scholarship scheme also known as Ma
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `gender eq female` — Applicant must be female _(from: “Only girl students belonging to six notified Minority Communities i.e”)_
 - `annual_income lte 200000` — Annual income up to ₹2,00,000 _(from: “The annual income of the student’s parent/guardian from all sources does not exceed Rs.2.00 lakh”)_
-- `age gte 18` — Age at least 18 years _(from: “A self-Certified Community Certificate is required from a student who has attained 18 years of age”)_
 
 _The official text contains further conditions that are not listed here._
 

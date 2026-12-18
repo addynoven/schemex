@@ -10,7 +10,7 @@ state: "Kerala"
 category: "Women & Child"
 official_source: "https://www.myscheme.gov.in/schemes/s-kerala"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Unwed Mother"
@@ -36,11 +36,8 @@ The Government of Kerala has launched the “Snehasparsham” scheme to protect 
 
 **Note:** The applicant must be an account holder in a post office.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Kerala` — Resident of Kerala
-- `age lt 65` — Age under 65 years _(from: “The applicant should be under 65 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

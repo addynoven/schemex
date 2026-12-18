@@ -10,7 +10,7 @@ state: "Rajasthan"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/zbnf"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Low Cost Fartming"
@@ -41,11 +41,8 @@ The Rajasthan State government started a scheme "Zero Budget Natual Farming" in 
 1. Necessary material like drum, bucket, jug etc. will be given on grant to the concerned farmer for setting up the input unit for natural farming. 
 1. Farmers selected under Paramparagat Krishi Vikas Yojana should not be included in this scheme.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Rajasthan` — Resident of Rajasthan
-- `age lte 35` — Age at most 35 years _(from: “Youths up to 35 years should be included for natural farming so that their capacity can increase”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

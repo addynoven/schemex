@@ -10,7 +10,7 @@ state: "Haryana"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/fac-hlwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -52,11 +52,8 @@ The objective of the scheme to provide financial assistance up to ₹20,000/- fo
   - The institute should have been paying service tax (GST) to the government for running coaching classes or a coaching institute for at least three years.
   - The institute should have paid the Labour Welfare Fund due to the Board and must be registered under the Shop & Commercial Establishment Act, 1958.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Haryana` — Resident of Haryana
-- `age gte 3` — Age at least 3 years _(from: “The coaching institute must have been providing coaching for at least three years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

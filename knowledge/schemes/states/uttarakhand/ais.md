@@ -10,7 +10,7 @@ state: "Uttarakhand"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/ais"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Insurance"
@@ -45,11 +45,8 @@ Under this scheme, fish farmers are provided insurance coverage of ₹5 lakh in 
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Uttarakhand` — Resident of Uttarakhand
-- `age between 18-70` — Age 18 to 70 years _(from: “The applicant’s age must be between 18 and 70 years at the time of enrollment”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

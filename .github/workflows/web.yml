@@ -1,10 +1,10 @@
 name: web
 on:
   pull_request:
-    paths: ["web/**", "scripts/**"]
+    paths: ["web/**", "scripts/**", ".github/workflows/web.yml"]
   push:
     branches: [master]
-    paths: ["web/**", "scripts/**"]
+    paths: ["web/**", "scripts/**", ".github/workflows/web.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest

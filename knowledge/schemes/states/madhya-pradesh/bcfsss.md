@@ -10,7 +10,7 @@ state: "Madhya Pradesh"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/bcfsss"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Backward Classes"
@@ -37,8 +37,11 @@ To provide financial assistance to students belonging to the backward class.
 1. The applicant should be eligible for special relaxation of up to 10 years in certain cases as decided by the committee.
 1. The applicant should be from a family whose annual income does not exceed the income limit prescribed for the creamy layer.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Madhya Pradesh` — Resident of Madhya Pradesh
+- `age lt 35` — Age under 35 years _(from: “The applicant should be under 35 years of age on 1st January of the year of application”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/jcbs"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Fellowship"
@@ -39,10 +39,8 @@ The “J.C. Bose fellowship” is awarded to active scientists in recognition of
    1. The fellowship can be availed up to 68 years of age. 
    1. The nominee is not availing of any other fellowship including personal fellowship amount and research grant (part of the fellowship) from any Government sources.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 68` — Age at most 68 years _(from: “The fellowship can be availed up to 68 years of age”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/ascfst"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Tubewell"
@@ -44,11 +44,8 @@ Grant of 90% subsidy to General Farmers towards construction of tubewell/filter 
 - The brand of pipes is left to the choice of the applicant but pipes should be BIS certified and should have been purchased either from PASIC or from the list of authorized dealers.
 - The applicant should not convert the lands for a minimum period of 10 years from the date of construction of the tubewell/filter point to any purpose other than agriculture and should execute a bond accordingly.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age gte 2` — Age at least 2 years _(from: “The applicant should have ownership of the land for at least 2 years and a clear ownership title deed in his/her name”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

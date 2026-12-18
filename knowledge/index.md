@@ -10,7 +10,7 @@ last_updated: "2026-12-18"
 
 # Open Knowledge Framework — master index
 
-4722 active schemes from official myscheme.gov.in records. Eligibility parse status: 16 structured, 2213 partial, 2493 needs_manual_check.
+4722 active schemes from official myscheme.gov.in records. Eligibility parse status: 15 structured, 2116 partial, 2591 needs_manual_check.
 
 ## Central schemes by category
 | Folder | Schemes |

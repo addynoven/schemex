@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/dsaicmas"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Inter Caste"
@@ -43,11 +43,8 @@ The scale of assistance provided to the couple in the case of inter-caste marria
    1. If a widower or a widow who does not have children remarries, assistance will be available under this scheme.
    1. There is no income limit.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 2` — Age at most 2 years _(from: “Such marriages have to be registered and applications for assistance under the scheme have to be made within two years of the marriage”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

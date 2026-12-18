@@ -10,7 +10,7 @@ state: "Haryana"
 category: "Women & Child"
 official_source: "https://www.myscheme.gov.in/schemes/wphbocwwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Widow"
@@ -39,11 +39,8 @@ Under this scheme, a monthly pension of ₹3,000/- is given to the widow of a re
    1. The widow will not be eligible for the monthly pension if she remarries.
    1. The widow should not be receiving a similar benefit from any other government entity, department, board, corporation, or PSU.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Haryana` — Resident of Haryana
-- `age gte 3` — Age at least 3 years _(from: “The deceased worker should have been a regular member of HBOCWWB for at least three years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

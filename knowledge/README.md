@@ -9,7 +9,7 @@ knowledge/
 ├── _changelog.md
 ├── data/
 │   ├── schemes.csv          # 4722 rows, incl. official eligibility_text + parse status
-│   ├── eligibility_rules.csv # 7147 derived rules with evidence
+│   ├── eligibility_rules.csv # 7012 derived rules with evidence
 │   ├── benefits.csv         # 4719
 │   └── ministries.csv       # 368
 ├── schemes/central/<category>/<slug>.md and schemes/states/<state>/<slug>.md
@@ -23,9 +23,9 @@ knowledge/
 (`web/src/lib/eligibility-parser.ts`); every `parsed` rule carries the clause it came from in `evidence`; `structured` rules come from the scheme's
 state column. `eligibility_parse_status`:
 
-- `structured` (16): every clause was turned into a rule.
-- `partial` (2213): some rules extracted, other conditions only in the official text.
-- `needs_manual_check` (2493): nothing could be extracted reliably; read the official text. Never treat as "eligible for all".
+- `structured` (15): every clause was turned into a rule.
+- `partial` (2116): some rules extracted, other conditions only in the official text.
+- `needs_manual_check` (2591): nothing could be extracted reliably; read the official text. Never treat as "eligible for all".
 
 ## Required documents
 

@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/fbpmp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Bus"
@@ -39,11 +39,8 @@ Free bus pass (valid for one year) for professional travel needs.
 - The applicant should be employed as a media person in any Print/Electronic Media/News Agency during the application.
 - The term "Media person" includes individuals serving as a full-time Editor / News Editor / Sub Editor / Reporter / Press Photographer / Videographer / Correspondent of Print / Electronic Media / News Agency within the Union Territory of Puducherry.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age gte 3` — Age at least 3 years _(from: “The applicant should have served for a minimum of three years as a media person in the Print/Electronic Media/News Agency in the Union Territory of Puducherry”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

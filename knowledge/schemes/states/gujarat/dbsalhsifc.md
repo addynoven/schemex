@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/dbsalhsifc"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Loan"
@@ -48,11 +48,8 @@ Under this scheme, a loan of ₹15 lakhs is provided at an interest rate of 4% t
 **Note 05:** A student who has completed a three-year diploma course at a Polytechnic will be treated as equivalent to Class 12 for college admission.
 **Note 06:** If the student settles abroad, change of place of work-residence, contact number, e-mail id, notification of movement to India "till the loan is repaid" will be mandatory.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 10` — Age at most 10 years _(from: “But the recovery of the loan has to be completed within 10 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online, Offline

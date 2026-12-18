@@ -10,7 +10,7 @@ state: "Tamil Nadu"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/psfa"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Pension"
@@ -36,8 +36,11 @@ The "Pension Scheme" was launched by the Art and Culture Department, Government 
 1. The artist must have worked continuously in their profession for at least five years.
 1. Disabled folk artists (sick and unable to work) who are under 60 but have been registered with the board for five continuous years are eligible for a pension.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
+- `age gte 60` — Age at least 60 years _(from: “The applicant's age should be 60 years or above”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

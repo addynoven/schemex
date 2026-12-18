@@ -86,7 +86,6 @@ As the subsidy is credit-linked, the projects will be eligible for subsidy only 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Nagaland` — Resident of Nagaland
 - `residence_area eq rural` — Residence area: rural _(from: “The Government of Nagaland endeavors to further support the SHGs through this scheme to expand the scope of economic activities that can supplement the needs, e”)_
-- `age gte 3` — Age at least 3 years _(from: “The FPO should have been registered and should have at least three years of Audited Balance Sheet”)_
 
 _The official text contains further conditions that are not listed here._
 

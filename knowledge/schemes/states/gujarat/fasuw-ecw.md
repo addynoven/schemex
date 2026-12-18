@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/fasuw-ecw"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Funeral"
@@ -58,11 +58,8 @@ The legal heirs of the deceased shall be considered in the following order of pr
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age between 16-70` — Age 16 to 70 years _(from: “The deceased worker must have between 16 to 70 years of age at the time of death”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 - The applicant must not be a construction worker or e-Nirman card holder.

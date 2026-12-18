@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Agriculture"
 official_source: "https://www.myscheme.gov.in/schemes/rsesthsdo-faascdmf"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Reimbursement"
@@ -44,11 +44,8 @@ The prevailing sales tax on high-speed diesel oil consumed by a registered boat 
 - The applicant should submit bills as proof of having drawn diesel, from the authorised bunks. 
 - The applicant should not have ventured fishing during notified fish ban periods.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age lt 60` — Age under 60 years _(from: “The applicant must have been enrolled as a member of the Fishermen Co-operative Society and be above the age of 23 years and below 60 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

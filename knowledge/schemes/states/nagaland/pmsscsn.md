@@ -53,7 +53,6 @@ The Directorate of Higher Education (DHE) has launched the Post Matric Scholarsh
 - `state eq Nagaland` — Resident of Nagaland
 - `is_student eq true` — Applicant must be a student _(from: “The applicant should be pursuing post-matric studies (above Class X) and belong to the Scheduled Tribe of Nagaland”)_
 - `annual_income lte 250000` — Annual income up to ₹2,50,000 _(from: “The applicant should have parents’/guardian’s annual income not exceeding ₹2.50 lakh from all sources”)_
-- `age gt 2` — Age over 2 years _(from: “The applicant should not have a study break of more than two years”)_
 
 _The official text contains further conditions that are not listed here._
 

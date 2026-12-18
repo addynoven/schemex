@@ -10,7 +10,7 @@ state: "Goa"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/sss-goa"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Salary"
@@ -49,11 +49,8 @@ The subsidy would be provided as a matching grant to the salary paid to Freshers
 6. For the purpose of implementation of this incentive, individuals who have worked for more than two years before pursuing post-graduation are not considered freshers. 
 7. In instances where the individual has less than two years of experience prior to the Post graduation, the individual is considered as a fresher, however, the time duration for the individual is considered as a fresher is calculated on a prorate basis.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age gte 2` — Age at least 2 years _(from: “For the purpose of implementation of this incentive, individuals who have worked for more than two years before pursuing post-graduation are not considered fres”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 The units availing similar financial incentives under any other policy of the Government of Goa are not eligible for availing benefits under this scheme.

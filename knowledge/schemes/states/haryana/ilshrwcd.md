@@ -51,7 +51,6 @@ The scheme aims to provide financial assistance to women for economically viable
 - `state eq Haryana` — Resident of Haryana
 - `gender eq female` — Applicant must be female _(from: “The applicant must be female”)_
 - `annual_income lt 150000` — Annual income below ₹1,50,000 _(from: “The applicant's annual income must be less than ₹1,50,000/- per annum”)_
-- `age between 18-60` — Age 18 to 60 years _(from: “The age of the prospective beneficiary should be between 18 and 60 years at the time of applying for the loan”)_
 
 _The official text contains further conditions that are not listed here._
 

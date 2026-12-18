@@ -65,7 +65,6 @@ The scheme aims to support students from SC, ST, OBC, MBC, and EWS categories by
 - `state eq Rajasthan` — Resident of Rajasthan
 - `caste_category in sc,st,obc,ews` — Category: SC / ST / OBC / EWS _(from: “The applicant should belong to Scheduled Caste (SC), Scheduled Tribe (ST), Other Backward Class (OBC), Most Backward Class (MBC) or Economically Weaker Section ”)_
 - `is_student eq true` — Applicant must be a student _(from: “The applicant should be studying in a government college at the district level for the academic course”)_
-- `age lte 5` — Age at most 5 years _(from: “The benefit of the scheme will be available to the student for a maximum of five years”)_
 
 _The official text contains further conditions that are not listed here._
 

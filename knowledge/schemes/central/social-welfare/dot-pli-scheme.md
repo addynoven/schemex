@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/dot-pli-scheme"
 official_portal: "https://www.pli-telecom.udyamimitra.in"
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Production Linked Incentive Scheme"
@@ -61,11 +61,8 @@ An additional incentive of 1% over and above the applicable rates of incentive f
 8. The status of Applicants as MSMEs or Non-MSMEs will be determined at the time of selection only and it will remain so during the entire duration of the Scheme. 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lt 4` — Age under 4 years _(from: “Even if the entire committed investment is made by the Applicant in less than 4 years, the incentive will be disbursed annually to the eligible Applicants based”)_
-- `age gt 5` — Age over 5 years _(from: “Maximum financial allocation over 5 years for MSME category will be limited to ₹ 1000 crores only”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

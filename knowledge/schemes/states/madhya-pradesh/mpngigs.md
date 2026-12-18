@@ -10,7 +10,7 @@ state: "Madhya Pradesh"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/mpngigs"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -59,11 +59,8 @@ The scheme aims to support non-government cultural institutions by providing fin
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Madhya Pradesh` — Resident of Madhya Pradesh
-- `age gte 3` — Age at least 3 years _(from: “The institution should be continuously active for at least 3 years prior to the application year”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 1. The applicant should not use the grant for honoring individuals, gifting shawls, mementos, coconuts, or activities that involve only felicitation.

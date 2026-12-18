@@ -10,7 +10,7 @@ state: "West Bengal"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/sdbwaw"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Weavers"
@@ -34,11 +34,8 @@ tags:
   - The artisan/weaver has expired on or after the Date of Notification (7th March, 2024).
   - The claimant should have not availed any other death benefit scheme by the State Government.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq West Bengal` — Resident of West Bengal
-- `age between 18-60` — Age 18 to 60 years _(from: “The age of the deceased artisan/weaver was between 18 to 60 years on the date of death”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

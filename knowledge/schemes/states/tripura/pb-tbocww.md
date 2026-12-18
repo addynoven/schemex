@@ -36,7 +36,6 @@ The "Pension Benefit" scheme was launched by the Tripura Building and Other Cons
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Tripura` — Resident of Tripura
-- `age lt 5` — Age under 5 years _(from: “The registered applicant should be working as a building worker for not less than 5 years”)_
 - `age gte 60` — Age at least 60 years _(from: “The applicant's age should be 60 years or above”)_
 
 _The official text contains further conditions that are not listed here._

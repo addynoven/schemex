@@ -44,7 +44,6 @@ Young researchers with Ph.D. in relevant areas of Biotechnology are promoted for
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Kerala` — Resident of Kerala
-- `age lt 35` — Age under 35 years _(from: “The Fellowship is open to candidates below 35 years, but relaxable up to a maximum of 5 years for SC/ST/Women and Physically handicapped candidates”)_
 - `is_differently_abled eq true` — Applicant must be a person with disability _(from: “The Fellowship is open to candidates below 35 years, but relaxable up to a maximum of 5 years for SC/ST/Women and Physically handicapped candidates”)_
 
 _The official text contains further conditions that are not listed here._

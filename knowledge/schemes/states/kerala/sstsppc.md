@@ -42,7 +42,6 @@ Under the scheme, financial assistance up to ₹1,00,000/- per year will be prov
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Kerala` — Resident of Kerala
 - `gender eq transgender` — Applicant must be transgender _(from: “The applicant should be Transgender”)_
-- `age gte 18` — Age at least 18 years _(from: “Transgender students who have completed 18 years must submit a copy of their Transgender ID card”)_
 
 _The official text contains further conditions that are not listed here._
 

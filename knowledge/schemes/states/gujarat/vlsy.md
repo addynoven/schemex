@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/vlsy"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Business"
@@ -49,8 +49,11 @@ tags:
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Gujarat` — Resident of Gujarat
+- `age between 18-50` — Age 18 to 50 years _(from: “The applicant's age should be between 18 years and 50 years”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

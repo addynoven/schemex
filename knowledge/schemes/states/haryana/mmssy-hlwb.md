@@ -10,7 +10,7 @@ state: "Haryana"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/mmssy-hlwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -38,11 +38,8 @@ Under this scheme, financial assistance of ₹5,00,000/- will be provided to the
    1. Financial assistance is provided under this scheme for the death of a worker primarily caused by workplace incidents within the organization's premises or on the way to the hospital for treatment. This also covers deaths resulting from other causes such as natural disasters, heart attacks, snake or other poisonous creature bites, fire, or building collapses within the organization.
    1. Assistance is also provided to widows/dependents of unregistered workers who die or become disabled due to incidents like fire, building collapse, etc. within the establishment.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Haryana` — Resident of Haryana
-- `age lte 2` — Age at most 2 years _(from: “Applications must be submitted within two years from the date of the worker's death”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

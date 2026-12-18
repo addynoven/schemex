@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Employment & Skills"
 official_source: "https://www.myscheme.gov.in/schemes/vtcta"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Vocational Training"
@@ -68,10 +68,8 @@ The scheme will be implemented for the benefit of the Scheduled Tribes as well a
   - Capability to mobilize the community.
   - Networking with other institutions for optimum utilization of resources allocated and assets created.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age gte 3` — Age at least 3 years _(from: “Any Private Recognized Institution, registered and conducting such vocational courses for at least three years”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## Application process
 Mode: Offline

@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/pric"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Innovation"
@@ -50,10 +50,8 @@ The scheme aims to felicitate meritorious innovations in petrochemicals. It prov
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 3` — Age at most 3 years _(from: “The applicant must present an innovation that is not older than three years at the time of submitting the application”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## 5. Exclusions
 <br>

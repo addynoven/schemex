@@ -44,7 +44,6 @@ The scheme aims to enhance nutritional support for all adolescent girls aged 15 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Odisha` — Resident of Odisha
 - `gender eq female` — Applicant must be female _(from: “The beneficiary must be an adolescent girl”)_
-- `age between 18-19` — Age 18 to 19 years _(from: “In the 10 Aspirational districts (Bolangir, Dhenkanal, Gajapati, Kalahandi, Kandhamal, Koraput, Malkangiri, Nabarangpur, Nuapada, Rayagada), girls aged 18-19 ye”)_
 
 _The official text contains further conditions that are not listed here._
 

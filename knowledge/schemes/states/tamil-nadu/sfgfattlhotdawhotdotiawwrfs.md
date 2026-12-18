@@ -10,7 +10,7 @@ state: "Tamil Nadu"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/sfgfattlhotdawhotdotiawwrfs"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -39,11 +39,8 @@ Financial Assistance of ₹3,000/- per month.
 - The deceased should have professionally served for the enrichment of any one of the art disciplines or more such as music, dance, drama, film, folk arts, etc.
 - The annual income of the deceased artist or their legal spouse should not have exceeded ₹12,000/-.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Tamil Nadu` — Resident of Tamil Nadu
-- `age gte 58` — Age at least 58 years _(from: “The deceased should have been 58 years or older”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

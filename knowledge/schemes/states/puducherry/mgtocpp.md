@@ -39,6 +39,7 @@ tags:
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Puducherry` — Resident of Puducherry
+- `age gte 60` — Age at least 60 years _(from: “The applicant should be an artisan who has attained the age of 60 years”)_
 - `occupation eq artisan` — Occupation: artisan _(from: “The applicant should be an artisan who has attained the age of 60 years”)_
 - `annual_income lte 40000` — Annual income up to ₹40,000 _(from: “The family income from all sources should not exceed ₹40,000 per annum”)_
 

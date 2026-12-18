@@ -47,7 +47,6 @@ The scheme aims to develop specialists, coaches, officials, and researchers in s
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `age lte 55` — Age at most 55 years _(from: “The applicant should not be more than 55 years of age, except that there is no age bar for match officials appearing in qualifying examinations”)_
-- `age gte 2` — Age at least 2 years _(from: “The match official should have been officiating in official tournaments, and the coach should have been coaching sportspersons at the State level for at least 2”)_
 
 _The official text contains further conditions that are not listed here._
 

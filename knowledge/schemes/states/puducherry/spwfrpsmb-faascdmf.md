@@ -48,7 +48,6 @@ The scheme "Subsidy for the Purchase of Wooden/Fiber Reinforced Plastic/Steel Me
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Puducherry` — Resident of Puducherry
-- `age lt 60` — Age under 60 years _(from: “The applicant must have been enrolled as a member of the Fishermen Co-operative Society and be above the age of 23 years and below 60 years”)_
 - `gender eq female` — Applicant must be female _(from: “In the case of women applicants, they should possess sufficient fishing trade experience”)_
 
 _The official text contains further conditions that are not listed here._

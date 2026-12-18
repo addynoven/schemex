@@ -10,7 +10,7 @@ state: "Rajasthan"
 category: "Housing"
 official_source: "https://www.myscheme.gov.in/schemes/psnjsy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Animal Shelter"
@@ -34,11 +34,8 @@ The "Panchayat Samiti Nandishala Jan Sahbhagita Yojana" was initiated to provide
    1. Minimum of 3 years of experience in operating a cattle shelter or similar activities.
    1. Availability of 10% contribution towards the project cost.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Rajasthan` — Resident of Rajasthan
-- `age gte 3` — Age at least 3 years _(from: “The organization must have been operational for at least 3 years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

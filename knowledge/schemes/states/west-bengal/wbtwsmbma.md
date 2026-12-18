@@ -10,7 +10,7 @@ state: "West Bengal"
 category: "Healthcare"
 official_source: "https://www.myscheme.gov.in/schemes/wbtwsmbma"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Social Security"
@@ -36,11 +36,8 @@ This scheme provides financial assistance for the treatment of beneficiaries or 
   - The applicant must be an unorganized worker employed in the operation of commercial vehicles, such as cars, taxis, luxury taxis, light commercial vehicles, vans, auto-rickshaws, tempos, lorries, trucks, or buses.
   - The applicant’s vehicle must be used for commercial purposes and not solely for personal or family use.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq West Bengal` — Resident of West Bengal
-- `age between 18-60` — Age 18 to 60 years _(from: “The applicant must be between 18 and 60 years of age at the time of enrolment”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Online

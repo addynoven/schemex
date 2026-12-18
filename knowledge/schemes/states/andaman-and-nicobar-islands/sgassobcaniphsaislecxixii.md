@@ -67,7 +67,6 @@ The objective of the scheme is to provide additional scholarship to the OBC stud
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Andaman and Nicobar Islands` — Resident of Andaman and Nicobar Islands
 - `caste_category eq obc` — Category: OBC _(from: “The scholarship shall be open to students belonging to a non-creamy layer of OBC of the Andaman and Nicobar Islands listed in the Notification issued by the And”)_
-- `age gte 1` — Age at least 1 years _(from: “Note 03: If a student fails in a class for more than one year the scholarship for subsequent years will be stopped”)_
 
 _The official text contains further conditions that are not listed here._
 

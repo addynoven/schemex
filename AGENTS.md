@@ -1,6 +1,6 @@
 # AGENTS.md — read this first (agent / new-session orientation)
 
-Last verified: 2026-11-10. If reality contradicts this file, fix this file in the same commit.
+Last verified: 2026-12-19. If reality contradicts this file, fix this file in the same commit.
 
 ## What this repo is (30 seconds)
 
@@ -82,6 +82,14 @@ cd web && pnpm test   # vitest
   never used for auth. The eligibility engine never reads it. Do NOT insert
   fake/placeholder phones; users without one get NULL.
 - First `make dev` boot can take ~40s (pnpm supply-chain check) before Next boots (<1s).
+
+## Data state (2026-12-19)
+
+4,722 active real schemes (myscheme.gov.in), 48 flagged real (quarantined), 13 quarantined curated. Eligibility is derived from official
+text by `web/src/lib/eligibility-parser.ts` (statuses structured/partial/needs_manual_check; see `docs/ELIGIBILITY_PARSING.md`). No required
+documents exist in the source: never invent them. `knowledge/` is generated: `node scripts/build-okf.mjs` (`--check` in CI). Re-run
+`node web/scripts/parse-eligibility.mjs apply` after changing the parser, then rebuild `knowledge/` and `mobile/assets/db/schemes.db`
+(`web/scripts/build-mobile-db.mjs`). Back up tables before any DB write (the scripts do).
 
 ## Current work state (roadmap owner: `/home/neon/vault/Job Hunt Dossier.md` §10)
 

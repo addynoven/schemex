@@ -10,7 +10,7 @@ state: "Rajasthan"
 category: "Women & Child"
 official_source: "https://www.myscheme.gov.in/schemes/msyr"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -41,11 +41,8 @@ The scheme objective is to provide free skill training and self-employment suppo
 1. The organization must have a formally structured administrative and management committee.
 1. The organization should not be blacklisted or penalized by any government department.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Rajasthan` — Resident of Rajasthan
-- `age gte 3` — Age at least 3 years _(from: “The organization must be operational for at least three years before applying”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

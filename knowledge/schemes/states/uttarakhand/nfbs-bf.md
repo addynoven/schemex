@@ -41,7 +41,6 @@ A one-time financial assistance of ₹20,000/- is provided to the family in the 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Uttarakhand` — Resident of Uttarakhand
 - `is_bpl eq true` — Must belong to a BPL household _(from: “The family must be classified under the Below Poverty Line (BPL) category”)_
-- `age between 18-59` — Age 18 to 59 years _(from: “The deceased must have been between 18 and 59 years of age at the time of death”)_
 
 _The official text contains further conditions that are not listed here._
 

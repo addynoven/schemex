@@ -10,7 +10,7 @@ state: "West Bengal"
 category: "Healthcare"
 official_source: "https://www.myscheme.gov.in/schemes/wbtwssadpd"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Social Empowerment"
@@ -47,11 +47,8 @@ The scheme provides financial relief to the beneficiaries in case of permanent d
 
 <br>
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq West Bengal` — Resident of West Bengal
-- `age between 18-60` — Age 18 to 60 years _(from: “The applicant must be between 18 and 60 years of age at the time of enrolment”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 No assistance under this provision shall be allowed if such death or permanent disablement was :

@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/sfailfcs"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Logistics Facilities"
@@ -45,11 +45,8 @@ The "Scheme for Financial Assistance to Integrated Logistics Facilities" under t
    1. Warehouse facilities must not be used for captive purposes by the developer; otherwise, they will be ineligible for assistance.
    1. Logistics facilities cannot be sold or transferred to another entity for at least five years from the date of the sanction letter or the project's commissioning, whichever is later. Facilities must be leased or rented to remain eligible for assistance.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age gte 5` — Age at least 5 years _(from: “The developer must operate and maintain the logistics facilities for a minimum of five years”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 - Existing units/projects are not eligible under this scheme-component.

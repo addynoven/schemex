@@ -49,7 +49,6 @@ Under the scheme, financial assistance of ₹1,20,000/- is provided to Scheduled
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Gujarat` — Resident of Gujarat
 - `is_bpl eq true` — Must belong to a BPL household _(from: “Economically weaker Scheduled Caste individuals, especially those below the poverty line are eligible to receive benefits under the scheme”)_
-- `age lte 2` — Age at most 2 years _(from: “The construction of the house has to be completed within 2 years from the payment of the first installment of the housing assistance”)_
 - `age gte 21` — Age at least 21 years _(from: “The age of the beneficiary will be at least 21 years”)_
 
 _The official text contains further conditions that are not listed here._

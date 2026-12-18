@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/adas-glwb"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Accidental Death"
@@ -39,11 +39,8 @@ Under the scheme, financial assistance is provided to the family members of work
 **Note 03:** Under this scheme, in case of the death of a worker due to an accident in the factory, the Director, Office of Industrial Safety and Health has to submit an accident report. Also, in case of accidental death outside the factory/company/organization, an affidavit has to be produced from the owner/manager of the factory/company/organization concerned.
 **Note 04:** The final decision regarding assistance will be with the Welfare Commissioner, with jurisdiction in Ahmedabad.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 2` — Age at most 2 years _(from: “Note 02: Application should be made within 2 years from the date of death of the worker (Shramyogi)”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 1.	Post-sickness and natural death of worker will not be admissible.

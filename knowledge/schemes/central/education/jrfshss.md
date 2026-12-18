@@ -10,7 +10,7 @@ state: "ALL_INDIA"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/jrfshss"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Fellowship"
@@ -114,10 +114,8 @@ Admissibility of SRF (Years): 3
 - The date of issue of the award letter, or
 - The date of joining the fellowship.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
-- `age lte 2` — Age at most 2 years _(from: “The candidates must register for M.Phil/Ph.D. in a recognized University/Institution/College within two years from:”)_
-
-_The official text contains further conditions that are not listed here._
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+_No criterion could be extracted automatically. Read the official text above (needs manual check)._
 
 ## Application process
 Mode: Offline

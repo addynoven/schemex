@@ -10,7 +10,7 @@ state: "Gujarat"
 category: "Business & Finance"
 official_source: "https://www.myscheme.gov.in/schemes/sfalp"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Logistic Park"
@@ -35,11 +35,8 @@ The "Scheme for Financial Assistance to Logistic Parks" aims to promote the deve
   - Assistance is only available for infrastructure-related Fixed Capital Investment (excluding land cost and vehicles).
   - Projects should be completed within 3 years from the date of approval, with a possible 1-year extension under exceptional circumstances.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Gujarat` — Resident of Gujarat
-- `age lte 3` — Age at most 3 years _(from: “Projects should be completed within 3 years from the date of approval, with a possible 1-year extension under exceptional circumstances”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 - Projects already under execution before registration are ineligible.

@@ -10,7 +10,7 @@ state: "Rajasthan"
 category: "Social Welfare"
 official_source: "https://www.myscheme.gov.in/schemes/rsajsy"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Financial Assistance"
@@ -51,11 +51,8 @@ Under this scheme, a monthly financial assistance of ₹15,000/- is provided to 
 
 **Note:** The honorarium will be given for an initial period of five years.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Rajasthan` — Resident of Rajasthan
-- `age gte 10` — Age at least 10 years _(from: “Accredited journalists who have been regularly accredited with the Department of Information and Public Relations, Rajasthan for at least 10 years will be eligi”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 <br>

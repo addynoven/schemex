@@ -41,7 +41,6 @@ Accidental Death/Permanent Disability₹1.00 LakhLoss of two limbs, two eyes, on
 
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Haryana` — Resident of Haryana
-- `age between 18-60` — Age 18 to 60 years _(from: “Under this scheme, compensation is given in case of accidental death/permanent disability in the age group of 18-60 years”)_
 - `annual_income lte 250000` — Annual income up to ₹2,50,000 _(from: “The annual family income should not exceed ₹2.5 lacs”)_
 
 _The official text contains further conditions that are not listed here._

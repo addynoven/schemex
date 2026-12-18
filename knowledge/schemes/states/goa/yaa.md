@@ -60,7 +60,6 @@ The age limit may be relaxed if the health of the artiste is not well.
 ## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Goa` — Resident of Goa
 - `age lte 35` — Age at most 35 years _(from: “The applicant must be not more than 35 years of age”)_
-- `age gte 10` — Age at least 10 years _(from: “The applicant must have contributed in the field of tiatr for at least 10 years”)_
 
 _The official text contains further conditions that are not listed here._
 

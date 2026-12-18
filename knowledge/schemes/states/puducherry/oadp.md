@@ -10,7 +10,7 @@ state: "Puducherry"
 category: "Women & Child"
 official_source: "https://www.myscheme.gov.in/schemes/oadp"
 official_portal: ""
-eligibility_parse_status: "needs_manual_check"
+eligibility_parse_status: "partial"
 last_verified_at: "2026-12-18"
 tags:
   - "Pudecherry"
@@ -39,8 +39,11 @@ The Government of Puducherry introduced Old Age And Destitute Pension Scheme to 
 1. Unmarried Women above 40 years.
 1. Transgender above 21 years.
 
-## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+## 4. Machine-checkable criteria (derived, status: `partial`)
 - `state eq Puducherry` — Resident of Puducherry
+- `age gt 18` — Age over 18 years _(from: “Widows above 18 years of age”)_
+
+_The official text contains further conditions that are not listed here._
 
 ## Application process
 Mode: Offline

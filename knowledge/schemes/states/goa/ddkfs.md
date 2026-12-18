@@ -10,7 +10,7 @@ state: "Goa"
 category: "Education"
 official_source: "https://www.myscheme.gov.in/schemes/ddkfs"
 official_portal: ""
-eligibility_parse_status: "partial"
+eligibility_parse_status: "needs_manual_check"
 last_verified_at: "2026-12-18"
 tags:
   - "Fellowship"
@@ -48,11 +48,8 @@ A maximum of one fellowship in each category shall be awarded every year.
 1. Any individual who has completed a PhD shall be eligible to undertake research in the post-doctoral category. There shall be no age bar in this category. 
 1. The fellowship shall be awarded to any scholar only once in his lifetime under each category.
 
-## 4. Machine-checkable criteria (derived, status: `partial`)
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
 - `state eq Goa` — Resident of Goa
-- `age lte 35` — Age at most 35 years _(from: “Any individual who has completed post-graduation and is upto 35 years of age shall be eligible to undertake research in the junior category”)_
-
-_The official text contains further conditions that are not listed here._
 
 ## 5. Exclusions
 A fellow will not be eligible for any other fellowship offered by the Department in any other category for a period of 10 years from the date of the submission of his/her project. Any grace period/extension will not be considered under the quantum of the fellowship financial assistance.

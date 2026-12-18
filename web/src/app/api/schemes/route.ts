@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     `;
     let sql = `
       FROM schemes 
-      WHERE 1=1
+      WHERE status = 'active'
     `;
     const params: unknown[] = [];
     let hasRank = false;
@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Count total matches
-    const countSql = `SELECT count(*) FROM schemes WHERE 1=1 ${sql.replace(/^[\s\S]*?WHERE 1=1/, "")}`;
+    const countSql = `SELECT count(*) FROM schemes WHERE status = 'active' ${sql.replace(/^[\s\S]*?WHERE status = 'active'/, "")}`;
     const countRes = await query<{ count: string }>(countSql, params);
     const total = Number(countRes.rows[0]?.count || 0);
 

@@ -397,7 +397,7 @@ export async function evaluateSchemeEligibility(
     const schemeRes = await query(
       `SELECT s.id, s.name, s.slug, s.state, s.ministry, s.description, s.application_url
        FROM schemes s
-       WHERE s.slug = $1 OR LOWER(s.slug) = LOWER($1)
+       WHERE s.status = 'active' AND (s.slug = $1 OR LOWER(s.slug) = LOWER($1))
        LIMIT 1`,
       [slug]
     );

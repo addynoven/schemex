@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import pg from "pg";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -70,6 +71,8 @@ try {
     const r = await client.query(`SELECT count(*)::int AS n FROM ${t}`);
     console.log(`${t}: ${r.rows[0].n}`);
   }
+  // Score + quarantine junk so the app never shows it (see scripts/scheme-quality.mjs).
+  execFileSync(process.execPath, [path.join(here, "scheme-quality.mjs"), "--apply"], { stdio: "inherit", env: process.env });
 } catch (e) {
   await client.query("ROLLBACK").catch(() => {});
   throw e;

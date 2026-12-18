@@ -92,7 +92,7 @@ export async function executeSearchSchemes(
         conditions.push(`(name ILIKE $${params.length} OR description ILIKE $${params.length} OR slug ILIKE $${params.length})`);
       }
 
-      const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+      const whereClause = `WHERE ${["status = 'active'", ...conditions].join(" AND ")}`;
       const sql = `SELECT id, name, slug, ministry, state, category, description FROM schemes ${whereClause} ORDER BY id ASC LIMIT 3`;
 
       const res = await query(sql, params);

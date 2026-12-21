@@ -376,7 +376,7 @@ export function AdminScreen() {
   if (checkingAuth) {
     return (
       <div className="civic-admin flex justify-center items-center py-24">
-        <div className="h-8 w-8 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
+        <div className="h-8 w-8 rounded-full border border-blue-500 border-t-transparent animate-spin" />
       </div>
     )
   }
@@ -484,7 +484,7 @@ export function AdminScreen() {
         <div className="flex items-center gap-3">
           <div className="text-right hidden sm:block">
             <span className="text-xs font-semibold text-zinc-300 block">{adminEmail}</span>
-            <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-bold">Role: Administrator</span>
+            <span className="text-[10px] text-leaf uppercase tracking-wider font-bold">Role: Administrator</span>
           </div>
 
           <button
@@ -501,15 +501,15 @@ export function AdminScreen() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col gap-1">
           <span className="text-xs text-zinc-500">Total Schemes</span>
-          <span className="text-2xl font-extrabold text-zinc-100">{schemes.length}</span>
+          <span className="text-2xl font-semibold text-zinc-100">{schemes.length}</span>
         </div>
         <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col gap-1">
           <span className="text-xs text-zinc-500">Active Published</span>
-          <span className="text-2xl font-extrabold text-emerald-400">{activeCount}</span>
+          <span className="text-2xl font-semibold text-leaf">{activeCount}</span>
         </div>
         <div className="p-4 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col gap-1">
           <span className="text-xs text-zinc-500">Draft Schemes</span>
-          <span className="text-2xl font-extrabold text-amber-400">{draftCount}</span>
+          <span className="text-2xl font-semibold text-amber-400">{draftCount}</span>
         </div>
       </div>
 
@@ -642,11 +642,11 @@ export function AdminScreen() {
                               onClick={() => handleToggleStatus(scheme)}
                               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                                 isActive
-                                  ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 hover:bg-emerald-900/60'
+                                  ? 'bg-forest text-leaf border border-leaf/30 hover:bg-forest'
                                   : 'bg-zinc-800 text-zinc-400 border border-zinc-700 hover:bg-zinc-700'
                               }`}
                             >
-                              <span className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
+                              <span className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-marigold' : 'bg-zinc-500'}`} />
                               <span className="capitalize">{scheme.status}</span>
                             </button>
                           </td>
@@ -692,7 +692,7 @@ export function AdminScreen() {
           SCHEME VISUAL EDITOR MODAL / DRAWER
           ===================================================================== */}
       {isEditorOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto">
           <div className="w-full max-w-3xl rounded-3xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8 shadow-2xl max-h-[90vh] flex flex-col justify-between overflow-hidden">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800">

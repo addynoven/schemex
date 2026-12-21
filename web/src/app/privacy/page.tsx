@@ -9,27 +9,27 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-paper text-ink py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-emerald-400 hover:text-emerald-300 mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-leaf hover:text-leaf mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+        <div className="bg-surface border border-line rounded-2xl p-8 ">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20 text-emerald-400">
+            <div className="p-3 bg-marigold/10 rounded-xl border border-leaf/30 text-leaf">
               <Shield className="w-8 h-8" />
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Privacy Policy</h1>
-              <p className="text-slate-400 text-sm">Last updated: September 21, 2026</p>
+              <p className="text-ink-3 text-sm">Last updated: September 21, 2026</p>
             </div>
           </div>
 
-          <div className="space-y-8 text-slate-300 leading-relaxed text-sm sm:text-base">
+          <div className="space-y-8 text-ink-3 leading-relaxed text-sm sm:text-base">
             <section>
               <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
                 1. Overview & Purpose
@@ -43,23 +43,23 @@ export default function PrivacyPolicyPage() {
 
             <section>
               <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
-                <Lock className="w-4 h-4 text-emerald-400" /> 2. Information We Collect
+                <Lock className="w-4 h-4 text-leaf" /> 2. Information We Collect
               </h2>
               <p className="mb-3">When you use Scheme Assistant, we collect the following minimal categories of data:</p>
-              <ul className="list-disc list-inside space-y-2 pl-2 text-slate-400">
-                <li><strong className="text-slate-200">Account Information:</strong> Full name, email address, and authentication tokens provided via Firebase Authentication or Google Sign-In.</li>
-                <li><strong className="text-slate-200">Profile & Eligibility Criteria:</strong> Demographic state, district, occupation, annual income bracket, and category (used exclusively on your device to calculate scheme eligibility).</li>
-                <li><strong className="text-slate-200">Document Vault Files:</strong> Identity documents (e.g. Aadhaar, ration card, income certificate) uploaded voluntarily to help verify scheme eligibility.</li>
-                <li><strong className="text-slate-200">Chat History:</strong> Advisory questions asked in the scheme chat to allow cross-device sync.</li>
+              <ul className="list-disc list-inside space-y-2 pl-2 text-ink-3">
+                <li><strong className="text-ink">Account Information:</strong> Full name, email address, and authentication tokens provided via Firebase Authentication or Google Sign-In.</li>
+                <li><strong className="text-ink">Profile & Eligibility Criteria:</strong> Demographic state, district, occupation, annual income bracket, and category (used exclusively on your device to calculate scheme eligibility).</li>
+                <li><strong className="text-ink">Document Vault Files:</strong> Identity documents (e.g. Aadhaar, ration card, income certificate) uploaded voluntarily to help verify scheme eligibility.</li>
+                <li><strong className="text-ink">Chat History:</strong> Advisory questions asked in the scheme chat to allow cross-device sync.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-emerald-400" /> 3. How We Use Your Data
+                <FileText className="w-4 h-4 text-leaf" /> 3. How We Use Your Data
               </h2>
               <p className="mb-2">Your data is strictly used for:</p>
-              <ul className="list-disc list-inside space-y-1 pl-2 text-slate-400">
+              <ul className="list-disc list-inside space-y-1 pl-2 text-ink-3">
                 <li>Matching your profile against the official eligibility criteria of 4,700+ government schemes.</li>
                 <li>Securely organizing your documents in your personal encrypted vault.</li>
                 <li>Restoring your chat consultations and saved schemes across devices when you log in.</li>
@@ -80,15 +80,15 @@ export default function PrivacyPolicyPage() {
 
             <section>
               <h2 className="text-lg font-semibold text-white mb-2 flex items-center gap-2">
-                <Trash2 className="w-4 h-4 text-red-400" /> 5. Data Retention & Account Deletion
+                <Trash2 className="w-4 h-4 text-sari" /> 5. Data Retention & Account Deletion
               </h2>
               <p className="mb-3">
                 You retain complete ownership of your personal data. In compliance with Google Play Store policies, you can
                 delete your account and all associated data at any time:
               </p>
-              <ul className="list-disc list-inside space-y-1 pl-2 text-slate-400 mb-3">
-                <li><strong className="text-slate-200">In-App:</strong> Go to Settings → Security → Delete Account.</li>
-                <li><strong className="text-slate-200">Online:</strong> Use our public <Link href="/delete-account" className="text-emerald-400 underline hover:text-emerald-300">Account Deletion Request Form</Link>.</li>
+              <ul className="list-disc list-inside space-y-1 pl-2 text-ink-3 mb-3">
+                <li><strong className="text-ink">In-App:</strong> Go to Settings → Security → Delete Account.</li>
+                <li><strong className="text-ink">Online:</strong> Use our public <Link href="/delete-account" className="text-leaf underline hover:text-leaf">Account Deletion Request Form</Link>.</li>
               </ul>
               <p>
                 Upon deletion request, all personal profiles, document vault files, and chat records are purged immediately from our databases.
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
               <h2 className="text-lg font-semibold text-white mb-2">6. Contact Us</h2>
               <p>
                 If you have questions regarding this Privacy Policy or your data, please contact the developer team at{' '}
-                <a href="mailto:support@schememobile.app" className="text-emerald-400 underline hover:text-emerald-300">
+                <a href="mailto:support@schememobile.app" className="text-leaf underline hover:text-leaf">
                   support@schememobile.app
                 </a>.
               </p>

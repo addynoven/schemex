@@ -12,20 +12,18 @@ export function NbBadge({
   ...props
 }: NbBadgeProps) {
   const variantStyles = {
-    default:
-      'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white dark:border-emerald-500',
-    emerald: 'bg-emerald-400 text-black',
-    amber: 'bg-amber-400 text-black',
-    rose: 'bg-rose-400 text-black',
-    sky: 'bg-sky-400 text-black',
-    outline:
-      'bg-transparent text-black dark:text-white dark:border-emerald-500 shadow-none',
+    default: 'bg-paper-2 text-ink-2',
+    emerald: 'bg-leaf/15 text-forest',
+    amber: 'bg-mustard/30 text-[#7a5410]',
+    rose: 'bg-sari/10 text-sari',
+    sky: 'bg-river/25 text-[#2f5a5b]',
+    outline: 'bg-transparent text-ink-2 border border-line',
   }
 
   return (
     <Badge
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-lg border-2 border-black font-black px-2.5 py-0.5 text-xs shadow-[2px_2px_0px_0px_#000000] select-none',
+        'inline-flex items-center gap-1.5 rounded-full border-0 font-medium px-2.5 py-0.5 text-xs select-none',
         variantStyles[nbVariant],
         className
       )}

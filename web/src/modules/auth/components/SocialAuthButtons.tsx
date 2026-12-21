@@ -17,7 +17,7 @@ export function SocialAuthButtons() {
       const user = await authRepository.loginWithGoogle()
       if (user) {
         window.dispatchEvent(new Event('scheme:auth-changed'))
-        router.push('/')
+        router.push(returnPath())
       }
     } catch (err: unknown) {
       console.error('Firebase Google login error:', err)
@@ -40,16 +40,16 @@ export function SocialAuthButtons() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium leading-relaxed animate-in fade-in duration-200"
+          className="flex items-start gap-2.5 p-3 rounded-xl bg-sari/10 border border-sari/25 text-sari text-xs font-medium leading-relaxed animate-in fade-in duration-200"
         >
-          <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+          <AlertCircle className="h-4 w-4 text-sari shrink-0 mt-0.5" />
           <div className="flex-1">
             <p>{errorMessage}</p>
           </div>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-rose-500 hover:text-rose-700 text-xs font-bold px-1"
+            className="text-sari/70 hover:text-sari text-xs font-semibold px-1"
             aria-label="Dismiss error"
           >
             ×
@@ -61,16 +61,16 @@ export function SocialAuthButtons() {
         type="button"
         onClick={handleGoogleSignIn}
         disabled={isLoading}
-        className="w-full flex items-center justify-center gap-3.5 py-3.5 px-5 rounded-2xl bg-white dark:bg-[#102219] hover:bg-slate-50 dark:hover:bg-[#162e22] active:bg-slate-100/80 dark:active:bg-[#0d1c14] border border-slate-300 dark:border-emerald-800/50 hover:border-slate-400 dark:hover:border-emerald-700/70 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-xs hover:shadow-sm active:scale-[0.99] transition-all duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6245]"
+        className="w-full h-12 flex items-center justify-center gap-3 rounded-xl bg-ink text-paper hover:bg-[#111613] font-medium text-sm transition-[background-color,transform] duration-150 active:scale-[0.985] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marigold"
       >
         {isLoading ? (
           <>
-            <Loader2 className="h-5 w-5 animate-spin text-[#0e6245] dark:text-emerald-400" />
-            <span className="text-slate-700 dark:text-slate-200">Connecting to Google...</span>
+            <Loader2 className="h-5 w-5 animate-spin" />
+            <span>Connecting to Google…</span>
           </>
         ) : (
           <>
-            <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="h-[18px] w-[18px] shrink-0 bg-white rounded-full p-[2px] box-content" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -94,4 +94,10 @@ export function SocialAuthButtons() {
       </button>
     </div>
   )
+}
+
+/** Where to go after sign-in: the `from` page if it is a local path, else home. */
+function returnPath(): string {
+  const from = new URLSearchParams(window.location.search).get('from')
+  return from && from.startsWith('/') && !from.startsWith('//') ? from : '/'
 }

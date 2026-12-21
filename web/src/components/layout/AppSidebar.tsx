@@ -5,23 +5,66 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   MessageSquare,
-  Compass,
-  Sparkles,
-  FolderLock,
+  ListChecks,
+  ScrollText,
+  FolderClosed,
+  ClipboardList,
   User as UserIcon,
   HelpCircle,
-  PlusCircle,
+  LogIn,
   LogOut,
+  PenLine,
+  ArrowUpRight,
+  PanelLeftClose,
 } from 'lucide-react'
 import { homeRepository } from '@/modules/home/repositories'
 import { type ChatSession, clearCitizenToken } from '@/core'
-import { NbButton } from '@/core/design-system/Neubrutalist'
 
 interface AppSidebarProps {
   currentSessionId?: number | string | null
   onSelectSession?: (id: number | string) => void
   onNewSession?: () => void
   onCloseMobileDrawer?: () => void
+  /** Profile from /api/auth/me, used for the completeness card. */
+  profile?: Record<string, unknown> | null
+  schemeCount?: number | null
+  /** Visitor on a public page: no history, profile card or sign-out. */
+  signedOut?: boolean
+}
+
+const PROFILE_FIELDS = [
+  'full_name', 'date_of_birth', 'gender', 'state', 'district',
+  'annual_income', 'occupation', 'caste_category', 'residence_area',
+] as const
+
+export function profileCompleteness(profile?: Record<string, unknown> | null): number {
+  if (!profile) return 0
+  const filled = PROFILE_FIELDS.filter((k) => {
+    const v = profile[k]
+    return v !== undefined && v !== null && v !== '' && v !== 0
+  }).length
+  return Math.round((filled / PROFILE_FIELDS.length) * 100)
+}
+
+function NavItem({
+  href, label, icon, active, trailing, onClick,
+}: {
+  href: string; label: string; icon: React.ReactNode; active?: boolean; trailing?: React.ReactNode; onClick?: () => void
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-current={active ? 'page' : undefined}
+      className={`flex items-center gap-[11px] h-9 px-2.5 rounded-[9px] text-[13.5px] transition-colors duration-150 ${
+        active ? 'bg-white/[0.07] text-on-deep' : 'text-on-deep hover:bg-deep-2'
+      }`}
+    >
+      <span className={active ? 'text-marigold' : 'text-on-deep-2'}>{icon}</span>
+      <span className="truncate">{label}</span>
+      {trailing && <span className="ml-auto font-mono text-[10.5px] text-on-deep-3">{trailing}</span>}
+    </Link>
+  )
 }
 
 export function AppSidebar({
@@ -29,223 +72,167 @@ export function AppSidebar({
   onSelectSession,
   onNewSession,
   onCloseMobileDrawer,
+  profile,
+  schemeCount,
+  signedOut = false,
 }: AppSidebarProps) {
   const pathname = usePathname()
   const [sessions, setSessions] = useState<ChatSession[]>([])
 
   const isChatRoute = pathname === '/' || pathname?.startsWith('/c/')
-
-  const handleLogout = () => {
-    clearCitizenToken()
-    if (typeof window !== 'undefined') {
-      window.location.href = '/login'
-    }
-  }
+  const completeness = profileCompleteness(profile)
 
   useEffect(() => {
+    if (signedOut) return
     homeRepository
       .listSessions()
       .then((data) => setSessions(data || []))
       .catch(() => {})
-  }, [pathname, currentSessionId])
+  }, [pathname, currentSessionId, signedOut])
 
-  const civicNavItems = [
-    {
-      href: '/',
-      label: 'Chat (AI Advisor)',
-      icon: <MessageSquare className="h-4.5 w-4.5" />,
-      isActive: isChatRoute,
-    },
-    {
-      href: '/schemes',
-      label: 'Schemes',
-      icon: <Compass className="h-4.5 w-4.5" />,
-      isActive: pathname?.startsWith('/schemes'),
-    },
-    {
-      href: '/check',
-      label: 'Check (Wizard)',
-      icon: <Sparkles className="h-4.5 w-4.5" />,
-      isActive: pathname === '/check' || pathname === '/results',
-    },
-    {
-      href: '/vault',
-      label: 'Vault (Readiness)',
-      icon: <FolderLock className="h-4.5 w-4.5" />,
-      isActive: pathname === '/vault',
-    },
-  ]
+  const handleLogout = () => {
+    clearCitizenToken()
+    window.location.href = '/login'
+  }
 
-  const accountNavItems = [
-    {
-      href: '/profile',
-      label: 'Profile',
-      icon: <UserIcon className="h-5 w-5" />,
-      isActive: pathname === '/profile',
-    },
-    {
-      href: '/support',
-      label: 'Support',
-      icon: <HelpCircle className="h-5 w-5" />,
-      isActive: pathname === '/support',
-    },
-  ]
+  const icon = 'h-4 w-4'
 
   return (
-    <aside className="w-72 h-screen bg-[#FFFDF9] dark:bg-[#131F18] z-50 flex flex-col justify-between font-sans fixed lg:static left-0 top-0 border-r-2 border-black dark:border-emerald-500/80 shadow-[4px_0px_0px_0px_#000000] dark:shadow-[4px_0px_0px_0px_#059669] transition-colors duration-150">
-      <div className="flex flex-col flex-1 overflow-y-auto scrollbar-none">
-
-        {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center gap-2.5 bg-[#FFFDF9] dark:bg-[#131F18] shrink-0 border-b-2 border-black dark:border-emerald-500/80">
-          <img
-            alt="Scheme AI Logo"
-            src="/icon.png"
-            className="h-8 w-8 object-contain rounded-xl bg-emerald-500 p-1 border-2 border-black shadow-[2px_2px_0px_0px_#000000]"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%230E6245"><path d="M11 20A7 7 0 0 1 4 13v-5l7-3 7 3v5a7 7 0 0 1-7 7Z"/></svg>';
-            }}
-          />
-          <div className="flex flex-col min-w-0">
-            <span className="font-black text-black dark:text-white text-base tracking-tight truncate">
-              Scheme Navigator
-            </span>
-            <span className="font-bold text-[11px] text-slate-600 dark:text-emerald-400 truncate">
-              :: Civic Welfare System
-            </span>
-          </div>
-        </div>
-
-        {/* Primary Navigation Sections */}
-        <div className="p-4 flex flex-col flex-1 min-h-0 space-y-6">
-
-          {/* Civic Services */}
-          <div className="shrink-0">
-            <div className="font-black text-[11px] uppercase tracking-wider text-black dark:text-emerald-300 px-2 pb-1.5 flex items-center gap-1.5">
-              <span>:: Services</span>
-            </div>
-            <nav className="flex flex-col gap-1.5">
-              {civicNavItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onCloseMobileDrawer}
-                  className={`flex items-center gap-3 px-3.5 py-2 rounded-xl transition-all ${
-                    item.isActive
-                      ? 'bg-emerald-400 dark:bg-emerald-500 text-black font-black border-2 border-black shadow-[2px_2px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]'
-                      : 'text-slate-800 dark:text-slate-200 hover:bg-[#F4EFEA] dark:hover:bg-[#1A2820] hover:text-black dark:hover:text-white font-bold border-2 border-transparent hover:border-black dark:hover:border-emerald-500/60'
-                  }`}
-                >
-                  <span className={item.isActive ? 'text-black' : 'text-slate-700 dark:text-slate-300'}>
-                    {item.icon}
-                  </span>
-                  <span className="text-[13px]">{item.label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* Account & Assistance */}
-          <div className="shrink-0">
-            <div className="font-black text-[11px] uppercase tracking-wider text-black dark:text-emerald-300 px-2 pt-2 pb-1.5 flex items-center gap-1.5">
-              <span>:: Account</span>
-            </div>
-            <nav className="flex flex-col gap-1.5">
-              {accountNavItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onCloseMobileDrawer}
-                  className={`flex items-center gap-3 px-3.5 py-2 rounded-xl transition-all ${
-                    item.isActive
-                      ? 'bg-emerald-400 dark:bg-emerald-500 text-black font-black border-2 border-black shadow-[2px_2px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]'
-                      : 'text-slate-800 dark:text-slate-200 hover:bg-[#F4EFEA] dark:hover:bg-[#1A2820] hover:text-black dark:hover:text-white font-bold border-2 border-transparent hover:border-black dark:hover:border-emerald-500/60'
-                  }`}
-                >
-                  <span className={item.isActive ? 'text-black' : 'text-slate-700 dark:text-slate-300'}>
-                    {item.icon}
-                  </span>
-                  <span className="text-[13px]">{item.label}</span>
-                </Link>
-              ))}
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/60 font-bold border-2 border-transparent hover:border-black dark:hover:border-rose-700 transition-all text-left w-full cursor-pointer"
-              >
-                <LogOut className="h-4 w-4" />
-                <span className="text-[13px]">Sign Out</span>
-              </button>
-            </nav>
-          </div>
-
-          {/* Consultation History (If active) - Expands to fill available space */}
-          {sessions.length > 0 && (
-            <div className="pt-2 border-t-2 border-black dark:border-emerald-500/80 flex flex-col flex-1 min-h-0">
-              <div className="flex items-center justify-between px-2 pb-2 shrink-0">
-                <span className="font-black text-[11px] uppercase tracking-wider text-black dark:text-emerald-300">
-                  :: History
-                </span>
-                <span className="font-mono text-[10px] text-black dark:text-emerald-400 font-black px-1.5 py-0.5 rounded-md border border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E]">
-                  {sessions.length}
-                </span>
-              </div>
-              <div className="flex flex-col gap-2 flex-1 overflow-y-auto pr-1">
-                {sessions.map((s) => {
-                  const isSelected = currentSessionId === s.id || currentSessionId === s.session_uid;
-                  return (
-                    <button
-                      key={s.id}
-                      onClick={() => {
-                        if (onSelectSession) {
-                          onSelectSession(s.session_uid || s.id);
-                        } else {
-                          window.location.href = `/c/${s.session_uid || s.id}`;
-                        }
-                        onCloseMobileDrawer?.();
-                      }}
-                      className={`text-left p-2.5 rounded-xl transition-all flex flex-col gap-1 shrink-0 ${
-                        isSelected
-                          ? 'bg-[#FFFDF9] dark:bg-[#1A2820] border-2 border-black dark:border-emerald-400 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]'
-                          : 'bg-transparent border-2 border-transparent hover:border-black dark:hover:border-emerald-800/60 hover:bg-[#F4EFEA] dark:hover:bg-[#15231B]'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <span className={`text-xs font-black line-clamp-1 ${isSelected ? 'text-black dark:text-white' : 'text-slate-800 dark:text-slate-200'}`}>
-                          {s.title || `Consultation #${s.id}`}
-                        </span>
-                        {isSelected && <span className="h-2 w-2 rounded-full bg-emerald-500 border border-black shrink-0 mt-0.5" />}
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] text-slate-500 dark:text-slate-400 font-bold">
-                          {isSelected ? 'Active' : 'Saved'}
-                        </span>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
-        </div>
+    <aside className="w-[264px] h-full bg-deep rounded-2xl flex flex-col px-3 pt-4 pb-3 text-on-deep min-h-0">
+      <div className="flex items-center justify-between px-1.5 pb-4">
+        <Link href="/" className="flex items-center gap-2.5 text-[17px] font-medium tracking-[-0.02em]" onClick={onCloseMobileDrawer}>
+          <span className="relative h-5 w-5 rounded-md bg-on-deep after:absolute after:inset-[6px] after:rounded-[2px] after:bg-marigold" />
+          Schemex
+        </Link>
+        {onCloseMobileDrawer && (
+          <button
+            type="button"
+            onClick={onCloseMobileDrawer}
+            className="h-[30px] w-[30px] grid place-items-center rounded-lg text-on-deep-2 hover:bg-deep-2 hover:text-on-deep transition-colors lg:hidden"
+            aria-label="Close menu"
+          >
+            <PanelLeftClose className={icon} />
+          </button>
+        )}
       </div>
 
-      {/* New Consultation Fixed Button Area */}
-      {onNewSession && (
-        <div className="p-4 border-t-2 border-black dark:border-emerald-500/80 bg-[#FFFDF9] dark:bg-[#131F18]">
-          <NbButton
-            onClick={() => {
-              onNewSession();
-              onCloseMobileDrawer?.();
-            }}
-            nbVariant="primary"
-            className="w-full h-11 text-[13px] flex items-center justify-center gap-2"
+      <nav className="grid gap-0.5">
+        {onNewSession ? (
+          <button
+            type="button"
+            onClick={() => { onNewSession(); onCloseMobileDrawer?.() }}
+            className="flex items-center gap-[11px] h-9 px-2.5 mb-1.5 rounded-[9px] text-[13.5px] bg-deep-2 border border-white/[0.08] hover:bg-white/[0.06] transition-colors text-left"
           >
-            <PlusCircle className="h-4 w-4" />
-            <span>New Consultation</span>
-          </NbButton>
+            <PenLine className={`${icon} text-on-deep-2`} />
+            New chat
+          </button>
+        ) : (
+          <Link
+            href="/"
+            onClick={onCloseMobileDrawer}
+            className="flex items-center gap-[11px] h-9 px-2.5 mb-1.5 rounded-[9px] text-[13.5px] bg-deep-2 border border-white/[0.08] hover:bg-white/[0.06] transition-colors"
+          >
+            <PenLine className={`${icon} text-on-deep-2`} />
+            New chat
+          </Link>
+        )}
+        <NavItem href="/" label="Advisor" icon={<MessageSquare className={icon} />} active={isChatRoute} onClick={onCloseMobileDrawer} />
+        <NavItem
+          href="/schemes"
+          label="All schemes"
+          icon={<ScrollText className={icon} />}
+          active={pathname?.startsWith('/schemes')}
+          trailing={schemeCount ? schemeCount.toLocaleString('en-IN') : undefined}
+          onClick={onCloseMobileDrawer}
+        />
+        <NavItem href="/check" label="Check eligibility" icon={<ListChecks className={icon} />} active={pathname === '/check' || pathname === '/results'} onClick={onCloseMobileDrawer} />
+        <NavItem href="/vault" label="Document vault" icon={<FolderClosed className={icon} />} active={pathname === '/vault'} onClick={onCloseMobileDrawer} />
+        <NavItem href="/tracking" label="My applications" icon={<ClipboardList className={icon} />} active={pathname === '/tracking'} onClick={onCloseMobileDrawer} />
+      </nav>
+
+      {sessions.length > 0 && (
+        <>
+          <p className="text-[11.5px] text-on-deep-3 px-2.5 pt-[18px] pb-1.5">Recent</p>
+          <div className="grid gap-px overflow-y-auto min-h-0 scrollbar-none">
+            {sessions.slice(0, 30).map((s) => {
+              const id = s.session_uid || s.id
+              const selected = currentSessionId === s.id || currentSessionId === s.session_uid
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    if (onSelectSession) onSelectSession(id)
+                    else window.location.href = `/c/${id}`
+                    onCloseMobileDrawer?.()
+                  }}
+                  className={`text-left text-[13px] px-2.5 py-2 rounded-lg truncate transition-colors ${
+                    selected ? 'bg-white/[0.06] text-on-deep' : 'text-on-deep-2 hover:bg-deep-2 hover:text-on-deep'
+                  }`}
+                >
+                  {s.title || 'New conversation'}
+                </button>
+              )
+            })}
+          </div>
+        </>
+      )}
+
+      <div className="flex-1 min-h-3" />
+
+      {signedOut ? (
+        <div className="bg-deep-2 border border-white/[0.08] rounded-xl p-3.5 mb-2.5">
+          <h4 className="text-[13.5px] font-medium">Sign in to save your progress</h4>
+          <p className="text-xs text-on-deep-2 leading-[1.45] mt-1">
+            Keep your chats, saved schemes and documents in one place.
+          </p>
+          <Link
+            href={`/login?from=${encodeURIComponent(pathname || '/')}`}
+            onClick={onCloseMobileDrawer}
+            className="mt-3 w-full h-[34px] rounded-lg bg-marigold text-[#2a1c06] text-[13px] font-semibold flex items-center justify-center gap-1.5 hover:brightness-105 active:scale-[0.98] transition"
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            Sign in with Google
+          </Link>
+        </div>
+      ) : completeness < 100 && (
+        <div className="bg-deep-2 border border-white/[0.08] rounded-xl p-3.5 mb-2.5">
+          <h4 className="text-[13.5px] font-medium">
+            {profile ? `Your profile is ${completeness}% complete` : 'Add your details'}
+          </h4>
+          <p className="text-xs text-on-deep-2 leading-[1.45] mt-1">
+            Your state, income and family details let the advisor match more schemes to you.
+          </p>
+          <div className="h-1 rounded-full bg-white/[0.08] my-3 overflow-hidden">
+            <i className="block h-full rounded-full bg-marigold transition-[width] duration-500" style={{ width: `${Math.max(completeness, 4)}%` }} />
+          </div>
+          <Link
+            href="/profile"
+            onClick={onCloseMobileDrawer}
+            className="w-full h-[34px] rounded-lg bg-marigold text-[#2a1c06] text-[13px] font-semibold flex items-center justify-center gap-1.5 hover:brightness-105 active:scale-[0.98] transition"
+          >
+            <ArrowUpRight className="h-3.5 w-3.5" />
+            Complete profile
+          </Link>
         </div>
       )}
+
+      <div className="grid gap-px border-t border-white/[0.08] pt-2">
+        {!signedOut && (
+          <NavItem href="/profile" label="Profile" icon={<UserIcon className={icon} />} active={pathname === '/profile'} onClick={onCloseMobileDrawer} />
+        )}
+        <NavItem href="/support" label="Help centre" icon={<HelpCircle className={icon} />} active={pathname === '/support'} onClick={onCloseMobileDrawer} />
+        {!signedOut && (
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center gap-[11px] h-9 px-2.5 rounded-[9px] text-[13.5px] text-on-deep hover:bg-deep-2 transition-colors text-left"
+        >
+          <LogOut className={`${icon} text-on-deep-2`} />
+          Sign out
+        </button>
+        )}
+      </div>
     </aside>
   )
 }

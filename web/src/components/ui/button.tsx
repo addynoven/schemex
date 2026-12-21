@@ -4,16 +4,16 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E6245]/20 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer select-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/20 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] cursor-pointer select-none',
   {
     variants: {
       variant: {
-        default: 'bg-[#0E6245] text-white shadow-sm hover:bg-[#004831]',
-        destructive: 'bg-rose-600 text-white shadow-sm hover:bg-rose-700',
+        default: 'bg-forest text-white shadow-sm hover:bg-deep',
+        destructive: 'bg-sari text-white shadow-sm hover:bg-sari/90',
         outline: 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-xs',
         secondary: 'bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-200/80',
         ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-        link: 'text-[#0E6245] underline-offset-4 hover:underline',
+        link: 'text-forest underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-10 px-4 py-2 text-xs sm:text-sm',

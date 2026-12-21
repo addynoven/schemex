@@ -106,6 +106,14 @@ export function SchemesBrowseScreen() {
 
   const [schemes, setSchemes] = useState<Scheme[]>([])
   const [total, setTotal] = useState(0)
+  const [catalogTotal, setCatalogTotal] = useState<number | null>(null)
+
+  useEffect(() => {
+    fetch('/api/stats')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d?.counts?.schemes && setCatalogTotal(d.counts.schemes))
+      .catch(() => {})
+  }, [])
   const [loading, setLoading] = useState(true)
 
   // Filters State
@@ -329,65 +337,56 @@ export function SchemesBrowseScreen() {
 
   return (
     <AppLayout>
-      <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 flex flex-col font-sans">
+      <div className="min-h-screen bg-transparent text-ink flex flex-col font-sans">
 
         {/* Toast Notification */}
-        <div className={`fixed bottom-6 right-8 z-50 flex items-center gap-3 bg-emerald-400 text-black border-2 border-black px-5 py-4 rounded-xl shadow-[4px_4px_0px_0px_#000000] transition-all duration-300 transform ${toastMessage ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
-          <CheckCircle2 className="h-6 w-6 text-black" />
+        <div className={`fixed bottom-6 right-8 z-50 flex items-center gap-3 bg-marigold text-ink border border-line px-5 py-4 rounded-xl  transition-all duration-300 transform ${toastMessage ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
+          <CheckCircle2 className="h-6 w-6 text-ink" />
           <div className="flex flex-col">
-            <span className="text-sm font-black">{toastMessage}</span>
-            <span className="text-[11px] font-bold text-slate-900">Added to your quick vault for offline tracking</span>
+            <span className="text-sm font-semibold">{toastMessage}</span>
+            <span className="text-[11px] font-bold text-ink">Added to your quick vault for offline tracking</span>
           </div>
-          <button onClick={() => setToastMessage(null)} className="ml-2 text-black hover:scale-110 transition-transform cursor-pointer">
+          <button onClick={() => setToastMessage(null)} className="ml-2 text-ink hover:scale-110 transition-transform cursor-pointer">
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Top Hero / Guided Discovery Banner */}
-        <section className="p-6 lg:p-8 bg-[#FFFDF9] dark:bg-[#131F18] border-b-2 border-black dark:border-emerald-500/80 flex flex-col gap-6 shrink-0 z-10 transition-colors">
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 max-w-[1400px] mx-auto w-full">
+        {/* Header */}
+        <section className="px-6 lg:px-8 pt-7 pb-6 border-b border-line shrink-0 z-10">
+          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 max-w-[1400px] mx-auto w-full">
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-emerald-400 text-black border-2 border-black text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000000]">
-                  :: National Direct Benefit Portal
-                </span>
-                <span className="text-black dark:text-emerald-500 font-bold">•</span>
-                <span className="font-mono text-[11px] text-slate-700 dark:text-emerald-400 font-black">
-                  4,722 Schemes Synchronized
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-black dark:text-white tracking-tight">
-                Schemes — Browse & Discover Hub
+              <span className="inline-flex items-center gap-2 font-mono text-[11.5px] text-ink-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-leaf shadow-[0_0_0_3px_rgb(95_148_80/0.18)]" />
+                {catalogTotal ? `${catalogTotal.toLocaleString('en-IN')} central & state schemes` : 'Central & state schemes'}
+              </span>
+              <h1 className="font-serif text-[clamp(34px,4vw,46px)] leading-[1.02] tracking-[-0.02em] text-ink">
+                All schemes
               </h1>
-              <p className="text-sm text-slate-700 dark:text-slate-300 max-w-2xl font-semibold leading-relaxed">
-                Search, filter, evaluate statutory eligibility, and bookmark citizen welfare initiatives from 4,160+ central and state government ministries.
+              <p className="text-[15px] text-ink-2 max-w-2xl leading-relaxed">
+                Search by name or benefit, filter by your state and topic, and save the ones you want to apply for.
               </p>
             </div>
 
-            {/* Quick Metrics Counter Group */}
-            <div className="flex items-center gap-3 self-start xl:self-auto">
-              <div className="flex flex-col px-4 py-2.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
-                <span className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">Total Schemes</span>
-                <span className="text-xl font-black text-black dark:text-white font-mono">4,722</span>
-              </div>
-              <div className="flex flex-col px-4 py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
-                <span className="text-[10px] font-black text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Filtered Matches</span>
-                <span className="text-xl font-black text-black dark:text-white font-mono">{total}</span>
-              </div>
-              <div className="flex flex-col px-4 py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
-                <span className="text-[10px] font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">My Saved</span>
-                <span className="text-xl font-black text-black dark:text-white font-mono">{savedSlugs.size}</span>
-              </div>
+            <div className="flex items-center gap-2.5 self-start xl:self-auto">
+              {[
+                ['Showing', total],
+                ['Saved', savedSlugs.size],
+              ].map(([label, value]) => (
+                <div key={label as string} className="flex flex-col px-4 py-2.5 rounded-xl bg-surface border border-line min-w-[96px]">
+                  <span className="font-mono text-[10.5px] text-ink-3 uppercase tracking-[0.04em]">{label}</span>
+                  <span className="font-serif text-[26px] leading-tight text-ink">{Number(value).toLocaleString('en-IN')}</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Filter & Controls Toolbar */}
-        <section className="px-6 lg:px-8 py-4 bg-[#FFFDF9] dark:bg-[#131F18] border-b-2 border-black dark:border-emerald-500/80 flex flex-col gap-4 shrink-0 z-10 transition-colors">
+        <section className="px-6 lg:px-8 py-4 bg-surface border-b border-line flex flex-col gap-4 shrink-0 z-10 transition-colors">
           <div className="max-w-[1400px] mx-auto w-full flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
 
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-600 dark:text-emerald-400 pointer-events-none z-10" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-2 pointer-events-none z-10" />
               <NbInput
                 type="text"
                 value={search}
@@ -396,7 +395,7 @@ export function SchemesBrowseScreen() {
                 className="pl-11 h-12"
               />
               {search && (
-                <button onClick={() => setSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-black dark:text-white hover:scale-110 flex items-center justify-center cursor-pointer z-10">
+                <button onClick={() => setSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink hover:scale-110 flex items-center justify-center cursor-pointer z-10">
                   <X className="h-5 w-5" />
                 </button>
               )}
@@ -407,7 +406,7 @@ export function SchemesBrowseScreen() {
                 <select
                   value={jurisdiction}
                   onChange={(e) => { setJurisdiction(e.target.value); setPage(1); }}
-                  className="w-full h-12 pl-4 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#0B120E] text-sm font-bold text-black dark:text-white focus:outline-none appearance-none cursor-pointer border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] transition-all"
+                  className="w-full h-12 pl-4 pr-10 rounded-xl bg-surface text-sm font-bold text-ink focus:outline-none appearance-none cursor-pointer border border-line transition-all"
                 >
                   {ALL_INDIAN_STATES.map((s) => (
                     <option key={s} value={s}>
@@ -415,14 +414,14 @@ export function SchemesBrowseScreen() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-black dark:text-emerald-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink pointer-events-none" />
               </div>
 
               <div className="relative min-w-[190px]">
                 <select
                   value={sortBy}
                   onChange={(e) => { setSortBy(e.target.value); setPage(1); }}
-                  className="w-full h-12 pl-4 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#0B120E] text-sm font-bold text-black dark:text-white focus:outline-none appearance-none cursor-pointer border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] transition-all"
+                  className="w-full h-12 pl-4 pr-10 rounded-xl bg-surface text-sm font-bold text-ink focus:outline-none appearance-none cursor-pointer border border-line transition-all"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -430,31 +429,31 @@ export function SchemesBrowseScreen() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-black dark:text-emerald-400 pointer-events-none" />
+                <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink pointer-events-none" />
               </div>
 
-              <div className="flex items-center p-1 bg-[#F4EFEA] dark:bg-[#0B120E] rounded-xl border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669]">
+              <div className="flex items-center p-1 bg-paper-2 rounded-xl border border-line">
                 <button
                   onClick={() => setActiveTab('all')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === 'all'
-                      ? 'bg-emerald-400 text-black border-2 border-black shadow-[1.5px_1.5px_0px_0px_#000000]'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                      ? 'bg-marigold text-ink border border-line'
+                      : 'text-ink-2 hover:text-ink '
                   }`}
                 >
                   <span>All Schemes</span>
                 </button>
                 <button
                   onClick={() => setActiveTab('saved')}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                     activeTab === 'saved'
-                      ? 'bg-emerald-400 text-black border-2 border-black shadow-[1.5px_1.5px_0px_0px_#000000]'
-                      : 'text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white'
+                      ? 'bg-marigold text-ink border border-line'
+                      : 'text-ink-2 hover:text-ink '
                   }`}
                 >
-                  <Bookmark className="h-3.5 w-3.5 text-black" />
+                  <Bookmark className="h-3.5 w-3.5 text-ink" />
                   <span>Saved</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-black text-white font-mono text-[10px]">{savedSlugs.size}</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-ink text-white font-mono text-[10px]">{savedSlugs.size}</span>
                 </button>
               </div>
             </div>
@@ -468,10 +467,10 @@ export function SchemesBrowseScreen() {
                 <button
                   key={cat.id}
                   onClick={() => { setCategory(cat.id); setPage(1); }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-black whitespace-nowrap flex items-center gap-2 transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-2 transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-400 dark:bg-emerald-500 text-black border-2 border-black shadow-[2px_2px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]'
-                      : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-slate-300 border-2 border-black dark:border-emerald-500/80 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 shadow-[1px_1px_0px_0px_#000000]'
+                      ? 'bg-marigold text-ink border border-line '
+                      : 'bg-paper-2 text-ink border border-line  hover:bg-leaf/10  '
                   }`}
                 >
                   {cat.icon}
@@ -488,25 +487,25 @@ export function SchemesBrowseScreen() {
           {/* LEFT COLUMN: Scheme Discovery & Browse List */}
           <div className="lg:col-span-5 flex flex-col gap-4">
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-lg font-black text-black dark:text-white flex items-center gap-2">
-                :: Schemes Catalog
-                <span className="px-2 py-0.5 rounded-md bg-emerald-400 text-black border-2 border-black font-black text-xs shadow-[1.5px_1.5px_0px_0px_#000000]">{total}</span>
+              <h2 className="text-lg font-semibold text-ink flex items-center gap-2">
+                All schemes
+                <span className="px-2 py-0.5 rounded-md bg-marigold text-ink border border-line font-semibold text-xs">{total}</span>
               </h2>
-              <span className="text-[11px] text-slate-700 dark:text-slate-300 font-bold">Click card to preview details</span>
+              <span className="text-[11px] text-ink-2 font-bold">Select one to see details</span>
             </div>
 
             {loading ? (
               <div className="flex flex-col gap-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="p-5 rounded-2xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500/80 shadow-[3px_3px_0px_0px_#000000] animate-pulse h-40" />
+                  <div key={i} className="p-5 rounded-2xl bg-surface border border-line animate-pulse h-40" />
                 ))}
               </div>
             ) : displayedSchemes.length === 0 ? (
               <NbCard className="p-12 text-center flex flex-col items-center">
-                <BookOpen className="h-10 w-10 text-black dark:text-emerald-400 mx-auto mb-3" />
-                <h3 className="text-base font-black text-black dark:text-white">No matching schemes found</h3>
+                <BookOpen className="h-10 w-10 text-ink mx-auto mb-3" />
+                <h3 className="text-base font-semibold text-ink">No schemes match these filters</h3>
                 <NbButton onClick={handleResetFilters} nbVariant="primary" className="mt-4">
-                  Reset All Filters
+                  Clear filters
                 </NbButton>
               </NbCard>
             ) : (
@@ -523,13 +522,13 @@ export function SchemesBrowseScreen() {
                       onFocus={() => prefetchScheme(scheme.slug)}
                       className={`group cursor-pointer p-4 sm:p-5 flex flex-col gap-3 relative min-w-0 overflow-hidden transition-all ${
                         isSelected
-                          ? 'border-2 border-black dark:border-emerald-400 bg-emerald-100/70 dark:bg-emerald-950/70 shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#10B981]'
-                          : 'hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0px_0px_#000000] dark:hover:shadow-[4px_4px_0px_0px_#10B981]'
+                          ? 'border border-line bg-leaf/10 '
+                          : '   '
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3 min-w-0">
                         <div className="flex items-center gap-3 flex-1 min-w-0">
-                          <div className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center shrink-0 shadow-[1.5px_1.5px_0px_0px_#000000] ${isSelected ? 'bg-emerald-400 text-black' : 'bg-[#F4EFEA] text-black'}`}>
+                          <div className={`w-10 h-10 rounded-xl border border-line flex items-center justify-center shrink-0 ${isSelected ? 'bg-marigold text-ink' : 'bg-paper-2 text-ink'}`}>
                             <Leaf className="h-5 w-5" />
                           </div>
                           <div className="flex flex-col min-w-0 flex-1">
@@ -541,18 +540,18 @@ export function SchemesBrowseScreen() {
                                 {scheme.category || 'General'}
                               </NbBadge>
                             </div>
-                            <h3 className="text-base font-black truncate text-black dark:text-white transition-colors">
+                            <h3 className="text-base font-semibold truncate text-ink transition-colors">
                               {scheme.name}
                             </h3>
-                            <span className="text-[11px] text-slate-700 dark:text-slate-300 font-bold truncate mt-0.5 block max-w-full">
+                            <span className="text-[11px] text-ink-2 font-bold truncate mt-0.5 block max-w-full">
                               {scheme.ministry || 'Government of India'}
                             </span>
                           </div>
                         </div>
                         <button
                           onClick={(e) => toggleBookmark(e, scheme.slug)}
-                          className={`p-2 rounded-xl border-2 border-black transition-all shrink-0 z-10 shadow-[2px_2px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none ${
-                            isSaved ? 'text-black bg-amber-400' : 'text-black dark:text-white bg-[#F4EFEA] dark:bg-[#0B120E]'
+                          className={`p-2 rounded-xl border border-line transition-all shrink-0 z-10     ${
+                            isSaved ? 'text-ink bg-mustard/40' : 'text-ink bg-paper-2 '
                           }`}
                           title={isSaved ? "Saved" : "Save Scheme"}
                         >
@@ -560,15 +559,15 @@ export function SchemesBrowseScreen() {
                         </button>
                       </div>
 
-                      <div className="p-3 rounded-xl border border-black dark:border-emerald-500/60 bg-[#F4EFEA] dark:bg-[#0B120E] flex items-center justify-between">
+                      <div className="p-3 rounded-xl border border-line bg-paper-2 flex items-center justify-between">
                         <div className="flex flex-col min-w-0">
-                          <span className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-0.5">Primary Benefit</span>
-                          <span className="text-sm font-black text-black dark:text-white font-mono truncate">
+                          <span className="text-[10px] font-semibold text-ink-2 uppercase tracking-wider mb-0.5">Benefit</span>
+                          <span className="text-sm font-semibold text-ink font-mono truncate">
                             Assistance
                           </span>
                         </div>
                         <div className="text-right flex flex-col items-end shrink-0">
-                          <span className="text-[10px] font-black text-black bg-emerald-400 px-2.5 py-0.5 rounded-md border border-black">
+                          <span className="text-[10px] font-semibold text-ink bg-marigold px-2.5 py-0.5 rounded-md border border-line">
                             Verify Match
                           </span>
                         </div>
@@ -581,7 +580,7 @@ export function SchemesBrowseScreen() {
 
             {/* Pagination Footer */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-between pt-4 mt-2 border-t-2 border-black dark:border-emerald-500/80">
+              <div className="flex items-center justify-between pt-4 mt-2 border-t border-line">
                 <NbButton
                   onClick={() => setPage(p => Math.max(p - 1, 1))}
                   disabled={page <= 1 || loading}
@@ -591,8 +590,8 @@ export function SchemesBrowseScreen() {
                   Previous
                 </NbButton>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-black text-black dark:text-white bg-emerald-400 border-2 border-black px-3 py-1 rounded-lg shadow-[1.5px_1.5px_0px_0px_#000000]">{page}</span>
-                  <span className="text-xs text-slate-700 dark:text-slate-300 font-bold">of {totalPages}</span>
+                  <span className="text-xs font-semibold text-ink bg-marigold border border-line px-3 py-1 rounded-lg">{page}</span>
+                  <span className="text-xs text-ink-2 font-bold">of {totalPages}</span>
                 </div>
                 <NbButton
                   onClick={() => setPage(p => Math.min(p + 1, totalPages))}
@@ -610,33 +609,33 @@ export function SchemesBrowseScreen() {
           <div className="lg:col-span-7 flex flex-col gap-6 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1 scrollbar-none pb-8">
             {!detailedScheme ? (
               <NbCard className="p-12 flex flex-col items-center justify-center text-center min-h-[450px]">
-                <Compass className="h-16 w-16 text-black dark:text-emerald-400 mb-4" />
-                <h3 className="text-xl font-black text-black dark:text-white mb-2">Select a scheme to view details</h3>
-                <p className="text-sm text-slate-700 dark:text-slate-300 font-semibold max-w-sm">
-                  Click on any scheme card from the catalog on the left to inspect its eligibility rules, benefits, and required documents.
+                <Compass className="h-16 w-16 text-ink mb-4" />
+                <h3 className="text-xl font-semibold text-ink mb-2">Select a scheme to view details</h3>
+                <p className="text-sm text-ink-2 font-semibold max-w-sm">
+                  Pick a scheme on the left to see who can apply, what you get and which documents you need.
                 </p>
               </NbCard>
             ) : (
               <NbCard className={`p-5 sm:p-6 flex flex-col gap-5 relative overflow-hidden shrink-0 transition-opacity duration-200 ${isDetailLoading ? 'opacity-85' : 'opacity-100'}`}>
                 {/* Non-intrusive hairline progress indicator */}
                 {isDetailLoading && (
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-black/10 dark:bg-white/10 overflow-hidden z-30">
-                    <div className="h-full bg-emerald-500 animate-pulse w-full" />
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-ink/10 overflow-hidden z-30">
+                    <div className="h-full bg-marigold animate-pulse w-full" />
                   </div>
                 )}
 
                 {/* Header Ribbon */}
-                <div className="flex items-center justify-between pb-3 border-b-2 border-black dark:border-emerald-500/80 shrink-0">
+                <div className="flex items-center justify-between pb-3 border-b border-line shrink-0">
                   <div className="flex items-center gap-2">
                     <NbBadge nbVariant="emerald">
                       {detailedScheme.state === 'ALL_INDIA' ? 'Central Government' : detailedScheme.state}
                     </NbBadge>
                     <NbBadge nbVariant="outline">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mr-1" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-marigold inline-block mr-1" />
                       Verified Official
                     </NbBadge>
                     {isDetailLoading && (
-                      <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 animate-pulse">
+                      <span className="text-[10px] font-mono font-bold text-ink-3 animate-pulse">
                         Updating...
                       </span>
                     )}
@@ -655,15 +654,15 @@ export function SchemesBrowseScreen() {
                 </div>
 
                 {/* Scheme Hero Graphic Card */}
-                <div className="relative w-full rounded-2xl overflow-hidden bg-[#004831] border-2 border-black flex flex-col justify-end p-5 min-h-[140px] shadow-[3px_3px_0px_0px_#000000] shrink-0">
+                <div className="relative w-full rounded-2xl overflow-hidden bg-deep border border-line flex flex-col justify-end p-5 min-h-[140px] shrink-0">
                   <div className="relative z-10 flex flex-col gap-1.5">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300 font-mono">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-leaf font-mono">
                       DIRECT BENEFIT TRANSFER • DBT VERIFIED
                     </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
+                    <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight leading-tight">
                       {detailedScheme.name}
                     </h2>
-                    <p className="text-xs text-emerald-100 font-bold max-w-xl">
+                    <p className="text-xs text-on-deep-2 font-bold max-w-xl">
                       {detailedScheme.ministry || 'Government of India'}
                     </p>
                   </div>
@@ -671,16 +670,16 @@ export function SchemesBrowseScreen() {
 
                 {/* Key Benefit Highlights */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
-                  <div className="p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/80 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] flex flex-col justify-between">
-                    <span className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Primary Benefit</span>
+                  <div className="p-3.5 rounded-xl bg-paper-2 border border-line flex flex-col justify-between">
+                    <span className="text-[10px] font-semibold text-ink-2 uppercase tracking-wider mb-1">Benefit</span>
                     <div>
-                      <span className="text-base font-black text-black dark:text-white font-mono">Assistance</span>
+                      <span className="text-base font-semibold text-ink font-mono">Assistance</span>
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/80 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] flex flex-col justify-between">
-                    <span className="text-[10px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Eligibility Status</span>
+                  <div className="p-3.5 rounded-xl bg-paper-2 border border-line flex flex-col justify-between">
+                    <span className="text-[10px] font-semibold text-ink-2 uppercase tracking-wider mb-1">Eligibility</span>
                     <div>
-                      <Link href={`/check?target_scheme=${detailedScheme.slug}`} className="text-sm font-black text-black dark:text-emerald-400 hover:underline flex items-center gap-1.5">
+                      <Link href={`/check?target_scheme=${detailedScheme.slug}`} className="text-sm font-semibold text-ink hover:underline flex items-center gap-1.5">
                         Check My Match <ArrowRight className="h-4 w-4 shrink-0" />
                       </Link>
                     </div>
@@ -688,7 +687,7 @@ export function SchemesBrowseScreen() {
                 </div>
 
                 {/* Segmented Tab Navigation */}
-                <div className="flex items-center gap-1.5 p-1 bg-[#F4EFEA] dark:bg-[#0B120E] rounded-xl border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] shrink-0">
+                <div className="flex items-center gap-1.5 p-1 bg-paper-2 rounded-xl border border-line shrink-0">
                   <NbButton
                     onClick={() => setDetailTab('overview')}
                     nbVariant={detailTab === 'overview' ? 'activeTab' : 'ghost'}
@@ -712,7 +711,7 @@ export function SchemesBrowseScreen() {
                     className="flex-1 gap-1.5"
                   >
                     <span>Required Docs</span>
-                    {readiness && <span className="bg-black text-white px-1.5 py-0.2 rounded-md font-mono text-[10px]">{readiness.readiness_percentage}%</span>}
+                    {readiness && <span className="bg-ink text-white px-1.5 py-0.2 rounded-md font-mono text-[10px]">{readiness.readiness_percentage}%</span>}
                   </NbButton>
                 </div>
 
@@ -723,8 +722,8 @@ export function SchemesBrowseScreen() {
                   {detailTab === 'overview' && (
                     <div className="flex flex-col gap-3 animate-in fade-in duration-200">
                       <div className="space-y-2">
-                        <h3 className="text-base font-black text-black dark:text-white">:: About the Scheme</h3>
-                        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-semibold whitespace-pre-wrap">
+                        <h3 className="text-base font-semibold text-ink">About the scheme</h3>
+                        <p className="text-sm text-ink-2 leading-relaxed font-semibold whitespace-pre-wrap">
                           {detailedScheme.description || 'No detailed description available.'}
                         </p>
                       </div>
@@ -734,21 +733,21 @@ export function SchemesBrowseScreen() {
                   {/* Eligibility Panel */}
                   {detailTab === 'eligibility' && (
                     <div className="flex flex-col gap-3 animate-in fade-in duration-200">
-                      <h3 className="text-base font-black text-black dark:text-white">:: Eligibility Matrix & Restrictions</h3>
+                      <h3 className="text-base font-semibold text-ink">Who can apply</h3>
                       <div className="flex flex-col gap-2.5">
                         {!detailedScheme.eligibility_rules || detailedScheme.eligibility_rules.length === 0 ? (
-                          <div className="p-4 rounded-xl border-2 border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E] text-sm text-black dark:text-white font-bold">
+                          <div className="p-4 rounded-xl border border-line bg-paper-2 text-sm text-ink font-bold">
                             Universal scheme with no restrictive rules.
                           </div>
                         ) : (
                           detailedScheme.eligibility_rules.map((rule) => (
-                            <div key={rule.id} className="flex items-start gap-3 p-3.5 rounded-xl border-2 border-black dark:border-emerald-500/80 bg-[#FFFDF9] dark:bg-[#0B120E] shadow-[2px_2px_0px_0px_#000000] shrink-0">
-                              <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <div key={rule.id} className="flex items-start gap-3 p-3.5 rounded-xl border border-line bg-surface shrink-0">
+                              <CheckCircle2 className="h-5 w-5 text-forest shrink-0 mt-0.5" />
                               <div className="flex flex-col gap-0.5">
-                                <span className="text-sm font-black text-black dark:text-white capitalize">
+                                <span className="text-sm font-semibold text-ink capitalize">
                                   {rule.field_name || rule.field}: {rule.operator === 'eq' ? '=' : rule.operator} {rule.rule_value || rule.value}
                                 </span>
-                                {rule.description && <span className="text-xs text-slate-700 dark:text-slate-300 font-semibold">{rule.description}</span>}
+                                {rule.description && <span className="text-xs text-ink-2 font-semibold">{rule.description}</span>}
                               </div>
                             </div>
                           ))
@@ -760,22 +759,22 @@ export function SchemesBrowseScreen() {
                   {/* Documents Panel */}
                   {detailTab === 'documents' && (
                     <div className="flex flex-col gap-3 animate-in fade-in duration-200">
-                      <h3 className="text-base font-black text-black dark:text-white">:: Statutory Document Readiness</h3>
+                      <h3 className="text-base font-semibold text-ink">Documents you need</h3>
                       <div className="flex flex-col gap-2.5">
                         {!detailedScheme.required_documents || detailedScheme.required_documents.length === 0 ? (
-                          <div className="p-4 rounded-xl border-2 border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E] text-sm text-black dark:text-white font-bold">
+                          <div className="p-4 rounded-xl border border-line bg-paper-2 text-sm text-ink font-bold">
                             No documents explicitly listed.
                           </div>
                         ) : (
                           detailedScheme.required_documents.map((doc) => {
                             const isAvailable = readiness?.checklist.find(c => c.document_name === doc.document_name)?.status === 'available'
                             return (
-                              <div key={doc.id} className="flex items-center justify-between p-3.5 rounded-xl border-2 border-black dark:border-emerald-500/80 bg-[#FFFDF9] dark:bg-[#0B120E] shadow-[2px_2px_0px_0px_#000000] gap-4 shrink-0">
+                              <div key={doc.id} className="flex items-center justify-between p-3.5 rounded-xl border border-line bg-surface gap-4 shrink-0">
                                 <div className="flex items-center gap-3">
-                                  <FolderLock className={`h-5 w-5 shrink-0 ${isAvailable ? 'text-black dark:text-emerald-400' : 'text-slate-400'}`} />
+                                  <FolderLock className={`h-5 w-5 shrink-0 ${isAvailable ? 'text-ink ' : 'text-ink-3'}`} />
                                   <div className="flex flex-col">
-                                    <span className="text-sm font-black text-black dark:text-white">{doc.document_name}</span>
-                                    {doc.description && <span className="text-xs text-slate-700 dark:text-slate-300 font-semibold">{doc.description}</span>}
+                                    <span className="text-sm font-semibold text-ink">{doc.document_name}</span>
+                                    {doc.description && <span className="text-xs text-ink-2 font-semibold">{doc.description}</span>}
                                   </div>
                                 </div>
                                 {isAvailable ? (
@@ -794,15 +793,15 @@ export function SchemesBrowseScreen() {
                 </div>
 
                 {/* Footer Action Terminal */}
-                <div className="mt-2 pt-4 border-t-2 border-black dark:border-emerald-500/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
-                  <span className="text-[11px] font-black text-slate-700 dark:text-emerald-400 font-mono">
-                    :: ID: {detailedScheme.slug.toUpperCase()}
+                <div className="mt-2 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 shrink-0">
+                  <span className="text-[11px] font-semibold text-ink-2 font-mono">
+                    {detailedScheme.slug}
                   </span>
 
                   <div className="flex items-center gap-3 flex-wrap">
                     <Link
                       href={`/tracking?scheme=${detailedScheme.slug}`}
-                      className="px-4 py-2 rounded-xl border-2 border-black bg-emerald-100 hover:bg-emerald-200 text-black text-xs font-black shadow-[2px_2px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2 rounded-xl border border-line bg-leaf/10 hover:bg-leaf/10 text-ink text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <FileCheck className="h-4 w-4 shrink-0" />
                       <span>Track Record</span>
@@ -813,7 +812,7 @@ export function SchemesBrowseScreen() {
                         href={detailedScheme.application_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-4 py-2 rounded-xl border-2 border-black bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-black shadow-[3px_3px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-2"
+                        className="px-4 py-2 rounded-xl border border-line bg-marigold hover:bg-marigold text-ink text-xs font-semibold transition-all flex items-center gap-2"
                       >
                         <span>Apply on Official Portal</span> <ExternalLink className="h-4 w-4 shrink-0" />
                       </a>

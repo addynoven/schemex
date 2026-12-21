@@ -21,7 +21,7 @@ export function ThemeToggle({ className = '', showLabel = false }: ThemeTogglePr
   if (!mounted) {
     return (
       <div
-        className={`w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse ${className}`}
+        className={`w-9 h-9 rounded-xl bg-paper-2  animate-pulse ${className}`}
         aria-hidden="true"
       />
     )
@@ -42,12 +42,12 @@ export function ThemeToggle({ className = '', showLabel = false }: ThemeTogglePr
       <div className="relative w-4 h-4 flex items-center justify-center">
         <Sun
           className={`h-4 w-4 absolute transition-all duration-200 ${
-            isDark ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100 text-amber-500'
+            isDark ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100 text-earth'
           }`}
         />
         <Moon
           className={`h-4 w-4 absolute transition-all duration-200 ${
-            isDark ? 'rotate-0 scale-100 opacity-100 text-emerald-400' : '-rotate-90 scale-0 opacity-0'
+            isDark ? 'rotate-0 scale-100 opacity-100 text-leaf' : '-rotate-90 scale-0 opacity-0'
           }`}
         />
       </div>

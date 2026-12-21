@@ -1,10 +1,10 @@
-import { HomeScreen } from '@/modules/home'
+import { HomeGate } from '@/modules/home'
 
 export const metadata = {
-  title: 'Scheme Navigator | Government Welfare Assistance',
-  description: 'Find welfare schemes, understand eligibility, and keep your application ready.',
+  title: 'Schemex — Every scheme you are owed',
+  description: 'Find the government schemes you qualify for, see why, and keep your documents ready.',
 }
 
 export default function HomePage() {
-  return <HomeScreen />
+  return <HomeGate />
 }

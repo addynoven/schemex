@@ -1,40 +1,33 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Instrument_Serif, Geist, Geist_Mono, Noto_Sans_Devanagari } from 'next/font/google'
 import './globals.css'
 import { QueryProvider, ErrorBoundary, ThemeProvider } from '@/core'
 
+const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
+const devanagari = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '500'], variable: '--font-devanagari', display: 'swap' })
+
 export const metadata: Metadata = {
-  title: 'Scheme AI — Government Welfare Navigator',
-  description: 'AI-Powered Citizen Welfare Navigator & Sovereign Eligibility Engine',
+  title: 'Schemex — Every scheme you are owed',
+  description: 'Find the central and state welfare schemes you qualify for, with every eligibility rule explained.',
 }
 
-const themeInitScript = `
-  try {
-    const stored = localStorage.getItem('scheme-theme');
-    const isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  } catch (e) {}
-`
+export const viewport: Viewport = { themeColor: '#f6f3ec' }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+// v2 is a light design; clear any dark preference saved by the old theme toggle.
+const themeInitScript = `try { document.documentElement.classList.remove('dark'); localStorage.removeItem('scheme-theme'); } catch (e) {}`
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${instrument.variable} ${geist.variable} ${geistMono.variable} ${devanagari.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-slate-50 dark:bg-[#070e0a] text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-[#0e6245] dark:selection:text-white min-h-screen">
+      <body className="bg-paper text-ink antialiased min-h-screen">
         <ThemeProvider>
           <QueryProvider>
-            <ErrorBoundary>
-              {children}
-            </ErrorBoundary>
+            <ErrorBoundary>{children}</ErrorBoundary>
           </QueryProvider>
         </ThemeProvider>
       </body>

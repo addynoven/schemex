@@ -1,0 +1,68 @@
+---
+type: "ministry"
+id: "ministry-of-commerce-and-industry"
+name: "Ministry Of Commerce And Industry"
+level: "central"
+schemes_count: 56
+---
+
+# Ministry Of Commerce And Industry
+
+56 active scheme(s):
+
+- [Advance Authorisation(AA)](../schemes/central/business-finance/aa.md)
+- [Agriculture And Processed Foods Export Promotion Scheme Of APEDA For The 15th Finance Commission Cycle (2021-22 To 2025-26)](../schemes/central/agriculture/financial-assistance-scheme.md)
+- [Coffee Development Programme in North Eastern Region: Consolidation of Coffee](../schemes/central/agriculture/cdpnercc.md)
+- [Coffee Development Programme in North Eastern Region: Expansion of Coffee](../schemes/central/agriculture/cdpnerec.md)
+- [Coffee Development Programme in North Eastern Region: Quality Upgradation / Certification: Drying Yards](../schemes/central/agriculture/cdpnerqucdy.md)
+- [Coffee Development Programme in North Eastern Region: Quality Upgradation / Certification: Supply of Baby Pulpers](../schemes/central/agriculture/cdpnerqucsbp.md)
+- [Coffee Development Programme in North Eastern Region: Quality Upgradation / Certification: Support for Eco-Certification / Organic Certification](../schemes/central/agriculture/cdpnerqucsecoc.md)
+- [Coffee Development Programme in North Eastern Region: Support for Group Nurseries](../schemes/central/agriculture/cdpnersgn.md)
+- [Coffee Development Programme in North Eastern Region: Water Augmentation](../schemes/central/agriculture/cdpnerwa.md)
+- [Credit Guarantee Scheme for Startups](../schemes/central/business-finance/cgss.md)
+- [DPIIT Internship Scheme](../schemes/central/education/dpiit-is.md)
+- [Development Support for Coffee in Traditional Areas: Eco-certification of Coffee](../schemes/central/agriculture/dsctaecc.md)
+- [Development Support for Coffee in Traditional Areas: Replantation](../schemes/central/agriculture/dsctar.md)
+- [Development Support for Coffee in Traditional Areas: Support to Small Growers' Collectives/ SHGs/ Cooperatives for Coffee Marketing](../schemes/central/agriculture/dsctassgcsccm.md)
+- [Development Support for Coffee in Traditional Areas: Water Augmentation](../schemes/central/agriculture/dsctawa.md)
+- [Export Promotion Capital Goods Scheme](../schemes/central/business-finance/epcg.md)
+- [Fund of Funds for Startups](../schemes/central/agriculture/ffs.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom : Small Cardamom Irrigation Land Development : Irrigation / Water Storage Structure (nos)](../schemes/central/agriculture/isfepqiisaradocscildiwss.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom:  Small Cardamom Irrigation Land Development : Irrigation equipment (Nos.)](../schemes/central/agriculture/isfepqiisaradocscildie.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Export Oriented Production: Large Cardamom Certified Nursery (Unit)](../schemes/central/agriculture/isepqisrdceoplccn.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Export Oriented Production:Large Cardamom Replanting/New planting (Ha)](../schemes/central/agriculture/isfepqiisaradoceoplcrnp.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: New Subcomponents: Basic quality testing of spices](../schemes/central/agriculture/isfepqiisaradocnsbqtos.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: New Subcomponents:FRESH-IT (Farmer’s Research & Enterprise in Spice Holdings for Innovative Technology)](../schemes/central/agriculture/isfepqisaradocnsffreishfit.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: New Subcomponents:Weather Based Insurance Scheme for small cardamom](../schemes/central/agriculture/isfepqisaradocnswbisfsc.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Organic Farming: Internal Control System (ICS) (nos)](../schemes/central/agriculture/isfepqiisaradocofics.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Organic Farming: Organic Certification Groups](../schemes/central/agriculture/isfepqiisaradocofocg.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: ICCD for Small Cardamom (nos) (Improved Cardamom Curing Devices)](../schemes/central/agriculture/isfepqiisaradocphicdscnosiccd.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Pepper thresher (nos)](../schemes/central/agriculture/isfepqiisaradocphiptnos.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Polisher for Small Cardamom, Large Cardamom, Turmeric, etc (nos)](../schemes/central/agriculture/isfepqisaradocphipfsclctw.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Seed spice thresher (nos)](../schemes/central/agriculture/isfepqiisaradocphisst.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Turmeric boiler ( nos)](../schemes/central/agriculture/isfepqiisaradocphitbnos.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Reintroduced subcomponents:Supply of Silpaulin Sheets (nos)](../schemes/central/agriculture/isfepqiisaradocrssoss.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: \Small Cardamom Replanting/New Planting: For Kerala & Tamilnadu](../schemes/central/agriculture/isfepqinsaradocsrnpfkt.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: \Small Cardamom Replanting/New Planting: Karnataka (Ha.) and other States](../schemes/central/agriculture/hsfepqiisaradocscrnpkaos.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom:Large cardamom Irrigation Land Development : Irrigation / water storage structures(nos)](../schemes/central/agriculture/isfepqiisar.md)
+- [Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom:Small Cardamom Irrigation Land Development : Rain water harvesting structure (nos)](../schemes/central/agriculture/isfepqiisaradocscildrwhs.md)
+- [Internship Program At The Indian Patent Office](../schemes/central/education/ipatipo.md)
+- [Internship Scheme For PG/Research Students In Directorate General Of Trade Remedies (DGTR)](../schemes/central/education/ispgrsdgtr.md)
+- [Large cardamom Irrigation Land Development : Irrigation equipment (nos)](../schemes/central/agriculture/lcildie.md)
+- [Large cardamom Irrigation Land Development : Rainwater harvesting structure(nos)](../schemes/central/agriculture/lcildrh.md)
+- [Logistics Excellence, Advancement, and Performance Shield](../schemes/central/business-finance/leaaps.md)
+- [NPC Students Internship Program](../schemes/central/education/npcsip.md)
+- [National Startup Awards](../schemes/central/business-finance/nsa.md)
+- [One District One Product (ODOP) Awards](../schemes/central/business-finance/odopa.md)
+- [Pension Scheme for the Tappers in Small Rubber Plantations](../schemes/central/business-finance/pstsrp.md)
+- [Production Linked Incentive (PLI) Scheme for White Goods (Air Conditioners and LED Lights)](../schemes/central/business-finance/pliwg.md)
+- [Promotion of Exportable surplus of identified spices in NE: Cultivation of Lakadong turmeric (Ha)](../schemes/central/agriculture/poesoisincoltha.md)
+- [Promotion of Exportable surplus of identified spices in NE: Cultivation of NE ginger (Ha)](../schemes/central/agriculture/poesoisincong.md)
+- [Scheme For Grant Of Rewards To The Children Of Salt Labourers](../schemes/central/education/sgrcsl.md)
+- [Scheme for Plantation Development (New planting & Replanting) under Medium Term Framework Plan (MTFP) in Traditional Areas (Kerala and Tamil Nadu), Non-Traditional and North Eastern Region](../schemes/central/agriculture/spdmtfptantner.md)
+- [Startup India Seed Fund Scheme- For Incubators](../schemes/central/business-finance/sisfs-fi.md)
+- [Startup India Seed Fund Scheme- For Startups](../schemes/central/business-finance/sisfs-fs.md)
+- [Summer Internship Scheme Of DGFT](../schemes/central/education/sisdgft.md)
+- [Tea Development and Promotion Scheme (TDPS): Plantation Development for Small Tea Growers (PDSTG): Mechanization for Individual Small Growers](../schemes/central/agriculture/tdpspdstgmisg.md)
+- [Uttar Poorva Transformative Industrialization Scheme](../schemes/central/business-finance/unnatidpiit.md)
+- [Welfare Measures for Children of Labourers](../schemes/central/education/wmcl.md)

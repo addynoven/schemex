@@ -1,0 +1,54 @@
+---
+type: "scheme"
+id: "faotndodap"
+slug: "faotndodap"
+title: "Financial Assistance on the Natural Death of Differently Abled Person"
+ministry: "Welfare of Differently Abled Persons Department"
+ministry_ref: "../../../ministries/state-welfare-of-differently-abled-persons-department.md"
+government_level: "state"
+state: "Tamil Nadu"
+category: "Social Welfare"
+official_source: "https://www.myscheme.gov.in/schemes/faotndodap"
+official_portal: ""
+eligibility_parse_status: "partial"
+last_verified_at: "2026-12-18"
+tags:
+  - "Financial Assistance"
+  - "Differently Abled"
+  - "Death"
+---
+
+# Financial Assistance on the Natural Death of Differently Abled Person
+
+## 1. Overview
+"Financial Assistance on the Natural Death of Differently Abled Person" was launched by the Dept for the Welfare of Differently Abled Persons, Tamil Nadu. A financial assistance of ₹15,000/- is provided to the legal heir in the event of the natural death of the differently-abled person.
+
+## 2. Benefits
+**Cash**
+
+Financial Assistance of ₹15,000/- to the legal heir.
+
+## 3. Eligibility (official text)
+1. The applicant should be the legal heir of the differently abled person.
+1. The differently-abled person should have died a natural death.
+1. The differently abled person should have been a registered member of the "Welfare Board for the Differently-abled".
+
+## 4. Machine-checkable criteria (derived, status: `partial`)
+- `state eq Tamil Nadu` — Resident of Tamil Nadu
+- `is_differently_abled eq true` — Applicant must be a person with disability _(from: “The differently abled person should have been a registered member of the "Welfare Board for the Differently-abled"”)_
+
+_The official text contains further conditions that are not listed here._
+
+## 5. Exclusions
+<br>
+
+## Application process
+Mode: Offline
+
+**Step 1:** The interested applicant should visit (during office hours) the District Differently Abled Welfare Officer and request a hard copy of the prescribed format of the application form from the staff exclusively entrusted to issue and collect filled-in applications.
+**Step 2:** In the application form, fill in all the mandatory fields, and attach copies of all the mandatory documents (self-attest, if required).
+**Step 3:** Submit the duly filled and signed application form along with the documents to the District Differently Abled Welfare Officer.
+**Step 4:** Request a receipt or acknowledgement from the District Differently Abled Welfare Officer to whom the application has been submitted. Ensure that the receipt contains essential details such as the date and time of submission, and a unique identification number (if applicable).
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

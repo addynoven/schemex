@@ -1,5 +1,9 @@
-import { API_BASE, getAuthHeaders, request, type Result, type AppError } from '@/core'
-import type { LoginInput, RegisterInput } from '../models'
+import {
+  signInWithPopup,
+  signOut as firebaseSignOut,
+} from 'firebase/auth'
+import { firebaseAuth, googleAuthProvider } from '@/lib/firebase'
+import { getAuthHeaders, request, type Result, type AppError, setCitizenToken, setCitizenRefreshToken, clearCitizenToken, saveCitizenUser } from '@/core'
 
 export interface AuthTokenResponse {
   access_token: string
@@ -11,31 +15,90 @@ export interface UserMeResponse {
   id: number
   email: string
   role: string
+  avatar_url?: string
   citizen_uid?: string
   household_uid?: string
   profile?: any
 }
 
 export const authRepository = {
-  async login(payload: LoginInput): Promise<Result<AuthTokenResponse, AppError>> {
-    return request<AuthTokenResponse>(`${API_BASE}/api/auth/login`, {
+  // Sync Firebase Google-authenticated citizen to PostgreSQL database
+  async syncUserToPostgres(params: {
+    email: string
+    fullName?: string
+    phone?: string
+    avatarUrl?: string
+    authProvider: 'google'
+    password?: string
+    idToken?: string
+  }): Promise<UserMeResponse> {
+    const cleanEmail = params.email.trim().toLowerCase()
+
+    // The server verifies the Firebase ID token and creates the account on first sign-in.
+    const loginRes = await request<AuthTokenResponse>(`/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        auth_provider: params.authProvider,
+        id_token: params.idToken,
+      }),
     })
+
+    if (loginRes.ok && loginRes.data?.access_token) {
+      setCitizenToken(loginRes.data.access_token)
+      if (loginRes.data.refresh_token) {
+        setCitizenRefreshToken(loginRes.data.refresh_token)
+      }
+    }
+
+    const meRes = await this.getMe()
+    if (meRes.ok && meRes.data) {
+      saveCitizenUser({
+        id: meRes.data.id,
+        email: meRes.data.email,
+        full_name: meRes.data.profile?.full_name || params.fullName || 'Citizen',
+        phone: meRes.data.profile?.phone || params.phone || undefined,
+        avatar_url: params.avatarUrl || meRes.data.avatar_url,
+      })
+      return meRes.data
+    }
+
+    throw new Error('Sign-in could not be completed. Please try again.')
   },
 
-  async register(payload: RegisterInput): Promise<Result<any, AppError>> {
-    return request<any>(`${API_BASE}/api/auth/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
+  // Firebase Google Popup Sign In (Law: Google-only auth, one way in)
+  async loginWithGoogle(): Promise<UserMeResponse> {
+    try {
+      const credential = await signInWithPopup(firebaseAuth, googleAuthProvider)
+      const fbUser = credential.user
+      const idToken = await fbUser.getIdToken()
+
+      return await this.syncUserToPostgres({
+        email: fbUser.email || `citizen.google@example.com`,
+        fullName: fbUser.displayName || 'Google Citizen',
+        phone: fbUser.phoneNumber || undefined,
+        avatarUrl: fbUser.photoURL || undefined,
+        authProvider: 'google',
+        idToken,
+      })
+    } catch (err: any) {
+      console.error('Firebase Google sign-in failed:', err)
+      throw err
+    }
   },
 
   async getMe(): Promise<Result<UserMeResponse, AppError>> {
-    return request<UserMeResponse>(`${API_BASE}/api/auth/me`, {
+    return request<UserMeResponse>(`/api/auth/me`, {
       headers: getAuthHeaders('citizen'),
     })
+  },
+
+  async logout(): Promise<void> {
+    try {
+      await firebaseSignOut(firebaseAuth)
+    } catch (err) {
+      console.warn('Firebase sign-out notice:', err)
+    }
+    clearCitizenToken()
   },
 }

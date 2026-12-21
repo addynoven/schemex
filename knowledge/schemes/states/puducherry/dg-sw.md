@@ -1,0 +1,64 @@
+---
+type: "scheme"
+id: "dg-sw"
+slug: "dg-sw"
+title: "Denture Grant (Sainik Welfare)"
+ministry: "Sainik Welfare Department, Puducherry"
+ministry_ref: "../../../ministries/state-sainik-welfare-department-puducherry.md"
+government_level: "state"
+state: "Puducherry"
+category: "Social Welfare"
+official_source: "https://www.myscheme.gov.in/schemes/dg-sw"
+official_portal: ""
+eligibility_parse_status: "needs_manual_check"
+last_verified_at: "2026-12-18"
+tags:
+  - "Denture"
+  - "Grant"
+  - "Ex-Serviceman"
+  - "Widow"
+  - "Financial Assistance"
+---
+
+# Denture Grant (Sainik Welfare)
+
+## 1. Overview
+"Denture Grant" is a scheme by the Armed Forces Flag Day Fund of the Dept of Sainik Welfare, Puducherry. ₹20,000/- is provided for the purchase of Denture to the registered ESM/Widows of ESM. The members of the Ex-Servicemen Contributory Health Scheme (ECHS) are not eligible.
+
+## 2. Benefits
+**Cash**
+
+- Financial Assistance of ₹20,000/- is provided for the purchase of Denture.
+
+- The amount is credited to the beneficiary’s Bank Account through RTGS/ NEFT.
+
+## 3. Eligibility (official text)
+- The applicant should be an [Ex-serviceman](https://sainik.py.gov.in/definition-ex-servicemen)/Widow of an Ex-serviceman.- The applicant should be [registered ](https://sainik.py.gov.in/registration-procedure)with the Department of Sainik Welfare, Puducherry.- The applicant should not be a member of the Ex-Servicemen Contributory Health Scheme (ECHS).
+
+## 4. Machine-checkable criteria (derived, status: `needs_manual_check`)
+- `state eq Puducherry` — Resident of Puducherry
+
+## 5. Exclusions
+The scope of this scheme will not apply to those ESM / living spouse/widows who are re-employed as regular / deemed to be regular in Government/Public Sector Undertakings/Private Organizations and self-employed IT assesses.
+
+## Application process
+Mode: Offline
+
+**Step 1:** The interested applicant should take print of the [prescribed format](https://sainik.py.gov.in/sites/default/files/spectacles_grant.pdf) of the application form for the scheme from the Official Website of the Department of Sainik Welfare.
+OR
+The interested applicant should visit (on a working day, and during working hours) the Rajya Sainik Board, Jawan Bhawan, Department of Sainik Welfare, Government of Puducherry, 261, Lawspet Main Road, Pakkamudianpet, Puducherry Road, Lawspet, Puducherry - 605013, India, and request a hard copy of the prescribed format of the application form from the concerned authority.
+**Step 2:** In the application form, fill in all the mandatory fields, paste the passport-sized photograph (signed across, if required), and attach copies of all the mandatory documents (self-attest, if required).
+**Step 3:** The interested applicant should submit the duly filled and signed application form and the documents to the concerned authority at the Rajya Sainik Board.
+**Step 4:** A receipt of the application will be assigned to the applicant by the concerned authority.
+****The application should be submitted within three months from the date of purchase/completion of treatment.***
+<br>
+
+> **Queries/Complaints/Suggestions/Grievances**
+
+Address: 261, Lawspet Main Road, Pakkamudianpet, Puducherry Rd, Lawspet, Puducherry - 605013, India
+Phone Number: (+91)(0413) 2253107
+Email: dirdsw.pon@nic.in
+Hours: Monday - Friday, 2:30 pm to 5:00 pm
+
+## Required documents
+_Not published in the official source for this scheme; check the official page._

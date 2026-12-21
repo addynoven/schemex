@@ -7,7 +7,7 @@ import {
   MessageSquare,
   Search,
   FolderLock,
-  Users,
+  HelpCircle,
   Plus,
   PanelLeftClose,
   PanelLeft,
@@ -117,7 +117,7 @@ export function AppSidebar({
     { label: 'Browse Schemes', href: '/schemes', icon: Search, active: currentPath.startsWith('/schemes') },
     { label: 'Eligibility Check', href: '/check', icon: Sparkles, active: currentPath === '/check' },
     { label: 'Document Vault', href: '/vault', icon: FolderLock, active: currentPath === '/vault' },
-    { label: 'Family Mesh', href: '/household', icon: Users, active: currentPath === '/household' },
+    { label: 'Help & Support', href: '/support', icon: HelpCircle, active: currentPath === '/support' },
   ]
 
   return (
@@ -126,7 +126,7 @@ export function AppSidebar({
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"
+          className="fixed inset-0 bg-ink/60 backdrop-blur-xs z-40 lg:hidden"
         />
       )}
 
@@ -295,10 +295,10 @@ export function AppSidebar({
                               <button
                                 type="button"
                                 onClick={(e) => handleSaveRename(s.id, e)}
-                                className="p-1 hover:text-emerald-400 text-zinc-400 rounded hover:bg-zinc-700/50 cursor-pointer"
+                                className="p-1 hover:text-leaf text-zinc-400 rounded hover:bg-zinc-700/50 cursor-pointer"
                                 title="Save title"
                               >
-                                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                                <Check className="h-3.5 w-3.5 text-leaf" />
                               </button>
                               <button
                                 type="button"

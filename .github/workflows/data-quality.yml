@@ -1,0 +1,18 @@
+name: data-quality
+on:
+  pull_request:
+    paths: ["knowledge/**", "scripts/**", "web/scripts/**", "web/db/**", "web/src/lib/eligibility-parser.ts", ".github/workflows/**"]
+  push:
+    branches: [master]
+    paths: ["knowledge/**", "scripts/**", "web/scripts/**", "web/db/**", "web/src/lib/eligibility-parser.ts", ".github/workflows/**"]
+jobs:
+  scheme-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Scheme data-quality ratchet (no new junk rows, published count never shrinks)
+        run: node web/scripts/scheme-quality.mjs --csv --enforce
+      - name: OKF package validates against its own datapackage.json
+        run: node scripts/build-okf.mjs --check

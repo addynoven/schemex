@@ -1,3 +1,5 @@
+> **Roadmap document written in the Python-backend era.** Statuses marked Released refer to v1 features; what is live is in [DATA_PIPELINE.md](DATA_PIPELINE.md) and the README. The 4,722-scheme figure was the generated catalog, now deleted ([HISTORY.md](HISTORY.md)); the real catalog has 4,722 active schemes.
+
 # 🏛️ Government Benefits Navigator — Master Versioned Architecture Blueprint & Historical Changelog
 
 > **"A citizen gives the system their information once. The system continuously helps them discover, understand, verify, and access government benefits and services relevant to their life."**
@@ -36,7 +38,7 @@ MCP exposes capabilities to agents.
 | **V2.1** | **Fact Provenance Trail** | `citizen_facts` database table tracking audit origin (`source_document_id`, `verified_at`). | ✅ **Released** |
 | **V2.5** | **OKF Canonical Knowledge** | Open Knowledge Foundation markdown catalog, 100% Frictionless Data Package spec. | ✅ **Released** |
 | **V2.6 (Phase 5)** | **In-Memory Bitmask Engine** | Inverted integer bitsets in RAM (< 0.05ms evaluations) + Two-Stage Query Rewriter. | ✅ **Released** |
-| **V2.7 (Phase 5)** | **Household Family Graph** | `household_members` table and single-click family welfare scan across 4,148 schemes. | ✅ **Released** |
+| **V2.7 (Phase 5)** | **Household Family Graph** | `household_members` table and single-click family welfare scan across 4,722 schemes. | ✅ **Released** |
 | **V2.8 (Phase 5)** | **Conversational Assistant** | Multi-turn chat sessions, SSE token streaming, verified fact injection. | ✅ **Released** |
 | **V2.9 (Phase 5)** | **Voice-First Speech Kiosk** | Multilingual Indic STT/TTS (24kHz) + Live WebSocket Gateway with Real-Time Tool Calling. | ✅ **Released** |
 
@@ -66,7 +68,7 @@ MCP exposes capabilities to agents.
 ```text
                                 IN-MEMORY BITMASK ENGINE (CQRS READ PATH)
  ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
- │ 4,148 Schemes Compiled to Inverted Integer Bitsets in Process RAM (< 0.05ms CPU Evaluation) │
+ │ 4,722 Schemes Compiled to Inverted Integer Bitsets in Process RAM (< 0.05ms CPU Evaluation) │
  ├─────────────────────────────────────────────────────────────────────────────────────────────┤
  │ • States:         `state_masks["Madhya Pradesh"] | state_masks["all_india"]`                │
  │ • Demographics:   `gender_masks["female"] | unrestricted_gender`                            │
@@ -239,4 +241,4 @@ MCP exposes capabilities to agents.
 ### 6. Household & Family Welfare Graph (V2.7)
 
 * **Household Model**: `household_members` table linked to primary citizen (`relationship`, `age`, `gender`, `occupation`, `caste_category`, `is_student`, `has_disability`).
-* **Multi-Member Welfare Scan**: `GET /api/v1/household/eligibility` evaluates all 4,148 schemes across all family members in `< 0.2ms`.
+* **Multi-Member Welfare Scan**: `GET /api/v1/household/eligibility` evaluates all 4,722 schemes across all family members in `< 0.2ms`.

@@ -12,18 +12,17 @@ export default async function ChatSessionPage({
   params: Promise<{ id: string }>
 }) {
   const resolvedParams = await params
-  const sessionKey = resolvedParams.id
+  const sessionId = parseInt(resolvedParams.id, 10)
 
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen bg-paper text-ink-3 items-center justify-center font-sans font-semibold text-xs gap-3">
-          <div className="h-5 w-5 border border-forest/20 border-t-forest rounded-full animate-spin" />
-          <span>Loading consultation session...</span>
+        <div className="flex h-screen bg-slate-950 text-slate-400 items-center justify-center">
+          Loading consultation...
         </div>
       }
     >
-      <HomeScreen initialSessionId={sessionKey} />
+      <HomeScreen initialSessionId={isNaN(sessionId) ? undefined : sessionId} />
     </Suspense>
   )
 }

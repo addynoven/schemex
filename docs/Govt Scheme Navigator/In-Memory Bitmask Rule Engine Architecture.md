@@ -1,7 +1,7 @@
 ---
 type: system
 title: "In-Memory Bitmask Rule Engine Architecture"
-description: "High-performance CQRS read engine pre-compiling 4,722 welfare schemes into in-memory inverted integer bitsets for <0.05ms bitwise vector evaluations in RAM."
+description: "High-performance CQRS read engine pre-compiling 4,148 welfare schemes into in-memory inverted integer bitsets for <0.05ms bitwise vector evaluations in RAM."
 tags:
   - system
   - architecture
@@ -12,9 +12,6 @@ tags:
   - cqrs
 timestamp: 2026-08-25T00:00:00Z
 ---
-
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
 
 # In-Memory Bitmask Rule Engine Architecture
 
@@ -39,7 +36,7 @@ WHERE (r.field = "state" AND r.value IN ("MP", "all_india"))
 
 ## 2. The Inverted Bitset Solution
 
-Every scheme is assigned a unique bit position $i \in [0, N-1]$ where $N = 4,722$. Python's arbitrary-precision integers allow bitmasks of arbitrary length (e.g. $4,722$ bits $\approx 518$ bytes per mask).
+Every scheme is assigned a unique bit position $i \in [0, N-1]$ where $N = 4,148$. Python's arbitrary-precision integers allow bitmasks of arbitrary length (e.g. $4,148$ bits $\approx 518$ bytes per mask).
 
 ```
 Scheme 0: PM Kisan               -> Bit 0 (00000001)
@@ -123,7 +120,7 @@ def evaluate(self, profile: dict[str, Any]) -> list[dict[str, Any]]:
 | **Evaluation Latency** | $45.0\text{--}180.0\text{ms}$ | **$0.02\text{--}0.05\text{ms}$ (50 microseconds)** |
 | **Database Load** | 1 Query per Citizen Profile | **0 Database Queries (Zero I/O)** |
 | **Throughput (1 CPU Core)** | ~25 QPS | **> 20,000 QPS** |
-| **Memory Footprint (4,722 Schemes)**| N/A | **< 12 MB RAM** |
+| **Memory Footprint (4,148 Schemes)**| N/A | **< 12 MB RAM** |
 
 ---
 

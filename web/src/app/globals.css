@@ -1,189 +1,35 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
-/* v2 "yellow": colours of the pointillist countryside. */
-@theme {
-  --color-paper: #f6f3ec;
-  --color-paper-2: #efe9dc;
-  --color-paper-3: #e8e2d3;
-  --color-surface: #fffdf8;
-  --color-ink: #1f2622;
-  --color-ink-2: #555d58;
-  --color-ink-3: #8a908b;
-  --color-line: rgb(31 38 34 / 0.1);
-  --color-mustard: #e7bf4f;
-  --color-marigold: #e9a944;
-  --color-earth: #c98a3a;
-  --color-leaf: #5f9450;
-  --color-leaf-2: #7fae5a;
-  --color-forest: #2f6b45;
-  --color-river: #8fb3b4;
-  --color-sari: #b33a3a;
-  --color-link: #3d5fa8;
-  --color-deep: #243323;
-  --color-deep-2: #2d3f2b;
-  --color-deep-3: #1c2a1c;
-  --color-on-deep: #f3efe4;
-  --color-on-deep-2: #b7bfa9;
-  --color-on-deep-3: #85907d;
-  --font-sans: var(--font-geist), var(--font-devanagari), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-}
-
 @layer base {
   :root {
-    --background: 42 45% 95%;
-    --foreground: 150 10% 13%;
-    --card: 40 100% 99%;
-    --card-foreground: 150 10% 13%;
-    --popover: 40 100% 99%;
-    --popover-foreground: 150 10% 13%;
-    --primary: 110 17% 17%;
-    --primary-foreground: 42 45% 95%;
-    --secondary: 40 37% 90%;
-    --secondary-foreground: 150 10% 13%;
-    --muted: 40 37% 90%;
-    --muted-foreground: 150 4% 35%;
-    --accent: 37 79% 59%;
-    --accent-foreground: 150 10% 13%;
-    --destructive: 0 51% 46%;
-    --destructive-foreground: 42 45% 95%;
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 37 79% 59%;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 5.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 5.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
     --radius: 0.75rem;
   }
 }
 
-html { color-scheme: light; }
-
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
+  background-color: #09090b;
+  color: #f4f4f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
-
-::selection { background: rgb(233 169 68 / 0.35); color: var(--color-ink); }
-
-.font-serif { letter-spacing: -0.015em; }
-
-/* Quiet scrollbars inside panels */
-.scrollbar-none { scrollbar-width: none; }
-.scrollbar-none::-webkit-scrollbar { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-}
-
-/* ---- Legacy neubrutalist surfaces, softened to the v2 look (still used by a few screens) ---- */
-.nb-window, .nb-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 0.875rem;
-  box-shadow: 0 1px 2px rgb(31 38 34 / 0.04);
-}
-.nb-btn {
-  border: 1px solid var(--color-line);
-  border-radius: 0.625rem;
-  font-weight: 500;
-  transition: background-color 150ms ease, transform 120ms ease;
-}
-.nb-btn:active { transform: scale(0.98); }
-.nb-chip { border: 1px solid var(--color-line); font-weight: 500; }
-
-/* Civic admin surface: matches the mobile emerald, slate, and saffron system. */
-.civic-admin {
-  --civic-emerald: #0e6245;
-  --civic-emerald-dark: #004831;
-  --civic-mint: #f0fdf4;
-  --civic-saffron: #f59e0b;
-  --civic-canvas: #f8fafc;
-  --civic-surface: #ffffff;
-  --civic-border: #e2e8f0;
-  --civic-text: #0f172a;
-  --civic-muted: #64748b;
-  background: var(--civic-canvas);
-  color: var(--civic-text);
-}
-
-.civic-admin [class*='bg-zinc-950'],
-.civic-admin [class*='bg-zinc-900'],
-.civic-admin [class*='bg-zinc-800'] {
-  background-color: var(--civic-surface) !important;
-}
-
-.civic-admin [class*='bg-gradient'] {
-  background-image: none !important;
-  background-color: var(--civic-surface) !important;
-}
-
-.civic-admin [class*='border-zinc-'] {
-  border-color: var(--civic-border) !important;
-}
-
-.civic-admin [class*='text-zinc-100'],
-.civic-admin [class*='text-zinc-200'] {
-  color: var(--civic-text) !important;
-}
-
-.civic-admin [class*='text-zinc-300'],
-.civic-admin [class*='text-zinc-400'] {
-  color: #475569 !important;
-}
-
-.civic-admin [class*='text-zinc-500'] {
-  color: var(--civic-muted) !important;
-}
-
-.civic-admin [class*='bg-blue-600'] {
-  background-color: var(--civic-emerald) !important;
-}
-
-.civic-admin [class*='hover\\:bg-blue-500']:hover,
-.civic-admin [class*='hover\\:bg-blue-900']:hover {
-  background-color: var(--civic-emerald-dark) !important;
-}
-
-.civic-admin [class*='text-blue-'] {
-  color: var(--civic-emerald) !important;
-}
-
-.civic-admin [class*='border-blue-'] {
-  border-color: #bbf7d0 !important;
-}
-
-.civic-admin input,
-.civic-admin select,
-.civic-admin textarea {
-  min-height: 44px;
-  background: #ffffff !important;
-  border-color: var(--civic-border) !important;
-  color: var(--civic-text) !important;
-}
-
-.civic-admin input::placeholder,
-.civic-admin textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-.civic-admin input:focus,
-.civic-admin select:focus,
-.civic-admin textarea:focus {
-  border-color: var(--civic-emerald) !important;
-  box-shadow: 0 0 0 3px rgba(14, 98, 69, 0.12) !important;
-}
-
-.civic-admin table thead {
-  background: #f1f5f9 !important;
-}
-
-.civic-admin table tr:hover {
-  background: #f0fdf4 !important;
-}
-

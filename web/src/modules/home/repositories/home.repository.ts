@@ -4,6 +4,7 @@ import {
   getChatSession as apiGetChatSession,
   sendChatMessage as apiSendChatMessage,
   streamChatMessage as apiStreamChatMessage,
+  transcribeAudio as apiTranscribeAudio,
   citizenGetMe as apiCitizenGetMe,
   type ChatMessage,
   type ChatSession,
@@ -22,21 +23,25 @@ export const homeRepository = {
     return apiListChatSessions()
   },
 
-  async getSession(id: number | string): Promise<ChatSession> {
+  async getSession(id: number): Promise<ChatSession> {
     return apiGetChatSession(id)
   },
 
-  async sendMessage(sessionId: number | string, content: string): Promise<ChatMessage> {
+  async sendMessage(sessionId: number, content: string): Promise<ChatMessage> {
     return apiSendChatMessage(sessionId, content)
   },
 
   async streamMessage(
-    sessionId: number | string,
+    sessionId: number,
     content: string,
     onToken: (token: string, citations?: string[]) => void,
     onDone: (messageId: number) => void,
     onError: (err: any) => void
   ): Promise<void> {
     return apiStreamChatMessage(sessionId, content, onToken, onDone, onError)
+  },
+
+  async transcribe(file: File) {
+    return apiTranscribeAudio(file)
   },
 }

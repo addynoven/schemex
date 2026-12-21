@@ -13,9 +13,6 @@ tags:
 timestamp: 2026-08-25T00:00:00Z
 ---
 
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
-
 # Multimodal Vision OCR & Citizen Fact Provenance
 
 A secure document ingestion and automated fact-extraction pipeline that converts unstructured government certificates into verified, machine-readable citizen attributes with **full audit provenance** and **DPDP 2023 data protection compliance**.

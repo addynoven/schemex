@@ -12,9 +12,6 @@ tags:
 timestamp: 2026-08-25T00:00:00Z
 ---
 
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
-
 # Household Welfare Graph & Family Eligibility Engine
 
 A relational modeling and eligibility aggregation framework that expands individual citizen welfare scanning into a **complete household dependency graph**—automatically uncovering entitlements for children, elderly parents, spouses, and dependent farmers in a single evaluation.

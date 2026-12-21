@@ -1,10 +1,5 @@
-import { HomeGate } from '@/modules/home'
-
-export const metadata = {
-  title: 'Schemex — Every scheme you are owed',
-  description: 'Find the government schemes you qualify for, see why, and keep your documents ready.',
-}
+import { HomeScreen } from '@/modules/home'
 
 export default function HomePage() {
-  return <HomeGate />
+  return <HomeScreen />
 }

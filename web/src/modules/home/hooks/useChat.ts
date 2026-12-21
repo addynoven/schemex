@@ -1,13 +1,12 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
 import { homeRepository } from '../repositories'
 import { useChatStore } from '../store'
 import { type ChatMessage, type ChatSession } from '@/core'
 import { captureDevError } from '@/core/errors/devErrorStore'
 
-export function useChat(initialSessionIdentifier?: number | string) {
+export function useChat() {
   const {
     currentSessionId,
     sessions,
@@ -34,83 +33,44 @@ export function useChat(initialSessionIdentifier?: number | string) {
     try {
       const data = await homeRepository.listSessions()
       setSessions(data || [])
-    } catch (err: any) {
-      // Unauthenticated or transient network state - fail gracefully to empty list
-      setSessions([])
-      if (!err?.message?.includes("401") && err?.status !== 401) {
-        console.warn('⚠️ [useChat] Could not load chat sessions:', err?.message || err)
-      }
-    }
+    } catch {}
   }, [setSessions])
 
   const loadUser = useCallback(async () => {
     try {
       const user = await homeRepository.getMe()
       if (user?.profile?.full_name) setUserName(user.profile.full_name)
-    } catch (err: any) {
-      // Unauthenticated state is normal for guests
-      if (!err?.message?.includes("401") && err?.status !== 401) {
-        console.warn('⚠️ [useChat] Failed to load current citizen profile:', err?.message || err)
-      }
-    }
+    } catch {}
   }, [])
 
-  const router = useRouter()
+  useEffect(() => {
+    loadSessions()
+    loadUser()
+  }, [loadSessions, loadUser])
 
-  const selectSession = useCallback(async (sessionKey: number | string) => {
+  const selectSession = useCallback(async (sessionId: number) => {
     setLoading(true)
-    setCurrentSessionId(sessionKey)
-    if (sessionKey && sessionKey !== '0' && sessionKey !== 0) {
-      if (typeof window !== 'undefined' && window.location.pathname !== `/c/${sessionKey}`) {
-        router.push(`/c/${sessionKey}`)
-      }
-    } else {
-      setMessages([])
-      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-        router.push('/')
-      }
-    }
+    setCurrentSessionId(sessionId)
     try {
-      if (sessionKey && sessionKey !== '0' && sessionKey !== 0) {
-        const session = await homeRepository.getSession(sessionKey)
-        setMessages(session.messages || [])
-        if (session.session_uid && sessionKey !== session.session_uid) {
-          router.push(`/c/${session.session_uid}`)
-        }
-      }
+      const session = await homeRepository.getSession(sessionId)
+      setMessages(session.messages || [])
     } catch {
       setMessages([])
     } finally {
       setLoading(false)
     }
-  }, [setCurrentSessionId, setMessages, router])
-
-  useEffect(() => {
-    loadSessions()
-    loadUser()
-    if (initialSessionIdentifier) {
-      selectSession(initialSessionIdentifier)
-    }
-  }, [loadSessions, loadUser, initialSessionIdentifier, selectSession])
-
+  }, [setCurrentSessionId, setMessages])
 
   const ensureSession = useCallback(async () => {
-    if (currentSessionId && currentSessionId !== '0' && currentSessionId !== 0) {
-      return currentSessionId
-    }
+    if (currentSessionId) return currentSessionId
     const newSession = await homeRepository.createSession('New Welfare Consultation')
-    const key = newSession.session_uid || newSession.id
-    setCurrentSessionId(key)
+    setCurrentSessionId(newSession.id)
     setSessions([newSession, ...sessions])
-    if (typeof window !== 'undefined' && window.location.pathname !== `/c/${key}`) {
-      router.push(`/c/${key}`)
-    }
-    return key
-  }, [currentSessionId, sessions, setCurrentSessionId, setSessions, router])
+    return newSession.id
+  }, [currentSessionId, sessions, setCurrentSessionId, setSessions])
 
   const sendQuery = useCallback(async (text: string) => {
     if (!text.trim() || isStreaming) return
-    if (isServiceBlocked) resetServiceBlock()
 
     console.log('💬 [useChat] User query initiated:', text)
     const userMessage: ChatMessage = {
@@ -143,7 +103,7 @@ export function useChat(initialSessionIdentifier?: number | string) {
             setStreamCitations(accumulatedCitations)
           }
         },
-        async (messageId: number, memoryTrace?: any) => {
+        async (messageId: number) => {
           console.log('✅ [useChat] Stream finalized for message ID:', messageId, '| Total text length:', accumulatedText.length)
           setIsStreaming(false)
           if (accumulatedText.trim().length > 0) {
@@ -154,7 +114,6 @@ export function useChat(initialSessionIdentifier?: number | string) {
                 role: 'assistant',
                 content: accumulatedText,
                 citations: accumulatedCitations,
-                memory_trace: memoryTrace,
                 created_at: new Date().toISOString(),
               },
             ])

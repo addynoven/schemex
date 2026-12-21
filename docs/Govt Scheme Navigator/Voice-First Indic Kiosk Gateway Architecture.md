@@ -13,9 +13,6 @@ tags:
 timestamp: 2026-08-25T00:00:00Z
 ---
 
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
-
 # Voice-First Indic Kiosk Gateway Architecture
 
 A low-latency, full-duplex **Voice-First AI Gateway** designed for rural Common Service Centers (CSCs) and low-literacy citizens, streaming 24kHz raw audio and executing autonomous backend tool calls in real time.

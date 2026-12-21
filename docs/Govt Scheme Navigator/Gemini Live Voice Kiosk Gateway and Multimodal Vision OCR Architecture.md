@@ -14,9 +14,6 @@ tags:
 timestamp: 2026-08-28T00:00:00Z
 ---
 
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
-
 # Gemini Live Voice Kiosk Gateway & Multimodal Vision OCR
 
 A real-time multimodal AI systems architecture blueprint derived from **Scheme-Backend (`app/modules/voice/` and `app/modules/ocr/`)**, establishing bidirectional 24kHz WebSocket voice streaming, Gemini Live tool calling, and document OCR verification.

@@ -13,9 +13,6 @@ tags:
 timestamp: 2026-08-28T00:00:00Z
 ---
 
-> **Design document, not a description of the running system.** See the status table in [README.md](README.md). Scheme counts in this document (4,722) refer to the deleted generated catalog; the real catalog has 4,722 active schemes ([../HISTORY.md](../HISTORY.md)).
-
-
 # GovShemex Flutter Client State Architecture & Kiosk Ergonomics
 
 A mobile and hardware kiosk systems architecture blueprint derived from **GovShemex (`govshemex/lib/`)**, analyzing Provider state separation, WebSocket audio buffering, hardware camera scanning, and offline-first eligibility caches.

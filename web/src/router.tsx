@@ -1,11 +1,17 @@
 'use client'
 
 import React from 'react'
-import NextLink from 'next/link'
-import { useRouter, useParams as useNextParams } from 'next/navigation'
+import NextLink, { LinkProps as NextLinkProps } from 'next/link'
+import { useRouter, useParams as useNextParams, usePathname, useSearchParams } from 'next/navigation'
 
-export function Link({ to, href, children, ...props }: any) {
-  const target = href || to || '/'
+export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
+  to?: string
+  href?: string
+  children: React.ReactNode
+}
+
+export function Link({ to, href, children, ...props }: LinkProps) {
+  const target = to || href || '/'
   return (
     <NextLink href={target} {...props}>
       {children}
@@ -15,23 +21,25 @@ export function Link({ to, href, children, ...props }: any) {
 
 export function useNavigate() {
   const router = useRouter()
-  return (path: any) => {
+  return (path: string | number) => {
     if (typeof path === 'number') {
-      router.back()
+      if (path === -1) window.history.back()
     } else {
-      router.push(String(path))
+      router.push(path)
     }
   }
 }
 
-export function useParams(routeStr?: any) {
-  return useNextParams() || {}
+export function useParams<T = Record<string, string>>(_routePattern?: string): T {
+  const params = useNextParams()
+  return (params || {}) as unknown as T
 }
 
-export const Navigate = ({ to }: { to: any }) => {
-  const router = useRouter()
-  if (typeof window !== 'undefined') {
-    router.push(String(to))
+export function useLocation() {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  return {
+    pathname,
+    search: searchParams?.toString() ? `?${searchParams.toString()}` : '',
   }
-  return null
 }

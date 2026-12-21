@@ -260,29 +260,29 @@ export function VaultScreen() {
         <NbCard className="p-6 sm:p-8 lg:p-10 relative overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 min-w-0">
             <div className="max-w-2xl min-w-0">
-              <div className="flex items-center gap-2 mb-3 text-emerald-600 dark:text-emerald-400 font-mono font-bold text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 mb-3 text-forest font-mono font-bold text-xs uppercase tracking-wider">
                 <FolderLock className="h-5 w-5 shrink-0" />
-                <span>:: Citizen Digital Asset Locker</span>
+                <span>Document vault</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-black dark:text-white tracking-tight leading-tight break-words">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink tracking-tight leading-tight break-words">
                 Hello, {citizenName}! Keep your documents safe & application ready
               </h1>
-              <p className="text-sm sm:text-base text-black/80 dark:text-white/80 mt-3 leading-relaxed font-medium break-words">
+              <p className="text-sm sm:text-base text-ink mt-3 leading-relaxed font-medium break-words">
                 Upload once, auto-verify for over 450+ Central and State welfare initiatives. All credentials are cryptographically stamped under sovereign Indian data residency.
               </p>
 
               {/* Quick Metric Indicators */}
               <div className="flex flex-wrap items-center gap-3 mt-6 max-w-full">
-                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 text-black dark:text-white font-black text-xs shrink-0 shadow-[2px_2px_0px_#000]">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-paper-2 border border-line text-ink font-semibold text-xs shrink-0">
+                  <span className="h-2.5 w-2.5 rounded-full bg-marigold" />
                   <span>{documents.length}</span> Active Documents
                 </div>
-                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 text-black dark:text-white font-black text-xs shrink-0 shadow-[2px_2px_0px_#000]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-paper-2 border border-line text-ink font-semibold text-xs shrink-0">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-forest shrink-0" />
                   <span>{documents.filter(d => d.is_verified).length}</span> Verified on DigiLocker
                 </div>
-                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 text-black dark:text-white font-black text-xs shrink-0 shadow-[2px_2px_0px_#000]">
-                  <ActivitySquare className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-paper-2 border border-line text-ink font-semibold text-xs shrink-0">
+                  <ActivitySquare className="h-3.5 w-3.5 text-forest shrink-0" />
                   <span>{readinessPercent}%</span> Average Readiness
                 </div>
               </div>
@@ -290,18 +290,18 @@ export function VaultScreen() {
 
             {/* Visual Micro-Illustration Representation */}
             <div className="shrink-0 flex items-center justify-center">
-              <div className="p-6 rounded-2xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 shadow-[4px_4px_0px_#000] flex flex-col items-center gap-3 text-center">
+              <div className="p-6 rounded-2xl bg-paper-2 border border-line flex flex-col items-center gap-3 text-center">
                 <div className="relative">
-                  <div className="w-16 h-16 rounded-xl bg-emerald-400 dark:bg-emerald-500 border-2 border-black flex items-center justify-center text-black shadow-[2px_2px_0px_#000]">
+                  <div className="w-16 h-16 rounded-xl bg-marigold border border-line flex items-center justify-center text-ink">
                     <ShieldCheck className="h-9 w-9" />
                   </div>
-                  <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-amber-400 text-black font-mono text-[10px] font-black border border-black shadow-[1px_1px_0px_#000]">
+                  <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-mustard/40 text-ink font-mono text-[10px] font-semibold border border-line">
                     KYC+
                   </span>
                 </div>
                 <div>
-                  <div className="text-sm font-black text-black dark:text-white">Sovereign Vault</div>
-                  <div className="text-[11px] font-bold text-black/60 dark:text-white/60 mt-0.5">MeitY Compliant</div>
+                  <div className="text-sm font-semibold text-ink">Sovereign Vault</div>
+                  <div className="text-[11px] font-bold text-ink mt-0.5">MeitY Compliant</div>
                 </div>
               </div>
             </div>
@@ -314,15 +314,15 @@ export function VaultScreen() {
           <NbCard className="p-6 sm:p-7 flex flex-col justify-between group min-w-0">
             <div>
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-400 text-black border-2 border-black flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">
+                <div className="w-12 h-12 rounded-xl bg-marigold text-ink border border-line flex items-center justify-center shrink-0">
                   <UploadCloud className="h-6 w-6" />
                 </div>
                 <NbBadge nbVariant="outline" className="font-mono text-[10px]">
                   Direct OCR
                 </NbBadge>
               </div>
-              <h3 className="text-lg font-black text-black dark:text-white mb-2 truncate">Upload Document</h3>
-              <p className="text-xs text-black/70 dark:text-white/70 mb-6 font-medium leading-relaxed break-words">
+              <h3 className="text-lg font-semibold text-ink mb-2 truncate">Upload Document</h3>
+              <p className="text-xs text-ink mb-6 font-medium leading-relaxed break-words">
                 Drag & drop PDF or scans. Instant OCR extracts and matches attributes.
               </p>
             </div>
@@ -340,15 +340,15 @@ export function VaultScreen() {
           <NbCard className="p-6 sm:p-7 flex flex-col justify-between group min-w-0">
             <div>
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-amber-400 text-black border-2 border-black flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">
+                <div className="w-12 h-12 rounded-xl bg-mustard/40 text-ink border border-line flex items-center justify-center shrink-0">
                   <LineChart className="h-6 w-6" />
                 </div>
                 <NbBadge nbVariant="amber" className="font-mono text-[10px]">
                   Gap Analysis
                 </NbBadge>
               </div>
-              <h3 className="text-lg font-black text-black dark:text-white mb-2 truncate">Check Scheme Readiness</h3>
-              <p className="text-xs text-black/70 dark:text-white/70 mb-6 font-medium leading-relaxed break-words">
+              <h3 className="text-lg font-semibold text-ink mb-2 truncate">Check Scheme Readiness</h3>
+              <p className="text-xs text-ink mb-6 font-medium leading-relaxed break-words">
                 Instant gap analysis across PM Kisan, PMAY, and state agrarian subsidies.
               </p>
             </div>
@@ -366,15 +366,15 @@ export function VaultScreen() {
           <NbCard className="p-6 sm:p-7 flex flex-col justify-between group min-w-0">
             <div>
               <div className="flex items-start justify-between mb-4">
-                <div className="w-12 h-12 rounded-xl bg-sky-400 text-black border-2 border-black flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">
+                <div className="w-12 h-12 rounded-xl bg-river/30 text-ink border border-line flex items-center justify-center shrink-0">
                   <RefreshCcw className="h-6 w-6" />
                 </div>
                 <NbBadge nbVariant="sky" className="font-mono text-[10px]">
                   Govt Auth
                 </NbBadge>
               </div>
-              <h3 className="text-lg font-black text-black dark:text-white mb-2 truncate">Sync with DigiLocker</h3>
-              <p className="text-xs text-black/70 dark:text-white/70 mb-6 font-medium leading-relaxed break-words">
+              <h3 className="text-lg font-semibold text-ink mb-2 truncate">Sync with DigiLocker</h3>
+              <p className="text-xs text-ink mb-6 font-medium leading-relaxed break-words">
                 Auto-import verified Aadhaar, PAN card, and NFSA ration entitlements instantly.
               </p>
             </div>
@@ -388,25 +388,25 @@ export function VaultScreen() {
         {/* 3. Live Scheme Readiness Evaluator */}
         <div ref={readinessSectionRef}>
           <NbCard className="p-6 sm:p-8 lg:p-10 min-w-0">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b-2 border-black dark:border-emerald-500/30 min-w-0">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-line min-w-0">
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+                <div className="flex items-center gap-2 text-forest text-xs font-mono font-bold uppercase tracking-wider mb-2">
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span>Prerequisites Engine</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-black dark:text-white tracking-tight break-words">Live Scheme Readiness Evaluator</h2>
-                <p className="text-xs sm:text-sm text-black/70 dark:text-white/70 font-medium mt-1 break-words">Evaluate your vault inventory against real-time central & state scheme mandates.</p>
+                <h2 className="text-xl sm:text-2xl font-semibold text-ink tracking-tight break-words">Live Scheme Readiness Evaluator</h2>
+                <p className="text-xs sm:text-sm text-ink font-medium mt-1 break-words">Evaluate your vault inventory against real-time central & state scheme mandates.</p>
               </div>
 
               {/* Scheme Selector Dropdown */}
               <div className="flex flex-col w-full lg:w-auto min-w-[280px]">
-                <label className="text-xs font-black uppercase tracking-wider text-black dark:text-white mb-1.5" htmlFor="scheme-select">Target Scheme</label>
+                <label className="text-xs font-semibold uppercase tracking-wider text-ink mb-1.5" htmlFor="scheme-select">Target Scheme</label>
                 <div className="relative">
                   <select
                     id="scheme-select"
                     value={selectedSchemeId ?? ""}
                     onChange={(e) => setSelectedSchemeId(Number(e.target.value))}
-                    className="w-full h-11 pl-4 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#131F18] text-xs font-black text-black dark:text-white appearance-none border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_#000] cursor-pointer transition-all focus:outline-none"
+                    className="w-full h-11 pl-4 pr-10 rounded-xl bg-surface text-xs font-semibold text-ink appearance-none border border-line cursor-pointer transition-all focus:outline-none"
                   >
                     {schemes.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -414,19 +414,19 @@ export function VaultScreen() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-black dark:text-white pointer-events-none shrink-0" />
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink pointer-events-none shrink-0" />
                 </div>
               </div>
             </div>
 
             {/* Readiness Metric Banner with SVG Radial Visual */}
-            <div className="rounded-2xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 p-6 my-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[3px_3px_0px_#000] min-w-0">
+            <div className="rounded-2xl bg-paper-2 border border-line p-6 my-6 flex flex-col md:flex-row items-center justify-between gap-6 min-w-0">
               <div className="flex flex-col sm:flex-row items-center gap-6 w-full md:w-auto text-center sm:text-left min-w-0">
                 {/* SVG Circular Progress Chart */}
                 <div className="relative w-24 h-24 flex items-center justify-center shrink-0">
                   <svg className="w-24 h-24 -rotate-90 transform" viewBox="0 0 100 100">
                     <circle
-                      className="text-black/10 dark:text-white/10 stroke-current"
+                      className="text-ink stroke-current"
                       strokeWidth="8"
                       cx="50"
                       cy="50"
@@ -434,7 +434,7 @@ export function VaultScreen() {
                       fill="transparent"
                     />
                     <circle
-                      className={`${readinessPercent === 100 ? 'text-emerald-500' : readinessPercent >= 50 ? 'text-amber-500' : 'text-rose-500'} stroke-current transition-all duration-1000 ease-out`}
+                      className={`${readinessPercent === 100 ? 'text-leaf' : readinessPercent >= 50 ? 'text-earth' : 'text-sari'} stroke-current transition-all duration-1000 ease-out`}
                       strokeWidth="8"
                       strokeLinecap="round"
                       cx="50"
@@ -446,13 +446,13 @@ export function VaultScreen() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-xl font-black text-black dark:text-white font-mono">{readinessPercent}%</span>
+                    <span className="text-xl font-semibold text-ink font-mono">{readinessPercent}%</span>
                   </div>
                 </div>
 
                 <div className="space-y-1 min-w-0">
-                  <h3 className="text-lg font-black text-black dark:text-white truncate">Application Readiness Score</h3>
-                  <p className="text-xs text-black/70 dark:text-white/70 font-medium max-w-sm leading-relaxed break-words">
+                  <h3 className="text-lg font-semibold text-ink truncate">Application Readiness Score</h3>
+                  <p className="text-xs text-ink font-medium max-w-sm leading-relaxed break-words">
                     {readiness ? readiness.summary : "Loading readiness status..."}
                   </p>
                 </div>
@@ -479,16 +479,16 @@ export function VaultScreen() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
                 {/* Ready in Vault Section */}
                 <div className="space-y-3 min-w-0">
-                  <div className="flex items-center gap-2 mb-2 pb-2 border-b-2 border-black dark:border-emerald-500/30">
-                    <span className="h-3 w-3 rounded-full bg-emerald-500 border border-black shrink-0" />
-                    <h3 className="text-xs font-black uppercase tracking-wider text-black dark:text-white truncate">
+                  <div className="flex items-center gap-2 mb-2 pb-2 border-b border-line">
+                    <span className="h-3 w-3 rounded-full bg-marigold border border-line shrink-0" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink truncate">
                       Ready in Vault ({readiness.checklist.filter((i) => i.status === "available").length})
                     </h3>
                   </div>
 
                   <div className="space-y-2.5">
                     {readiness.checklist.filter((i) => i.status === "available").length === 0 ? (
-                      <div className="p-4 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 text-xs text-black/60 dark:text-white/60 font-medium">
+                      <div className="p-4 rounded-xl bg-paper-2 border border-line text-xs text-ink font-medium">
                         No documents for this scheme uploaded yet.
                       </div>
                     ) : (
@@ -497,12 +497,12 @@ export function VaultScreen() {
                         .map((item, idx) => (
                           <div
                             key={idx}
-                            className="p-3.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500/40 flex items-start gap-3 shadow-[2px_2px_0px_#000] min-w-0 overflow-hidden"
+                            className="p-3.5 rounded-xl bg-surface border border-line flex items-start gap-3 min-w-0 overflow-hidden"
                           >
-                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="h-4 w-4 text-forest shrink-0 mt-0.5" />
                             <div className="flex-1 flex flex-col gap-0.5 min-w-0">
-                              <span className="font-black text-black dark:text-white text-xs break-words">{item.document_name}</span>
-                              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono font-bold truncate">
+                              <span className="font-semibold text-ink text-xs break-words">{item.document_name}</span>
+                              <span className="text-[10px] text-forest font-mono font-bold truncate">
                                 Attached: {item.matched_vault_document_name}
                               </span>
                             </div>
@@ -514,17 +514,17 @@ export function VaultScreen() {
 
                 {/* Missing Documents Section */}
                 <div className="space-y-3 min-w-0">
-                  <div className="flex items-center gap-2 mb-2 pb-2 border-b-2 border-black dark:border-rose-500/30">
-                    <span className="h-3 w-3 rounded-full bg-rose-500 border border-black shrink-0" />
-                    <h3 className="text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400 truncate">
+                  <div className="flex items-center gap-2 mb-2 pb-2 border-b border-line">
+                    <span className="h-3 w-3 rounded-full bg-sari border border-line shrink-0" />
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-sari truncate">
                       Missing Documents ({readiness.checklist.filter((i) => i.status === "missing").length})
                     </h3>
                   </div>
 
                   <div className="space-y-2.5">
                     {readiness.checklist.filter((i) => i.status === "missing").length === 0 ? (
-                      <div className="p-4 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 border-2 border-black dark:border-emerald-500 text-xs text-black dark:text-emerald-300 font-black flex items-center gap-2 shadow-[2px_2px_0px_#000]">
-                        <Sparkles className="h-4 w-4 text-emerald-600 shrink-0" />
+                      <div className="p-4 rounded-xl bg-leaf/10 border border-line text-xs text-ink font-semibold flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-forest shrink-0" />
                         <span>All required documents are present in your vault!</span>
                       </div>
                     ) : (
@@ -533,13 +533,13 @@ export function VaultScreen() {
                         .map((item, idx) => (
                           <div
                             key={idx}
-                            className="p-3.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-rose-500/40 flex items-center justify-between gap-3 shadow-[2px_2px_0px_#000] min-w-0"
+                            className="p-3.5 rounded-xl bg-surface border border-line flex items-center justify-between gap-3 min-w-0"
                           >
                             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                              <AlertCircle className="h-4 w-4 text-rose-500 shrink-0" />
+                              <AlertCircle className="h-4 w-4 text-sari shrink-0" />
                               <div className="flex flex-col min-w-0">
-                                <span className="font-black text-black dark:text-white text-xs break-words">{item.document_name}</span>
-                                <span className="text-[10px] text-black/60 dark:text-white/60 font-bold uppercase tracking-wider mt-0.5 truncate">
+                                <span className="font-semibold text-ink text-xs break-words">{item.document_name}</span>
+                                <span className="text-[10px] text-ink font-bold uppercase tracking-wider mt-0.5 truncate">
                                   {item.is_mandatory ? "Mandatory" : "Optional"}
                                 </span>
                               </div>
@@ -570,14 +570,14 @@ export function VaultScreen() {
         {/* 4. Upload Document Form Card */}
         <div ref={uploadSectionRef}>
           <NbCard className="p-6 sm:p-8 lg:p-10 space-y-6 max-w-full">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-black dark:border-emerald-500/30 pb-4 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-line pb-4 gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-emerald-400 text-black border-2 border-black flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">
+                <div className="h-10 w-10 rounded-xl bg-marigold text-ink border border-line flex items-center justify-center shrink-0">
                   <UploadCloud className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-black dark:text-white">Upload to Secure Vault</h2>
-                  <p className="text-[11px] text-black/60 dark:text-white/60 font-mono font-bold mt-0.5 uppercase tracking-wider">
+                  <h2 className="text-xl font-semibold text-ink">Upload to Secure Vault</h2>
+                  <p className="text-[11px] text-ink font-mono font-bold mt-0.5 uppercase tracking-wider">
                     Max 10MB • PDF, JPG, PNG
                   </p>
                 </div>
@@ -585,15 +585,15 @@ export function VaultScreen() {
             </div>
 
             {uploadError && (
-              <div className="p-3.5 rounded-xl bg-rose-100 dark:bg-rose-950/40 border-2 border-black dark:border-rose-500 text-black dark:text-white text-xs font-bold flex items-center gap-2 shadow-[2px_2px_0px_#000]">
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+              <div className="p-3.5 rounded-xl bg-sari/10 border border-line text-ink text-xs font-bold flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 text-sari" />
                 <span>{uploadError}</span>
               </div>
             )}
 
             {uploadSuccess && (
-              <div className="p-3.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 border-2 border-black dark:border-emerald-500 text-black dark:text-white text-xs font-bold flex items-center gap-2 shadow-[2px_2px_0px_#000]">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              <div className="p-3.5 rounded-xl bg-leaf/10 border border-line text-ink text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-forest" />
                 <span>{uploadSuccess}</span>
               </div>
             )}
@@ -601,14 +601,14 @@ export function VaultScreen() {
             <form onSubmit={handleUpload} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-wider text-black dark:text-white">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-ink">
                     Document Type *
                   </label>
                   <div className="relative">
                     <select
                       value={selectedDocType}
                       onChange={(e) => setSelectedDocType(e.target.value)}
-                      className="w-full h-11 pl-4 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500 text-black dark:text-white text-xs font-black focus:outline-none cursor-pointer transition-all appearance-none shadow-[2px_2px_0px_#000]"
+                      className="w-full h-11 pl-4 pr-10 rounded-xl bg-surface border border-line text-ink text-xs font-semibold focus:outline-none cursor-pointer transition-all appearance-none"
                     >
                       {DOCUMENT_TYPES.map((dt) => (
                         <option key={dt.value} value={dt.value}>
@@ -616,13 +616,13 @@ export function VaultScreen() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-black dark:text-white pointer-events-none shrink-0" />
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink pointer-events-none shrink-0" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black uppercase tracking-wider text-black dark:text-white">
-                    Masked ID Number <span className="text-black/50 dark:text-white/50 font-medium normal-case">(Optional)</span>
+                  <label className="text-xs font-semibold uppercase tracking-wider text-ink">
+                    Masked ID Number <span className="text-ink font-medium normal-case">(Optional)</span>
                   </label>
                   <NbInput
                     type="text"
@@ -634,13 +634,13 @@ export function VaultScreen() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t-2 border-black dark:border-emerald-500/30">
+              <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 border-t border-line">
                 <input
                   type="file"
                   ref={fileInputRef}
                   required
                   accept="image/*,.pdf"
-                  className="w-full text-xs font-bold text-black/70 dark:text-white/70 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-2 file:border-black file:text-xs file:font-black file:bg-emerald-400 file:text-black hover:file:bg-emerald-300 cursor-pointer file:transition-all file:shadow-[2px_2px_0px_#000]"
+                  className="w-full text-xs font-bold text-ink file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border file:border-line file:text-xs file:font-semibold file:bg-marigold file:text-ink hover:file:bg-marigold cursor-pointer file:transition-all"
                 />
 
                 <NbButton
@@ -660,12 +660,12 @@ export function VaultScreen() {
         {/* 5. User's Vault Documents Grid */}
         <div ref={docsListRef}>
           <NbCard className="p-6 sm:p-8 lg:p-10 space-y-6 max-w-full">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-black dark:border-emerald-500/30 pb-4 gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-line pb-4 gap-4">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white border-2 border-black dark:border-emerald-500/40 flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000]">
+                <div className="h-10 w-10 rounded-xl bg-paper-2 text-ink border border-line flex items-center justify-center shrink-0">
                   <BookOpen className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-black text-black dark:text-white">
+                <h2 className="text-xl font-semibold text-ink">
                   Your Vault Documents ({documents.length})
                 </h2>
               </div>
@@ -683,17 +683,17 @@ export function VaultScreen() {
             </div>
 
             {loadingDocs ? (
-              <div className="py-16 text-center text-black/60 dark:text-white/60 text-xs font-bold flex flex-col items-center gap-3">
-                <div className="h-8 w-8 border-4 border-black/20 dark:border-white/20 border-t-emerald-500 rounded-full animate-spin" />
+              <div className="py-16 text-center text-ink text-xs font-bold flex flex-col items-center gap-3">
+                <div className="h-8 w-8 border-4 border-line border-t-marigold rounded-full animate-spin" />
                 Loading vault items...
               </div>
             ) : documents.length === 0 ? (
-              <div className="py-16 text-center flex flex-col items-center gap-3 border-2 border-dashed border-black/40 dark:border-white/40 rounded-2xl bg-[#F4EFEA] dark:bg-[#0B120E] p-8">
-                <FolderLock className="h-12 w-12 text-black/30 dark:text-white/30 mb-2" />
-                <span className="text-lg font-black text-black dark:text-white">
+              <div className="py-16 text-center flex flex-col items-center gap-3 border border-dashed border-line rounded-2xl bg-paper-2 p-8">
+                <FolderLock className="h-12 w-12 text-ink mb-2" />
+                <span className="text-lg font-semibold text-ink">
                   Your Document Vault is empty
                 </span>
-                <span className="text-xs text-black/60 dark:text-white/60 max-w-md leading-relaxed font-medium">
+                <span className="text-xs text-ink max-w-md leading-relaxed font-medium">
                   Upload your Aadhaar Card, PAN Card, or Income Certificate above to automatically evaluate your scheme application readiness.
                 </span>
                 <NbButton
@@ -718,13 +718,13 @@ export function VaultScreen() {
                       className="p-5 flex flex-col justify-between gap-4 group min-w-0 overflow-hidden"
                     >
                       <div className="flex items-start gap-4 min-w-0">
-                        <div className="h-12 w-12 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 flex items-center justify-center text-2xl shrink-0 shadow-[2px_2px_0px_#000]">
+                        <div className="h-12 w-12 rounded-xl bg-paper-2 border border-line flex items-center justify-center text-2xl shrink-0">
                           {icon}
                         </div>
 
                         <div className="flex-1 space-y-1 min-w-0">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="text-xs font-black text-black dark:text-white truncate">{doc.document_type}</span>
+                            <span className="text-xs font-semibold text-ink truncate">{doc.document_type}</span>
                             {doc.is_verified && (
                               <NbBadge nbVariant="emerald" className="gap-1 text-[10px] py-0 px-2 shrink-0">
                                 <ShieldCheck className="h-3 w-3" /> Verified
@@ -734,19 +734,19 @@ export function VaultScreen() {
 
                           <div className="flex items-center gap-2 flex-wrap mt-0.5">
                             {doc.document_number_masked && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white font-bold border border-black dark:border-emerald-500/40 truncate max-w-full">
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-paper-2 text-ink font-bold border border-line truncate max-w-full">
                                 {doc.document_number_masked}
                               </span>
                             )}
                           </div>
 
-                          <span className="text-[10px] text-black/60 dark:text-white/60 font-mono block truncate pt-0.5">
-                            {doc.file_name} · <strong className="text-black dark:text-white">{sizeKB} KB</strong>
+                          <span className="text-[10px] text-ink font-mono block truncate pt-0.5">
+                            {doc.file_name} · <strong className="text-ink">{sizeKB} KB</strong>
                           </span>
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                         {doc.download_url ? (
                           <a
                             href={doc.download_url.replace("http://minio:9000", "http://localhost:9000")}
@@ -754,7 +754,7 @@ export function VaultScreen() {
                             rel="noreferrer"
                           >
                             <NbButton nbVariant="outline" size="sm" className="gap-1.5 text-xs py-1">
-                              <Download className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                              <Download className="h-3.5 w-3.5 text-forest" />
                               <span>Download</span>
                             </NbButton>
                           </a>

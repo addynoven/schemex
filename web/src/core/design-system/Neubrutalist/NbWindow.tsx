@@ -8,7 +8,7 @@ export const NbWindow = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'rounded-2xl border-2 border-black dark:border-emerald-500/90 bg-[#FFFDF9] dark:bg-[#131F18] shadow-[5px_5px_0px_0px_#000000] dark:shadow-[5px_5px_0px_0px_#059669] overflow-hidden transition-all',
+      'rounded-[14px] border border-line bg-surface shadow-[0_1px_2px_rgb(31_38_34/0.04)] overflow-hidden',
       className
     )}
     {...props}
@@ -23,7 +23,7 @@ export const NbWindowHeader = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'h-9 px-3.5 bg-[#F4EFEA] dark:bg-[#0B120E] border-b-2 border-black dark:border-emerald-500/90 flex items-center justify-between select-none',
+      'h-10 px-4 bg-paper-2/60 border-b border-line flex items-center justify-between select-none',
       className
     )}
     {...props}
@@ -38,7 +38,7 @@ export const NbWindowTitle = React.forwardRef<
   <span
     ref={ref}
     className={cn(
-      'font-mono text-xs font-black text-black dark:text-emerald-400 flex items-center gap-1.5',
+      'font-mono text-[11px] text-ink-2 flex items-center gap-1.5',
       className
     )}
     {...props}
@@ -54,7 +54,7 @@ export const NbWindowClose = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      'h-5 w-5 rounded-md border-2 border-black dark:border-emerald-500 bg-[#FFFDF9] dark:bg-[#131F18] flex items-center justify-center text-[10px] font-black text-black dark:text-emerald-300 hover:bg-rose-400 dark:hover:bg-rose-600 hover:text-black cursor-pointer transition-colors',
+      'h-6 w-6 rounded-md flex items-center justify-center text-[11px] text-ink-3 hover:bg-ink/5 hover:text-ink cursor-pointer transition-colors',
       className
     )}
     {...props}
@@ -79,7 +79,7 @@ export const NbWindowFooter = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'px-4 py-2.5 bg-[#F4EFEA] dark:bg-[#0B120E] border-t-2 border-black dark:border-emerald-500/90 flex items-center justify-between',
+      'px-4 py-2.5 bg-paper-2/60 border-t border-line flex items-center justify-between',
       className
     )}
     {...props}

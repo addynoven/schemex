@@ -6,6 +6,7 @@ export function middleware(request: NextRequest) {
 
   // Unconditionally allow public routes, static assets, APIs, login & register
   if (
+    pathname === '/' || // landing for visitors; HomeGate shows the advisor when signed in
     pathname.startsWith('/api') ||
     pathname.startsWith('/login') ||
     pathname.startsWith('/privacy') ||
@@ -14,6 +15,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/schemes/') ||
     pathname === '/check' ||
     pathname === '/results' ||
+    pathname === '/support' ||
     pathname.startsWith('/delete-account') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon.ico') ||

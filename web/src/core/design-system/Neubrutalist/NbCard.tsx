@@ -16,7 +16,7 @@ export const NbCard = React.forwardRef<
   <Card
     ref={ref}
     className={cn(
-      'rounded-2xl border-2 border-black dark:border-emerald-500/90 bg-[#FFFDF9] dark:bg-[#131F18] text-slate-900 dark:text-slate-100 shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#059669] transition-all',
+      'rounded-[14px] border border-line bg-surface text-ink shadow-[0_1px_2px_rgb(31_38_34/0.04)] transition-[border-color,box-shadow,transform] duration-200',
       className
     )}
     {...props}
@@ -31,7 +31,7 @@ export const NbCardHeader = React.forwardRef<
   <CardHeader
     ref={ref}
     className={cn(
-      'flex flex-col space-y-1.5 p-5 border-b-2 border-black dark:border-emerald-500/80',
+      'flex flex-col space-y-1.5 p-5 border-b border-line',
       className
     )}
     {...props}
@@ -46,7 +46,7 @@ export const NbCardTitle = React.forwardRef<
   <CardTitle
     ref={ref}
     className={cn(
-      'font-black text-lg leading-tight text-black dark:text-white tracking-tight',
+      'font-serif font-normal text-2xl leading-tight text-ink',
       className
     )}
     {...props}
@@ -61,7 +61,7 @@ export const NbCardDescription = React.forwardRef<
   <CardDescription
     ref={ref}
     className={cn(
-      'text-xs font-semibold text-slate-700 dark:text-slate-300 leading-relaxed',
+      'text-[13px] text-ink-2 leading-relaxed',
       className
     )}
     {...props}

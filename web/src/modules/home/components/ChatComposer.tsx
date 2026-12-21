@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from 'react'
 import {
-  Send,
+  ArrowUp,
   Loader2,
   Mic,
   MicOff,
@@ -12,7 +12,6 @@ import {
   Terminal,
 } from 'lucide-react'
 import { useDevErrorStore } from '@/core/errors/devErrorStore'
-import { NbButton } from '@/core/design-system/Neubrutalist'
 
 interface ChatComposerProps {
   input: string
@@ -40,7 +39,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   serviceErrorMessage,
   onResetServiceBlock,
   onToggleDictation,
-  placeholder = 'Ask about scholarships, housing, healthcare, pensions...',
+  placeholder = 'Ask anything, in English or Hindi…',
   citizenState = 'India',
   autoFocus = false,
   className = '',
@@ -171,15 +170,15 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
     <div className={`w-full ${className} font-sans`}>
       {/* Service Block / Rate Limit Alert Banner */}
       {isServiceBlocked && (
-        <div className="mb-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div role="alert" className="mb-2 p-2.5 rounded-xl bg-sari/[0.07] border border-sari/20 text-sari text-xs flex items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
-            <span className="font-semibold text-rose-900">
-              {serviceErrorMessage || 'AI Service temporarily unavailable'}
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            <span className="font-medium">
+              {serviceErrorMessage || 'The advisor is busy right now. Please try again in a moment.'}
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            {process.env.NODE_ENV !== 'production' && <button
               type="button"
               onClick={() =>
                 openDevError({
@@ -193,16 +192,16 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
                   timestamp: new Date().toISOString(),
                 })
               }
-              className="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-semibold flex items-center gap-1 border border-rose-300 transition-colors cursor-pointer"
+              className="px-2 py-0.5 rounded-lg bg-sari/10 hover:bg-sari/25 text-sari text-[11px] font-semibold flex items-center gap-1 border border-sari/25 transition-colors cursor-pointer"
             >
               <Terminal className="h-3 w-3" />
               <span>Diagnostics</span>
-            </button>
+            </button>}
             {onResetServiceBlock && (
               <button
                 type="button"
                 onClick={onResetServiceBlock}
-                className="px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-paper-3 hover:bg-paper-2 text-ink text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                 title="Reset lock and try sending again"
               >
                 <RotateCcw className="h-3 w-3" />
@@ -213,78 +212,53 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
         </div>
       )}
 
-      {/* Neubrutalist Input Composer */}
-      <div
-        className={`relative rounded-2xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500 shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#059669] transition-all px-3 py-2 flex items-center gap-2`}
-      >
-        {/* Attach Button (Left) */}
-        <button
-          type="button"
-          onClick={() => {
-            window.location.href = '/vault'
-          }}
-          className="h-9 w-9 rounded-xl border-2 border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-emerald-400 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none flex items-center justify-center shrink-0 transition-all cursor-pointer"
-          title="Attach document or open vault"
-        >
-          <Plus className="h-4 w-4 text-black dark:text-emerald-400" />
-        </button>
-
-        {/* Main Text Area */}
+      <div className="rounded-[14px] bg-surface border border-line px-3.5 pt-3.5 pb-3 shadow-[0_12px_30px_-18px_rgb(31_38_34/0.25)] transition-[border-color,box-shadow] duration-150 focus-within:border-ink/20 focus-within:shadow-[0_0_0_4px_rgb(233_169_68/0.14),0_12px_30px_-18px_rgb(31_38_34/0.25)]">
         <textarea
           ref={textareaRef}
-          rows={1}
+          rows={2}
           value={input}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={isStreaming}
-          className="flex-1 bg-transparent border-0 resize-none py-2 px-2 text-sm text-black dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 font-bold focus:outline-none max-h-40 leading-relaxed disabled:opacity-50"
+          aria-label="Ask the advisor"
+          className="w-full min-h-[52px] max-h-40 bg-transparent border-0 resize-none text-[14.5px] leading-relaxed text-ink placeholder:text-ink-3 outline-none disabled:opacity-60"
         />
-
-        {/* Right Actions: Mic & Send */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 mt-1">
+          <a
+            href="/vault"
+            className="h-8 w-8 grid place-items-center rounded-[9px] border border-line text-ink-2 hover:text-ink hover:bg-paper-2 transition-colors"
+            title="Add a document to your vault"
+            aria-label="Add a document to your vault"
+          >
+            <Plus className="h-4 w-4" />
+          </a>
+          <span className="flex-1" />
           {(isSpeechSupported || onToggleDictation) && (
             <button
               type="button"
               onClick={handleToggleDictation}
-              className={`h-9 w-9 rounded-xl border-2 border-black dark:border-emerald-500 flex items-center justify-center transition-all cursor-pointer ${
-                activeDictating
-                  ? 'bg-rose-400 text-black shadow-[2px_2px_0px_0px_#000000] animate-pulse'
-                  : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-emerald-400 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none'
+              aria-pressed={activeDictating}
+              className={`h-8 w-8 grid place-items-center rounded-[9px] border transition-colors ${
+                activeDictating ? 'bg-sari text-white border-sari animate-pulse' : 'border-line text-ink-2 hover:text-ink hover:bg-paper-2'
               }`}
-              title={activeDictating ? 'Stop listening' : 'Speak to input text'}
+              title={activeDictating ? 'Stop listening' : 'Speak (Hindi or English)'}
+              aria-label={activeDictating ? 'Stop listening' : 'Speak your question'}
             >
-              {activeDictating ? <MicOff className="h-4 w-4 text-black" /> : <Mic className="h-4 w-4 text-black dark:text-emerald-400" />}
+              {activeDictating ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </button>
           )}
-
-          <NbButton
+          <button
             type="button"
             onClick={handleSendAction}
             disabled={!canSend}
-            nbVariant="primary"
-            size="sm"
-            className="h-9 px-3.5"
-            title={canSend ? 'Send message' : 'Type a message to send'}
+            className="h-8 w-8 grid place-items-center rounded-[9px] bg-deep text-white transition-[transform,opacity] active:scale-95 disabled:opacity-40"
+            title={canSend ? 'Send' : 'Type a question to send'}
+            aria-label="Send"
           >
-            {isStreaming ? (
-              <Loader2 className="h-4 w-4 animate-spin text-black" />
-            ) : (
-              <>
-                <span className="hidden sm:inline text-xs font-black">Send</span>
-                <Send className="h-3.5 w-3.5 text-black" />
-              </>
-            )}
-          </NbButton>
+            {isStreaming ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
+          </button>
         </div>
-      </div>
-
-      {/* Helpful Hint Subtitle */}
-      <div className="flex items-center justify-between text-[11px] font-bold text-slate-800 dark:text-slate-300 mt-2.5 px-1">
-        <span>Press <strong className="text-black dark:text-white font-black underline decoration-emerald-500 decoration-2">Enter</strong> to send · <strong className="text-black dark:text-white font-black">Shift+Enter</strong> for newline</span>
-        <span className="font-mono text-[10px] text-black dark:text-emerald-400">
-          :: Deterministic Engine
-        </span>
       </div>
     </div>
   )

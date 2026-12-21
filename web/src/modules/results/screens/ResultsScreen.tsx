@@ -43,9 +43,9 @@ export function ResultsScreen() {
       <AppLayout>
         <div className="max-w-xl mx-auto py-16 px-4">
           <NbCard className="p-8 text-center flex flex-col items-center gap-4">
-            <AlertCircle className="h-12 w-12 text-black/40 dark:text-white/40 mb-2" />
-            <h2 className="text-xl font-black text-black dark:text-white uppercase tracking-wider">No Evaluation Found</h2>
-            <p className="text-xs text-black/70 dark:text-white/70 font-medium">
+            <AlertCircle className="h-12 w-12 text-ink mb-2" />
+            <h2 className="text-xl font-semibold text-ink uppercase tracking-wider">No Evaluation Found</h2>
+            <p className="text-xs text-ink font-medium">
               Please fill out the eligibility form first to see your personalized scheme matches.
             </p>
             <Link to="/check" className="mt-2">
@@ -86,11 +86,11 @@ export function ResultsScreen() {
 
         {/* 1. Pipeline Audit & Breadcrumb Tracker */}
         <NbCard className="p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b-2 border-black dark:border-emerald-500/30">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-line">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
                 <NbBadge nbVariant="emerald" className="gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-700 animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-forest animate-ping" />
                   Verified Citizen Match
                 </NbBadge>
                 <NbBadge nbVariant="outline">
@@ -100,10 +100,10 @@ export function ResultsScreen() {
                   ID: KA-HSN-99824
                 </NbBadge>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-black dark:text-white tracking-tight leading-tight">
-                You qualify for <span className="text-emerald-600 dark:text-emerald-400">{report.eligible_count} schemes</span>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-ink tracking-tight leading-tight">
+                You qualify for <span className="text-forest">{report.eligible_count} schemes</span>
               </h1>
-              <p className="text-sm text-black/75 dark:text-white/75 max-w-3xl font-medium leading-relaxed">
+              <p className="text-sm text-ink max-w-3xl font-medium leading-relaxed">
                 We compared your verified profile with official state & central welfare rules. All required criteria are matched with zero pending paperwork.
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -111,10 +111,10 @@ export function ResultsScreen() {
                   <CheckCircle2 className="h-3.5 w-3.5" /> Ready to Claim Immediately
                 </NbBadge>
                 <NbBadge nbVariant="outline" className="gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Zero Complex Paperwork
+                  <Sparkles className="h-3.5 w-3.5 text-forest" /> Zero Complex Paperwork
                 </NbBadge>
                 <NbBadge nbVariant="outline" className="gap-1.5">
-                  <Landmark className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Direct to Bank DBT
+                  <Landmark className="h-3.5 w-3.5 text-forest" /> Direct to Bank DBT
                 </NbBadge>
               </div>
             </div>
@@ -122,18 +122,18 @@ export function ResultsScreen() {
             <div className="flex flex-col gap-3 shrink-0 w-full lg:w-auto">
               <Link to="/check">
                 <NbButton nbVariant="outline" className="gap-2 w-full lg:w-auto">
-                  <RotateCcw className="h-4 w-4 text-black/60 dark:text-white/60" />
+                  <RotateCcw className="h-4 w-4 text-ink" />
                   <span>Edit Profile Facts</span>
                 </NbButton>
               </Link>
             </div>
           </div>
-          <div className="pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-black/70 dark:text-white/70">
+          <div className="pt-4 flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-ink">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-black" />
+              <span className="w-2.5 h-2.5 rounded-full bg-marigold border border-line" />
               <span>Eligibility audit complete ({report.total_evaluated} schemes processed)</span>
             </div>
-            <span className="font-mono text-emerald-700 dark:text-emerald-400 font-black">Matched against official eligibility text</span>
+            <span className="font-mono text-forest font-semibold">Matched against official eligibility text</span>
           </div>
         </NbCard>
 
@@ -143,22 +143,22 @@ export function ResultsScreen() {
             onClick={() => setActiveTab('eligible')}
             className={`p-6 transition-all flex flex-col justify-between cursor-pointer group ${
               activeTab === 'eligible'
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-black dark:border-emerald-500 shadow-[4px_4px_0px_#000]'
-                : 'hover:translate-x-[-1px] hover:translate-y-[-1px]'
+                ? 'bg-leaf/10 border-line '
+                : ' '
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className={`text-xs font-black uppercase tracking-wider ${activeTab === 'eligible' ? 'text-emerald-800 dark:text-emerald-300' : 'text-black/60 dark:text-white/60'}`}>Ready to Claim Now</span>
-              <div className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center ${activeTab === 'eligible' ? 'bg-emerald-400 text-black shadow-[2px_2px_0px_#000]' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}>
+              <span className={`text-xs font-semibold uppercase tracking-wider ${activeTab === 'eligible' ? 'text-forest ' : 'text-ink '}`}>Ready to Claim Now</span>
+              <div className={`w-10 h-10 rounded-xl border border-line flex items-center justify-center ${activeTab === 'eligible' ? 'bg-marigold text-ink ' : 'bg-paper-2 text-ink '}`}>
                 <BadgeCheck className="h-5 w-5" />
               </div>
             </div>
             <div className="my-4">
-              <div className="text-3xl font-black text-black dark:text-white">{report.eligible_count} <span className="text-xl text-emerald-600 dark:text-emerald-400">Schemes</span></div>
-              <p className="text-xs text-black/70 dark:text-white/70 mt-1 font-medium">Every official criterion matched your profile.</p>
+              <div className="text-3xl font-semibold text-ink">{report.eligible_count} <span className="text-xl text-forest">Schemes</span></div>
+              <p className="text-xs text-ink mt-1 font-medium">Every official criterion matched your profile.</p>
             </div>
-            <div className="text-xs font-black text-emerald-700 dark:text-emerald-400 pt-3 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between">
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500 border border-black" /> Pre-filled & ready</span>
+            <div className="text-xs font-semibold text-forest pt-3 border-t border-line flex items-center justify-between">
+              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-marigold border border-line" /> Pre-filled & ready</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
           </NbCard>
@@ -167,21 +167,21 @@ export function ResultsScreen() {
             onClick={() => setActiveTab('nearly_eligible')}
             className={`p-6 transition-all flex flex-col justify-between cursor-pointer group ${
               activeTab === 'nearly_eligible'
-                ? 'bg-amber-50 dark:bg-amber-950/40 border-black dark:border-amber-500 shadow-[4px_4px_0px_#000]'
-                : 'hover:translate-x-[-1px] hover:translate-y-[-1px]'
+                ? 'bg-mustard/15 border-line '
+                : ' '
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className={`text-xs font-black uppercase tracking-wider ${activeTab === 'nearly_eligible' ? 'text-amber-800 dark:text-amber-300' : 'text-black/60 dark:text-white/60'}`}>Unlock With 1 Doc</span>
-              <div className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center ${activeTab === 'nearly_eligible' ? 'bg-amber-400 text-black shadow-[2px_2px_0px_#000]' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}>
+              <span className={`text-xs font-semibold uppercase tracking-wider ${activeTab === 'nearly_eligible' ? 'text-ink ' : 'text-ink '}`}>Unlock With 1 Doc</span>
+              <div className={`w-10 h-10 rounded-xl border border-line flex items-center justify-center ${activeTab === 'nearly_eligible' ? 'bg-mustard/40 text-ink ' : 'bg-paper-2 text-ink '}`}>
                 <FileCheck className="h-5 w-5" />
               </div>
             </div>
             <div className="my-4">
-              <div className="text-3xl font-black text-amber-700 dark:text-amber-400">{report.nearly_eligible_count} <span className="text-xl text-black dark:text-white">Schemes</span></div>
-              <p className="text-xs text-black/70 dark:text-white/70 mt-1 font-medium">Potential unlockable with missing vault document.</p>
+              <div className="text-3xl font-semibold text-earth">{report.nearly_eligible_count} <span className="text-xl text-ink">Schemes</span></div>
+              <p className="text-xs text-ink mt-1 font-medium">Potential unlockable with missing vault document.</p>
             </div>
-            <div className="text-xs font-black text-amber-700 dark:text-amber-400 pt-3 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div className="text-xs font-semibold text-earth pt-3 border-t border-line flex items-center justify-between">
               <span>Instant 1-Click Vault Sync</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
@@ -191,21 +191,21 @@ export function ResultsScreen() {
             onClick={() => setActiveTab('all')}
             className={`p-6 transition-all flex flex-col justify-between cursor-pointer group ${
               activeTab === 'all'
-                ? 'bg-[#F4EFEA] dark:bg-[#0B120E] border-black dark:border-white/40 shadow-[4px_4px_0px_#000]'
-                : 'hover:translate-x-[-1px] hover:translate-y-[-1px]'
+                ? 'bg-paper-2 border-line '
+                : ' '
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className={`text-xs font-black uppercase tracking-wider ${activeTab === 'all' ? 'text-black dark:text-white' : 'text-black/60 dark:text-white/60'}`}>All Evaluated Schemes</span>
-              <div className={`w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center ${activeTab === 'all' ? 'bg-black text-white dark:bg-white dark:text-black shadow-[2px_2px_0px_#000]' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}>
+              <span className={`text-xs font-semibold uppercase tracking-wider ${activeTab === 'all' ? 'text-ink ' : 'text-ink '}`}>All Evaluated Schemes</span>
+              <div className={`w-10 h-10 rounded-xl border border-line flex items-center justify-center ${activeTab === 'all' ? 'bg-ink text-white ' : 'bg-paper-2 text-ink '}`}>
                 <ShieldAlert className="h-5 w-5" />
               </div>
             </div>
             <div className="my-4">
-              <div className="text-3xl font-black text-black dark:text-white">{report.total_evaluated}</div>
-              <p className="text-xs text-black/70 dark:text-white/70 mt-1 font-medium">Full diagnostic breakdown of all evaluated criteria.</p>
+              <div className="text-3xl font-semibold text-ink">{report.total_evaluated}</div>
+              <p className="text-xs text-ink mt-1 font-medium">Full diagnostic breakdown of all evaluated criteria.</p>
             </div>
-            <div className="text-xs font-black text-black/70 dark:text-white/70 pt-3 border-t-2 border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div className="text-xs font-semibold text-ink pt-3 border-t border-line flex items-center justify-between">
               <span>View full audit logs</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>
@@ -219,7 +219,7 @@ export function ResultsScreen() {
               type="button"
               onClick={() => setActiveTab(key)}
               aria-pressed={activeTab === key}
-              className={`px-3 py-1.5 rounded-xl border-2 border-black text-xs font-black ${activeTab === key ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}
+              className={`px-3 py-1.5 rounded-xl border border-line text-xs font-semibold ${activeTab === key ? 'bg-ink text-white ' : 'bg-paper-2 text-ink '}`}
             >
               {label} ({n})
             </button>
@@ -235,10 +235,10 @@ export function ResultsScreen() {
             <div className="flex flex-col gap-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  {activeTab === 'eligible' && <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />}
-                  {activeTab === 'nearly_eligible' && <AlertCircle className="h-5 w-5 text-amber-500" />}
-                  {activeTab === 'all' && <ShieldAlert className="h-5 w-5 text-black/60 dark:text-white/60" />}
-                  <h2 className="text-lg font-black text-black dark:text-white uppercase tracking-wider">
+                  {activeTab === 'eligible' && <CheckCircle2 className="h-5 w-5 text-forest" />}
+                  {activeTab === 'nearly_eligible' && <AlertCircle className="h-5 w-5 text-earth" />}
+                  {activeTab === 'all' && <ShieldAlert className="h-5 w-5 text-ink" />}
+                  <h2 className="text-lg font-semibold text-ink uppercase tracking-wider">
                     {activeTab === 'eligible' ? 'Ready to Claim Immediately' : activeTab === 'nearly_eligible' ? 'Nearly Eligible Schemes' : 'All Evaluated Schemes'} ({displayedSchemes.length})
                   </h2>
                 </div>
@@ -251,7 +251,7 @@ export function ResultsScreen() {
 
               {displayedSchemes.length === 0 ? (
                 <NbCard className="p-12 text-center">
-                  <p className="text-black/60 dark:text-white/60 text-xs font-bold">No schemes in this category.</p>
+                  <p className="text-ink text-xs font-bold">No schemes in this category.</p>
                 </NbCard>
               ) : (
                 displayedSchemes.map((scheme) => {
@@ -262,7 +262,7 @@ export function ResultsScreen() {
                     <NbCard key={scheme.scheme_id} className="p-6 sm:p-7 flex flex-col gap-4">
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                         <div className="flex items-start gap-4 flex-1">
-                          <div className={`w-12 h-12 rounded-xl border-2 border-black flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#000] ${is100 ? 'bg-emerald-400 text-black' : isNearly ? 'bg-amber-400 text-black' : 'bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white'}`}>
+                          <div className={`w-12 h-12 rounded-xl border border-line flex items-center justify-center shrink-0  ${is100 ? 'bg-marigold text-ink' : isNearly ? 'bg-mustard/40 text-ink' : 'bg-paper-2 text-ink '}`}>
                             <Landmark className="h-6 w-6" />
                           </div>
                           <div>
@@ -292,39 +292,39 @@ export function ResultsScreen() {
                                 {scheme.state === 'ALL_INDIA' ? 'National Scheme' : scheme.state}
                               </NbBadge>
                             </div>
-                            <h3 className="text-lg font-black text-black dark:text-white leading-tight">{scheme.scheme_name}</h3>
-                            <p className="text-xs text-black/60 dark:text-white/60 font-bold mt-1">{scheme.ministry}</p>
+                            <h3 className="text-lg font-semibold text-ink leading-tight">{scheme.scheme_name}</h3>
+                            <p className="text-xs text-ink font-bold mt-1">{scheme.ministry}</p>
                           </div>
                         </div>
                       </div>
 
-                      <div className="bg-[#F4EFEA] dark:bg-[#0B120E] p-4 rounded-xl border-2 border-black dark:border-emerald-500/40">
-                        <p className="text-xs font-semibold text-black/80 dark:text-white/80 leading-relaxed">
+                      <div className="bg-paper-2 p-4 rounded-xl border border-line">
+                        <p className="text-xs font-semibold text-ink leading-relaxed">
                           {scheme.summary_reason}
                         </p>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
                         {scheme.passed_criteria.map((c) => (
-                          <span key={c.field} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/40 border border-black dark:border-emerald-500 text-black dark:text-emerald-300 text-[11px] font-bold">
-                            <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                          <span key={c.field} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-leaf/10 border border-line text-ink text-[11px] font-bold">
+                            <CheckCircle2 className="h-3 w-3 text-forest" />
                             {c.reason}
                           </span>
                         ))}
                         {scheme.failed_criteria.map((c) => (
-                          <span key={c.field} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/40 border border-black dark:border-rose-500 text-black dark:text-rose-300 text-[11px] font-bold">
-                            <AlertCircle className="h-3 w-3 text-rose-600" />
+                          <span key={c.field} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sari/10 border border-line text-ink text-[11px] font-bold">
+                            <AlertCircle className="h-3 w-3 text-sari" />
                             {c.reason}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-2 pt-4 border-t-2 border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div className="flex items-center gap-2 text-xs font-black text-emerald-700 dark:text-emerald-400">
+                      <div className="mt-2 pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-forest">
                           {is100 ? (
-                            <><Sparkles className="h-4 w-4 text-amber-500" /> Form Pre-filled • Ready to Apply</>
+                            <><Sparkles className="h-4 w-4 text-earth" /> Form Pre-filled • Ready to Apply</>
                           ) : isNearly ? (
-                            <><FileCheck className="h-4 w-4 text-amber-600" /> Missing Vault Document Required</>
+                            <><FileCheck className="h-4 w-4 text-earth" /> Missing Vault Document Required</>
                           ) : null}
                         </div>
 
@@ -356,10 +356,10 @@ export function ResultsScreen() {
           {/* RIGHT COLUMN: Detailed Action Terminal (5 Cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6 sticky top-24 pb-12">
             <NbCard className="p-6 sm:p-7">
-              <div className="flex items-center justify-between pb-4 border-b-2 border-black dark:border-emerald-500/30">
+              <div className="flex items-center justify-between pb-4 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-                  <h3 className="text-base font-black text-black dark:text-white uppercase tracking-wider">What Happens Next</h3>
+                  <CheckCircle2 className="h-5 w-5 text-forest" />
+                  <h3 className="text-base font-semibold text-ink uppercase tracking-wider">What Happens Next</h3>
                 </div>
                 <NbBadge nbVariant="sky" className="text-[10px]">
                   3 Quick Steps
@@ -367,24 +367,24 @@ export function ResultsScreen() {
               </div>
 
               <div className="space-y-3 pt-5">
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-2 border-black dark:border-emerald-500/40 shadow-[2px_2px_0px_#000]">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-400 text-black border border-black flex items-center justify-center font-mono text-xs font-black shrink-0">1</div>
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-leaf/10 border border-line">
+                  <div className="w-7 h-7 rounded-lg bg-marigold text-ink border border-line flex items-center justify-center font-mono text-xs font-semibold shrink-0">1</div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-black text-black dark:text-white">Apply on Official Portal</p>
-                      <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 font-bold">~2 mins</span>
+                      <p className="text-xs font-semibold text-ink">Apply on Official Portal</p>
+                      <span className="font-mono text-[10px] text-forest font-bold">~2 mins</span>
                     </div>
-                    <p className="text-[11px] text-black/70 dark:text-white/70 mt-0.5 font-medium leading-relaxed">Visit the official portal link to complete your application.</p>
+                    <p className="text-[11px] text-ink mt-0.5 font-medium leading-relaxed">Visit the official portal link to complete your application.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 shadow-[2px_2px_0px_#000]">
-                  <div className="w-7 h-7 rounded-lg bg-[#FFFDF9] dark:bg-[#131F18] border border-black text-black dark:text-white flex items-center justify-center font-mono text-xs font-black shrink-0">2</div>
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-paper-2 border border-line">
+                  <div className="w-7 h-7 rounded-lg bg-surface border border-line text-ink flex items-center justify-center font-mono text-xs font-semibold shrink-0">2</div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-black text-black dark:text-white">Log Application Record</p>
+                      <p className="text-xs font-semibold text-ink">Log Application Record</p>
                     </div>
-                    <p className="text-[11px] text-black/70 dark:text-white/70 mt-0.5 font-medium leading-relaxed">Save your self-reported acknowledgment in Scheme AI for personal tracking.</p>
+                    <p className="text-[11px] text-ink mt-0.5 font-medium leading-relaxed">Save your self-reported acknowledgment in Scheme AI for personal tracking.</p>
                     <Link to="/tracking" className="mt-2.5 inline-block">
                       <NbButton nbVariant="outline" size="sm" className="text-[11px] py-1 px-3 gap-1">
                         <span>Open Application Log</span>
@@ -394,14 +394,14 @@ export function ResultsScreen() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 shadow-[2px_2px_0px_#000]">
-                  <div className="w-7 h-7 rounded-lg bg-[#FFFDF9] dark:bg-[#131F18] border border-black text-black dark:text-white flex items-center justify-center font-mono text-xs font-black shrink-0">3</div>
+                <div className="flex items-start gap-3 p-3.5 rounded-xl bg-paper-2 border border-line">
+                  <div className="w-7 h-7 rounded-lg bg-surface border border-line text-ink flex items-center justify-center font-mono text-xs font-semibold shrink-0">3</div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-black text-black dark:text-white">Vault Document Security</p>
+                      <p className="text-xs font-semibold text-ink">Vault Document Security</p>
                       <NbBadge nbVariant="outline" className="text-[10px] py-0 px-1.5">Vault</NbBadge>
                     </div>
-                    <p className="text-[11px] text-black/70 dark:text-white/70 mt-0.5 font-medium leading-relaxed">Ensure required documents remain uploaded in your Citizen Vault for quick access.</p>
+                    <p className="text-[11px] text-ink mt-0.5 font-medium leading-relaxed">Ensure required documents remain uploaded in your Citizen Vault for quick access.</p>
                   </div>
                 </div>
               </div>

@@ -2,138 +2,100 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* v2 "yellow": colours of the pointillist countryside. */
+@theme {
+  --color-paper: #f6f3ec;
+  --color-paper-2: #efe9dc;
+  --color-paper-3: #e8e2d3;
+  --color-surface: #fffdf8;
+  --color-ink: #1f2622;
+  --color-ink-2: #555d58;
+  --color-ink-3: #8a908b;
+  --color-line: rgb(31 38 34 / 0.1);
+  --color-mustard: #e7bf4f;
+  --color-marigold: #e9a944;
+  --color-earth: #c98a3a;
+  --color-leaf: #5f9450;
+  --color-leaf-2: #7fae5a;
+  --color-forest: #2f6b45;
+  --color-river: #8fb3b4;
+  --color-sari: #b33a3a;
+  --color-link: #3d5fa8;
+  --color-deep: #243323;
+  --color-deep-2: #2d3f2b;
+  --color-deep-3: #1c2a1c;
+  --color-on-deep: #f3efe4;
+  --color-on-deep-2: #b7bfa9;
+  --color-on-deep-3: #85907d;
+  --font-sans: var(--font-geist), var(--font-devanagari), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 158 75% 22%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 158 75% 22%;
+    --background: 42 45% 95%;
+    --foreground: 150 10% 13%;
+    --card: 40 100% 99%;
+    --card-foreground: 150 10% 13%;
+    --popover: 40 100% 99%;
+    --popover-foreground: 150 10% 13%;
+    --primary: 110 17% 17%;
+    --primary-foreground: 42 45% 95%;
+    --secondary: 40 37% 90%;
+    --secondary-foreground: 150 10% 13%;
+    --muted: 40 37% 90%;
+    --muted-foreground: 150 4% 35%;
+    --accent: 37 79% 59%;
+    --accent-foreground: 150 10% 13%;
+    --destructive: 0 51% 46%;
+    --destructive-foreground: 42 45% 95%;
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 37 79% 59%;
     --radius: 0.75rem;
   }
-
-  .dark {
-    --background: 156 30% 4%;
-    --foreground: 210 40% 98%;
-    --card: 156 25% 7%;
-    --card-foreground: 210 40% 98%;
-    --popover: 156 25% 7%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 158 65% 35%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 156 20% 11%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 156 20% 11%;
-    --muted-foreground: 156 15% 65%;
-    --accent: 156 20% 11%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 156 20% 15%;
-    --input: 156 20% 15%;
-    --ring: 158 65% 35%;
-  }
 }
+
+html { color-scheme: light; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #F4EFEA;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #111111;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 150ms ease, color 150ms ease;
+  text-rendering: optimizeLegibility;
 }
 
-.dark body {
-  background-color: #0B120E;
-  background-image:
-    linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #F8FAFC;
+::selection { background: rgb(233 169 68 / 0.35); color: var(--color-ink); }
+
+.font-serif { letter-spacing: -0.015em; }
+
+/* Quiet scrollbars inside panels */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Neubrutalism Design System Tokens */
-.nb-window {
-  background-color: #FFFDF9;
-  border: 2px solid #111111;
-  border-radius: 1rem;
-  box-shadow: 4px 4px 0px 0px #111111;
-  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.dark .nb-window {
-  background-color: #131F18;
-  border-color: #10B981;
-  box-shadow: 4px 4px 0px 0px #059669;
-}
-
-.nb-card {
-  background-color: #FFFDF9;
-  border: 2px solid #111111;
+/* ---- Legacy neubrutalist surfaces, softened to the v2 look (still used by a few screens) ---- */
+.nb-window, .nb-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
   border-radius: 0.875rem;
-  box-shadow: 3px 3px 0px 0px #111111;
-  transition: all 150ms ease;
+  box-shadow: 0 1px 2px rgb(31 38 34 / 0.04);
 }
-.dark .nb-card {
-  background-color: #131F18;
-  border-color: #10B981;
-  box-shadow: 3px 3px 0px 0px #059669;
-}
-
 .nb-btn {
-  border: 2px solid #111111;
-  border-radius: 0.75rem;
-  box-shadow: 3px 3px 0px 0px #111111;
-  font-weight: 700;
-  transition: all 120ms ease;
+  border: 1px solid var(--color-line);
+  border-radius: 0.625rem;
+  font-weight: 500;
+  transition: background-color 150ms ease, transform 120ms ease;
 }
-.nb-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px 0px #111111;
-}
-.nb-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #111111;
-}
-.dark .nb-btn {
-  border-color: #10B981;
-  box-shadow: 3px 3px 0px 0px #059669;
-}
-.dark .nb-btn:hover {
-  box-shadow: 4px 4px 0px 0px #10B981;
-}
-.dark .nb-btn:active {
-  box-shadow: 1px 1px 0px 0px #059669;
-}
-
-.nb-chip {
-  border: 2px solid #111111;
-  box-shadow: 2px 2px 0px 0px #111111;
-  font-weight: 700;
-}
-.dark .nb-chip {
-  border-color: #10B981;
-  box-shadow: 2px 2px 0px 0px #059669;
-}
+.nb-btn:active { transform: scale(0.98); }
+.nb-chip { border: 1px solid var(--color-line); font-weight: 500; }
 
 /* Civic admin surface: matches the mobile emerald, slate, and saffron system. */
 .civic-admin {
@@ -225,98 +187,3 @@ body {
   background: #f0fdf4 !important;
 }
 
-.civic-citizen {
-  --civic-emerald: #0e6245;
-  --civic-emerald-dark: #004831;
-  --civic-mint: #f0fdf4;
-  --civic-border: #e2e8f0;
-  --civic-text: #0f172a;
-  --civic-muted: #64748b;
-  background: #f8fafc !important;
-  color: var(--civic-text) !important;
-}
-
-.civic-citizen [class*='bg-zinc-950'],
-.civic-citizen [class*='bg-zinc-900'],
-.civic-citizen [class*='bg-zinc-800'],
-.civic-citizen [class*='bg-slate-950'] {
-  background-color: #ffffff !important;
-}
-
-.civic-citizen [class*='border-zinc-'],
-.civic-citizen [class*='border-slate-'] {
-  border-color: var(--civic-border) !important;
-}
-
-.civic-citizen [class*='text-zinc-100'],
-.civic-citizen [class*='text-zinc-200'],
-.civic-citizen [class*='text-slate-100'] {
-  color: var(--civic-text) !important;
-}
-
-.civic-citizen [class*='text-zinc-300'],
-.civic-citizen [class*='text-zinc-400'],
-.civic-citizen [class*='text-slate-300'],
-.civic-citizen [class*='text-slate-400'] {
-  color: #475569 !important;
-}
-
-.civic-citizen [class*='text-zinc-500'],
-.civic-citizen [class*='text-slate-500'] {
-  color: var(--civic-muted) !important;
-}
-
-.civic-citizen [class*='bg-blue-600'] {
-  background-color: var(--civic-emerald) !important;
-}
-
-.civic-citizen [class*='text-blue-'] {
-  color: var(--civic-emerald) !important;
-}
-
-.civic-citizen [class*='hover\\:bg-blue-500']:hover {
-  background-color: var(--civic-emerald-dark) !important;
-}
-
-/* Dark mode sovereign overrides for civic-citizen and universal surfaces */
-.dark .civic-citizen,
-.dark .civic-admin {
-  --civic-canvas: #070e0a;
-  --civic-surface: #0c1812;
-  --civic-border: #1a3326;
-  --civic-text: #f8fafc;
-  --civic-muted: #94a3b8;
-  background-color: var(--civic-canvas) !important;
-  color: var(--civic-text) !important;
-}
-
-.dark .civic-citizen [class*='bg-white'],
-.dark .civic-admin [class*='bg-white'] {
-  background-color: #0c1812 !important;
-}
-
-.dark .civic-citizen [class*='bg-[#F8FAFC]'],
-.dark .civic-admin [class*='bg-[#F8FAFC]'] {
-  background-color: #070e0a !important;
-}
-
-.dark .civic-citizen [class*='border-slate-200'],
-.dark .civic-admin [class*='border-slate-200'] {
-  border-color: #1a3326 !important;
-}
-
-.dark .civic-citizen input,
-.dark .civic-citizen select,
-.dark .civic-citizen textarea,
-.dark .civic-admin input,
-.dark .civic-admin select,
-.dark .civic-admin textarea {
-  background: #0c1812 !important;
-  border-color: #1a3326 !important;
-  color: #f8fafc !important;
-}
-
-.dark .civic-citizen input::placeholder,
-.dark .civic-admin input::placeholder {
-  color: #64748b !important;
-}

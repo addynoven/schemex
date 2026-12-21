@@ -2,13 +2,11 @@
 
 import React, { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { Menu, X, Search, Bell, User as UserIcon } from 'lucide-react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { Menu, Search, MapPin } from 'lucide-react'
 import { AppSidebar } from './AppSidebar'
 import { getCitizenUser, saveCitizenUser } from '@/lib/session'
 import { citizenGetMe } from '@/lib/api'
-import { ThemeToggle } from '@/core'
-import { NbInput, NbButton } from '@/core/design-system/Neubrutalist'
 
 interface AppLayoutProps {
   children: React.ReactNode
@@ -17,194 +15,151 @@ interface AppLayoutProps {
   onNewSession?: () => void
 }
 
-function TopbarSearchBar() {
+function TopbarSearch() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [searchQuery, setSearchQuery] = useState('')
+  const [q, setQ] = useState('')
 
   useEffect(() => {
-    const q = searchParams?.get('q') || searchParams?.get('search') || ''
-    if (q) {
-      setSearchQuery(q)
-    }
+    const v = searchParams?.get('q') || searchParams?.get('search') || ''
+    if (v) setQ(v)
   }, [searchParams])
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (searchQuery.trim()) {
-      router.push(`/schemes?q=${encodeURIComponent(searchQuery.trim())}`)
-    }
-  }
-
   return (
-    <form onSubmit={handleSearchSubmit} className="relative w-full flex items-center">
-      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-700 dark:text-emerald-400 pointer-events-none z-10" />
-      <NbInput
-        type="text"
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        placeholder="Search schemes by ministry, state, or benefit keywords..."
-        className="pl-10"
+    <form
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (q.trim()) router.push(`/schemes?q=${encodeURIComponent(q.trim())}`)
+      }}
+      className="relative w-full max-w-md"
+    >
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-3 pointer-events-none" />
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Search schemes by name, ministry or benefit"
+        aria-label="Search schemes"
+        className="w-full h-9 rounded-[10px] bg-surface border border-line pl-9 pr-3 text-[13.5px] text-ink placeholder:text-ink-3 outline-none focus:border-ink/20 focus:ring-4 focus:ring-marigold/15 transition-[border-color,box-shadow]"
       />
     </form>
   )
 }
 
-export function AppLayout({
-  children,
-  currentSessionId,
-  onSelectSession,
-  onNewSession,
-}: AppLayoutProps) {
+/** Pages anyone can use without signing in (kept in step with src/middleware.ts). */
+const PUBLIC_PATHS = ['/schemes', '/check', '/results', '/support']
+const isPublicPath = (path: string) => PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + '/'))
+
+export function AppLayout({ children, currentSessionId, onSelectSession, onNewSession }: AppLayoutProps) {
   const router = useRouter()
-  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  const pathname = usePathname()
+  const [signedOut, setSignedOut] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const [avatarError, setAvatarError] = useState(false)
   const [user, setUser] = useState<any>(null)
+  const [schemeCount, setSchemeCount] = useState<number | null>(null)
 
   useEffect(() => {
-    setMounted(true)
     const local = getCitizenUser()
-    if (local) {
-      setUser(local)
-    }
-
+    if (local) setUser(local)
     citizenGetMe()
       .then((data) => {
         setUser(data)
         saveCitizenUser(data)
       })
       .catch(() => {
-        if (!local && typeof window !== 'undefined') {
-          router.push('/login')
-        }
+        if (local) return
+        if (isPublicPath(pathname)) setSignedOut(true)
+        else router.push('/login')
       })
-  }, [router])
+    fetch('/api/stats')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d?.counts?.schemes && setSchemeCount(d.counts.schemes))
+      .catch(() => {})
+  }, [router, pathname])
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDrawerOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [drawerOpen])
 
   const userName =
-    user?.profile?.full_name ||
-    user?.full_name ||
-    user?.displayName ||
-    (user?.email ? user.email.split('@')[0] : 'Citizen')
+    user?.profile?.full_name || user?.full_name || user?.displayName || (user?.email ? user.email.split('@')[0] : 'Citizen')
+  const userAvatar = user?.avatar_url || user?.photoURL || user?.profile?.avatar_url || undefined
+  const state: string | undefined = user?.profile?.state || undefined
 
-  const userAvatar =
-    user?.avatar_url ||
-    user?.photoURL ||
-    user?.profile?.avatar_url ||
-    undefined
-
-  const citizenUid = user?.citizen_uid || ''
+  const sidebarProps = { currentSessionId, onSelectSession, onNewSession, profile: user?.profile ?? null, schemeCount, signedOut }
 
   return (
-    <div className="flex h-screen bg-transparent text-slate-900 dark:text-slate-100 overflow-hidden font-sans">
-      {/* Desktop Persistent Sidebar */}
-      <div className="hidden lg:block h-full shrink-0">
-        <AppSidebar
-          currentSessionId={currentSessionId}
-          onSelectSession={onSelectSession}
-          onNewSession={onNewSession}
-        />
+    <div className="flex h-dvh bg-deep-3 p-2.5 gap-2.5 overflow-hidden">
+      <div className="hidden lg:flex h-full shrink-0">
+        <AppSidebar {...sidebarProps} />
       </div>
 
-      {/* Mobile Slide-Over Navigation Drawer */}
-      {mobileDrawerOpen && (
+      {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs transition-opacity"
-            onClick={() => setMobileDrawerOpen(false)}
-          />
-
-          {/* Drawer Content */}
-          <div className="relative z-10 w-72 h-full bg-[#FFFDF9] dark:bg-[#131F18] border-r-2 border-black dark:border-emerald-500/80 shadow-[6px_0px_0px_0px_#000000] dark:shadow-[6px_0px_0px_0px_#059669] flex flex-col animate-in slide-in-from-left duration-200">
-            <div className="absolute right-3 top-3 z-20">
-              <button
-                onClick={() => setMobileDrawerOpen(false)}
-                className="p-1.5 rounded-xl border-2 border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E] text-slate-900 dark:text-slate-100 hover:translate-x-0.5 hover:translate-y-0.5 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <AppSidebar
-              currentSessionId={currentSessionId}
-              onSelectSession={onSelectSession}
-              onNewSession={onNewSession}
-              onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
-            />
+          <div className="fixed inset-0 bg-deep-3/60 backdrop-blur-[2px]" onClick={() => setDrawerOpen(false)} />
+          <div className="relative z-10 h-full p-2.5 animate-in slide-in-from-left duration-200">
+            <AppSidebar {...sidebarProps} onCloseMobileDrawer={() => setDrawerOpen(false)} />
           </div>
         </div>
       )}
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-transparent">
-        {/* Global Top Header (Neubrutal Window Bar) */}
-        <header className="h-16 bg-[#FFFDF9] dark:bg-[#131F18] border-b-2 border-black dark:border-emerald-500/80 px-4 sm:px-6 flex items-center justify-between shrink-0 z-40 transition-colors">
-
-          <div className="flex items-center gap-4 flex-1 max-w-xl">
-            {/* Mobile Sidebar Toggle */}
+      <div className="relative flex-1 flex flex-col min-w-0 bg-paper rounded-2xl overflow-hidden">
+        <header className="flex items-center justify-between gap-3 px-3 sm:px-[18px] py-3 shrink-0 relative z-10">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <button
-              onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden p-1.5 border-2 border-black dark:border-emerald-500 bg-[#F4EFEA] dark:bg-[#0B120E] text-slate-900 dark:text-slate-100 rounded-xl cursor-pointer shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] shrink-0"
-              title="Open Navigation Menu"
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="lg:hidden h-9 w-9 grid place-items-center rounded-[9px] bg-surface border border-line text-ink-2 shrink-0"
+              aria-label="Open menu"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" />
             </button>
-
-            {/* Global Search Bar */}
-            <Suspense fallback={
-              <div className="w-full h-10 bg-slate-200 dark:bg-emerald-950/40 rounded-xl animate-pulse" />
-            }>
-              <TopbarSearchBar />
+            <Link
+              href="/profile"
+              className="hidden sm:inline-flex items-center gap-2 text-[15px] font-medium px-2.5 py-1.5 rounded-[9px] hover:bg-ink/5 transition-colors shrink-0"
+              title="Your state decides which state schemes you see"
+            >
+              <MapPin className="h-4 w-4 text-earth" />
+              {state || 'Set your state'}
+              <small className="font-mono text-[11px] text-ink-3 font-normal">+ central</small>
+            </Link>
+            <Suspense fallback={<div className="h-9 w-full max-w-md rounded-[10px] bg-paper-2 animate-pulse" />}>
+              <TopbarSearch />
             </Suspense>
           </div>
 
-          {/* Right Header Actions */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 pl-4">
-
-            {/* Theme Switcher Toggle */}
-            <ThemeToggle />
-
-            {/* Notifications Bell */}
-            <NbButton
-              type="button"
-              nbVariant="outline"
-              size="icon"
-              className="relative shrink-0"
-              title="Notifications"
+          {signedOut ? (
+            <Link
+              href={`/login?from=${encodeURIComponent(pathname)}`}
+              className="shrink-0 bg-ink text-paper px-3.5 py-[7px] rounded-md text-[13px] hover:bg-[#111613] active:scale-[0.97] transition"
             >
-              <Bell className="h-4.5 w-4.5" />
-              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 border border-black" />
-            </NbButton>
-
-            {/* Divider */}
-            <div className="h-8 w-0.5 bg-black dark:bg-emerald-500/80 hidden sm:block" />
-
-            {/* User Profile Block */}
-            <Link href="/profile" className="flex items-center gap-3 pl-1 sm:pl-2 group hover:opacity-90 transition-opacity">
-              <div className="hidden sm:flex flex-col text-right">
-                <span className="text-[13px] font-black text-slate-900 dark:text-slate-100">{userName}</span>
-                <span className="text-[10px] font-mono font-bold text-slate-600 dark:text-emerald-400">{citizenUid}</span>
-              </div>
-
+              Sign in
+            </Link>
+          ) : (
+            <Link href="/profile" className="flex items-center gap-2.5 shrink-0 group" aria-label="Your profile">
+              <span className="hidden md:block text-[13px] text-ink-2 group-hover:text-ink transition-colors">{userName}</span>
               {userAvatar && !avatarError ? (
                 <img
                   src={userAvatar}
-                  alt="Profile"
+                  alt=""
                   onError={() => setAvatarError(true)}
-                  className="h-9 w-9 rounded-xl object-cover border-2 border-black dark:border-emerald-500 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] shrink-0"
+                  className="h-8 w-8 rounded-[9px] object-cover"
                 />
               ) : (
-                <div className="h-9 w-9 rounded-xl bg-emerald-400 dark:bg-emerald-900 border-2 border-black dark:border-emerald-400 shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#059669] flex items-center justify-center text-black dark:text-emerald-100 font-black text-xs shrink-0 uppercase">
-                  {userName ? userName.charAt(0) : <UserIcon className="h-4 w-4 text-black dark:text-white" />}
-                </div>
+                <span className="h-8 w-8 rounded-[9px] bg-marigold text-white grid place-items-center text-[13px] font-semibold uppercase">
+                  {userName.charAt(0)}
+                </span>
               )}
             </Link>
-          </div>
+          )}
         </header>
 
-        {/* Page Body View */}
-        <main className="flex-1 overflow-y-auto relative bg-transparent">{children}</main>
+        <main className="flex-1 overflow-y-auto relative">{children}</main>
       </div>
     </div>
   )

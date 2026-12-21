@@ -25,7 +25,7 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        'flex flex-1 items-center justify-between p-4 sm:p-5 text-sm font-bold text-slate-900 hover:text-[#0E6245] transition-all cursor-pointer [&[data-state=open]>svg]:rotate-180',
+        'flex flex-1 items-center justify-between p-4 sm:p-5 text-sm font-bold text-slate-900 hover:text-forest transition-all cursor-pointer [&[data-state=open]>svg]:rotate-180',
         className
       )}
       {...props}

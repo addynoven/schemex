@@ -200,58 +200,58 @@ export function CheckScreen() {
           <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {/* Step 1 */}
             <div
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-black text-xs border-2 border-black transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs border border-line transition-all ${
                 currentStep >= 1
                   ? currentStep > 1
-                    ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[2px_2px_0px_#000]"
-                    : "bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white shadow-[2px_2px_0px_#000]"
-                  : "bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50 border-black/20"
+                    ? "bg-marigold  text-ink "
+                    : "bg-surface  text-ink  "
+                  : "bg-ink/5  text-ink  border-line"
               }`}
             >
               {currentStep > 1 ? (
                 <CheckCircle2 className="h-3.5 w-3.5" />
               ) : (
                 <span
-                  className={`h-2 w-2 rounded-full ${currentStep === 1 ? "bg-emerald-500 animate-ping" : "bg-black/30"}`}
+                  className={`h-2 w-2 rounded-full ${currentStep === 1 ? "bg-marigold animate-ping" : "bg-ink/30"}`}
                 />
               )}
               <span>1. Demographics</span>
             </div>
 
-            <ChevronRight className="text-black/40 dark:text-white/40 h-4 w-4 hidden sm:inline" />
+            <ChevronRight className="text-ink h-4 w-4 hidden sm:inline" />
 
             {/* Step 2 */}
             <div
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-black text-xs border-2 border-black transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs border border-line transition-all ${
                 currentStep >= 2
                   ? currentStep > 2
-                    ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[2px_2px_0px_#000]"
-                    : "bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white shadow-[2px_2px_0px_#000]"
-                  : "bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50 border-black/20"
+                    ? "bg-marigold  text-ink "
+                    : "bg-surface  text-ink  "
+                  : "bg-ink/5  text-ink  border-line"
               }`}
             >
               {currentStep > 2 ? (
                 <CheckCircle2 className="h-3.5 w-3.5" />
               ) : (
                 <span
-                  className={`h-2 w-2 rounded-full ${currentStep === 2 ? "bg-emerald-500 animate-ping" : "bg-black/30"}`}
+                  className={`h-2 w-2 rounded-full ${currentStep === 2 ? "bg-marigold animate-ping" : "bg-ink/30"}`}
                 />
               )}
               <span>2. Economic Profile</span>
             </div>
 
-            <ChevronRight className="text-black/40 dark:text-white/40 h-4 w-4 hidden sm:inline" />
+            <ChevronRight className="text-ink h-4 w-4 hidden sm:inline" />
 
             {/* Step 3 */}
             <div
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-black text-xs border-2 border-black transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl font-semibold text-xs border border-line transition-all ${
                 currentStep >= 3
-                  ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[2px_2px_0px_#000]"
-                  : "bg-black/5 dark:bg-white/5 text-black/50 dark:text-white/50 border-black/20"
+                  ? "bg-marigold  text-ink "
+                  : "bg-ink/5  text-ink  border-line"
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${currentStep === 3 ? "bg-emerald-500 animate-ping" : "bg-black/30"}`}
+                className={`h-2 w-2 rounded-full ${currentStep === 3 ? "bg-marigold animate-ping" : "bg-ink/30"}`}
               />
               <span>3. Assets & Criteria</span>
             </div>
@@ -262,7 +262,7 @@ export function CheckScreen() {
             nbVariant="outline"
             className="gap-1.5 font-mono text-[11px] self-start md:self-auto"
           >
-            <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <Sparkles className="h-3.5 w-3.5 text-forest" />
             <span>
               Step {currentStep} of 3 • {Math.round((currentStep / 3) * 100)}%
             </span>
@@ -270,25 +270,25 @@ export function CheckScreen() {
         </div>
 
         {/* Linear Gauge */}
-        <div className="w-full h-3 bg-[#F4EFEA] dark:bg-[#0B120E] rounded-full overflow-hidden p-0.5 border-2 border-black dark:border-emerald-500/40 shadow-[2px_2px_0px_#000]">
+        <div className="w-full h-3 bg-paper-2 rounded-full overflow-hidden p-0.5 border border-line">
           <div
-            className="h-full bg-emerald-400 dark:bg-emerald-500 rounded-full transition-all duration-500"
+            className="h-full bg-marigold rounded-full transition-all duration-500"
             style={{ width: `${(currentStep / 3) * 100}%` }}
           />
         </div>
 
         {/* Micro metadata breadcrumbs */}
-        <div className="mt-4 pt-4 flex flex-wrap items-center justify-between text-black/60 dark:text-white/60 text-[11px] gap-2 border-t-2 border-black/10 dark:border-white/10 font-bold">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F4EFEA] dark:bg-[#0B120E] border border-black/30 dark:border-white/20">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+        <div className="mt-4 pt-4 flex flex-wrap items-center justify-between text-ink text-[11px] gap-2 border-t border-line font-bold">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-paper-2 border border-line">
+            <ShieldCheck className="h-3.5 w-3.5 text-forest" />
             <span>Citizen Eligibility Evaluation Engine</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-black/50 dark:text-white/50">
+            <span className="font-mono text-ink">
               DBT Rules Engine v2.4
             </span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-emerald-600 dark:text-emerald-400">
+            <span className="w-2 h-2 rounded-full bg-marigold" />
+            <span className="text-forest">
               Live Matching
             </span>
           </div>
@@ -304,7 +304,7 @@ export function CheckScreen() {
           {renderProgressTracker()}
 
           {error && (
-            <div className="my-4 p-4 rounded-xl bg-rose-100 dark:bg-rose-950/40 border-2 border-black dark:border-rose-500 text-black dark:text-white text-xs font-black flex items-center gap-2 shadow-[2px_2px_0px_#000]">
+            <div className="my-4 p-4 rounded-xl bg-sari/10 border border-line text-ink text-xs font-semibold flex items-center gap-2">
               <span>⚠️ {error}</span>
             </div>
           )}
@@ -318,14 +318,14 @@ export function CheckScreen() {
                 <div className="space-y-2 mb-2">
                   <div className="flex items-center gap-2 mb-3">
                     <NbBadge nbVariant="emerald">Baseline Assessment</NbBadge>
-                    <span className="font-mono text-[11px] text-black/50 dark:text-white/50 font-bold">
+                    <span className="font-mono text-[11px] text-ink font-bold">
                       BASE-2024-A
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                     Step 1: Demographics & Location
                   </h2>
-                  <p className="text-sm text-black/70 dark:text-white/70 max-w-2xl font-medium leading-relaxed">
+                  <p className="text-sm text-ink max-w-2xl font-medium leading-relaxed">
                     This data is used to match you against age, gender, and
                     state-specific welfare quotas.
                   </p>
@@ -334,9 +334,9 @@ export function CheckScreen() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Age Slider & Input */}
                   <div className="flex flex-col gap-3">
-                    <label className="text-xs font-black text-black dark:text-white flex items-center justify-between uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-ink flex items-center justify-between uppercase tracking-wider">
                       <span className="flex items-center gap-1.5">
-                        <User className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />{" "}
+                        <User className="h-4 w-4 text-forest" />{" "}
                         Age (Years) *
                       </span>
                       <NbBadge
@@ -346,7 +346,7 @@ export function CheckScreen() {
                         {formData.age} yrs
                       </NbBadge>
                     </label>
-                    <div className="flex items-center gap-4 bg-[#F4EFEA] dark:bg-[#0B120E] p-4 rounded-xl border-2 border-black dark:border-emerald-500/40 shadow-[2px_2px_0px_#000]">
+                    <div className="flex items-center gap-4 bg-paper-2 p-4 rounded-xl border border-line">
                       <input
                         type="range"
                         min="1"
@@ -358,7 +358,7 @@ export function CheckScreen() {
                             age: Number(e.target.value),
                           })
                         }
-                        className="w-full accent-emerald-500 cursor-pointer"
+                        className="w-full accent-forest cursor-pointer"
                       />
                       <input
                         type="number"
@@ -371,14 +371,14 @@ export function CheckScreen() {
                             age: Number(e.target.value),
                           })
                         }
-                        className="w-16 px-2.5 py-2 rounded-lg bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500 text-sm text-center text-black dark:text-white font-black focus:outline-none shadow-[2px_2px_0px_#000]"
+                        className="w-16 px-2.5 py-2 rounded-lg bg-surface border border-line text-sm text-center text-ink font-semibold focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Gender Pills */}
                   <div className="flex flex-col gap-3">
-                    <label className="text-xs font-black text-black dark:text-white uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-ink uppercase tracking-wider">
                       Gender Identity *
                     </label>
                     <div className="grid grid-cols-3 gap-3">
@@ -397,10 +397,10 @@ export function CheckScreen() {
                             onClick={() =>
                               setFormData({ ...formData, gender: g.id })
                             }
-                            className={`py-3.5 px-2 rounded-xl text-xs font-black border-2 border-black transition-all cursor-pointer ${
+                            className={`py-3.5 px-2 rounded-xl text-xs font-semibold border border-line transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[3px_3px_0px_#000] translate-x-[-1px] translate-y-[-1px]"
-                                : "bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white shadow-[2px_2px_0px_#000] hover:bg-[#FFFDF9]"
+                                ? "bg-marigold  text-ink   "
+                                : "bg-paper-2  text-ink   hover:bg-surface"
                             }`}
                           >
                             {g.label}
@@ -412,9 +412,9 @@ export function CheckScreen() {
 
                   {/* State Selection */}
                   <div className="flex flex-col gap-3">
-                    <label className="text-xs font-black text-black dark:text-white flex items-center justify-between uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-ink flex items-center justify-between uppercase tracking-wider">
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />{" "}
+                        <MapPin className="h-4 w-4 text-forest" />{" "}
                         State / Union Territory *
                       </span>
                     </label>
@@ -424,11 +424,11 @@ export function CheckScreen() {
                         onChange={(e) =>
                           setFormData({ ...formData, state: e.target.value })
                         }
-                        className="w-full px-4 py-3.5 rounded-xl bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500 text-xs font-black text-black dark:text-white focus:outline-none transition-all appearance-none cursor-pointer shadow-[2px_2px_0px_#000]"
+                        className="w-full px-4 py-3.5 rounded-xl bg-surface border border-line text-xs font-semibold text-ink focus:outline-none transition-all appearance-none cursor-pointer"
                       >
                         <optgroup
                           label="🏛️ 28 Indian States"
-                          className="bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white font-bold"
+                          className="bg-surface text-ink font-bold"
                         >
                           {ALL_36_INDIAN_STATES_AND_UTS.filter(
                             (s) => s.type === "State",
@@ -440,7 +440,7 @@ export function CheckScreen() {
                         </optgroup>
                         <optgroup
                           label="🇮🇳 8 Union Territories"
-                          className="bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white font-bold"
+                          className="bg-surface text-ink font-bold"
                         >
                           {ALL_36_INDIAN_STATES_AND_UTS.filter(
                             (s) => s.type === "UT",
@@ -451,15 +451,15 @@ export function CheckScreen() {
                           ))}
                         </optgroup>
                       </select>
-                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-black dark:text-white pointer-events-none" />
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink pointer-events-none" />
                     </div>
                   </div>
 
                   {/* District Selection */}
                   <div className="flex flex-col gap-3">
-                    <label className="text-xs font-black text-black dark:text-white uppercase tracking-wider">
+                    <label className="text-xs font-semibold text-ink uppercase tracking-wider">
                       District Name{" "}
-                      <span className="text-black/50 dark:text-white/50 font-normal lowercase">
+                      <span className="text-ink font-normal lowercase">
                         (Optional)
                       </span>
                     </label>
@@ -476,8 +476,8 @@ export function CheckScreen() {
                 </div>
 
                 {/* Quick Select Popular States */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2 border-t-2 border-black/10 dark:border-white/10">
-                  <span className="text-[11px] font-black text-black/60 dark:text-white/60 uppercase tracking-wider shrink-0 mr-2">
+                <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2 border-t border-line">
+                  <span className="text-[11px] font-semibold text-ink uppercase tracking-wider shrink-0 mr-2">
                     Quick Select:
                   </span>
                   {POPULAR_STATES.map((st) => {
@@ -487,10 +487,10 @@ export function CheckScreen() {
                         type="button"
                         key={st}
                         onClick={() => setFormData({ ...formData, state: st })}
-                        className={`px-3 py-1 rounded-lg text-xs font-black border-2 border-black whitespace-nowrap transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-lg text-xs font-semibold border border-line whitespace-nowrap transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-emerald-400 text-black shadow-[2px_2px_0px_#000]"
-                            : "bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white shadow-[1px_1px_0px_#000] hover:bg-[#FFFDF9]"
+                            ? "bg-marigold text-ink "
+                            : "bg-paper-2  text-ink   hover:bg-surface"
                         }`}
                       >
                         {st}
@@ -500,7 +500,7 @@ export function CheckScreen() {
                 </div>
 
                 {/* Next Button Container */}
-                <div className="pt-6 border-t-2 border-black/10 dark:border-white/10 flex justify-end">
+                <div className="pt-6 border-t border-line flex justify-end">
                   <NbButton
                     type="button"
                     nbVariant="primary"
@@ -523,14 +523,14 @@ export function CheckScreen() {
                     <NbBadge nbVariant="emerald">
                       Social Sector Assessment
                     </NbBadge>
-                    <span className="font-mono text-[11px] text-black/50 dark:text-white/50 font-bold">
+                    <span className="font-mono text-[11px] text-ink font-bold">
                       SEC-2024-C
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                     Step 2: Economic Profile & Household Structure
                   </h2>
-                  <p className="text-sm text-black/70 dark:text-white/70 max-w-2xl font-medium leading-relaxed">
+                  <p className="text-sm text-ink max-w-2xl font-medium leading-relaxed">
                     This data calibrates targeted subsidy thresholds, income
                     ceilings, and social welfare brackets under central DBT
                     schemes.
@@ -541,8 +541,8 @@ export function CheckScreen() {
                   {/* Occupation Grid (Bento Style) */}
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-black text-black dark:text-white flex items-center gap-2 uppercase tracking-wider">
-                        <Briefcase className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />{" "}
+                      <label className="text-sm font-semibold text-ink flex items-center gap-2 uppercase tracking-wider">
+                        <Briefcase className="h-5 w-5 text-forest" />{" "}
                         Primary Household Occupation
                       </label>
                     </div>
@@ -557,27 +557,27 @@ export function CheckScreen() {
                             onClick={() =>
                               setFormData({ ...formData, occupation: occ.id })
                             }
-                            className={`text-left relative p-4 rounded-xl transition-all duration-150 flex flex-col justify-between h-36 cursor-pointer border-2 border-black ${
+                            className={`text-left relative p-4 rounded-xl transition-all duration-150 flex flex-col justify-between h-36 cursor-pointer border border-line ${
                               isSelected
-                                ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[3px_3px_0px_#000] translate-x-[-1px] translate-y-[-1px]"
-                                : "bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white shadow-[2px_2px_0px_#000] hover:bg-[#F4EFEA]"
+                                ? "bg-marigold  text-ink   "
+                                : "bg-surface  text-ink   hover:bg-paper-2"
                             }`}
                           >
                             <div className="flex items-start justify-between w-full">
-                              <div className="w-10 h-10 rounded-lg bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black flex items-center justify-center text-xl shadow-[1px_1px_0px_#000]">
+                              <div className="w-10 h-10 rounded-lg bg-paper-2 border border-line flex items-center justify-center text-xl">
                                 {occ.icon}
                               </div>
                               {isSelected && (
-                                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-black text-white shadow-xs">
+                                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-ink text-white shadow-xs">
                                   <Check className="h-3.5 w-3.5" />
                                 </span>
                               )}
                             </div>
                             <div className="mt-2">
-                              <p className="text-xs font-black leading-snug">
+                              <p className="text-xs font-semibold leading-snug">
                                 {occ.label}
                               </p>
-                              <p className="text-[10px] font-bold text-black/60 dark:text-white/60 mt-0.5">
+                              <p className="text-[10px] font-bold text-ink mt-0.5">
                                 {occ.desc}
                               </p>
                             </div>
@@ -590,7 +590,7 @@ export function CheckScreen() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Social Category */}
                     <div className="flex flex-col gap-4">
-                      <label className="text-xs font-black text-black dark:text-white uppercase tracking-wider">
+                      <label className="text-xs font-semibold text-ink uppercase tracking-wider">
                         Social Category / Quota
                       </label>
                       <div className="flex flex-col gap-2.5">
@@ -606,15 +606,15 @@ export function CheckScreen() {
                                   caste_category: c.id,
                                 })
                               }
-                              className={`px-4 py-3 rounded-xl text-xs font-black border-2 border-black transition-all cursor-pointer text-left flex items-center justify-between ${
+                              className={`px-4 py-3 rounded-xl text-xs font-semibold border border-line transition-all cursor-pointer text-left flex items-center justify-between ${
                                 isSelected
-                                  ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[3px_3px_0px_#000] translate-x-[-1px] translate-y-[-1px]"
-                                  : "bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white shadow-[2px_2px_0px_#000] hover:bg-[#F4EFEA]"
+                                  ? "bg-marigold  text-ink   "
+                                  : "bg-surface  text-ink   hover:bg-paper-2"
                               }`}
                             >
                               <span>{c.label}</span>
                               {isSelected && (
-                                <CheckCircle2 className="h-4 w-4 text-black" />
+                                <CheckCircle2 className="h-4 w-4 text-ink" />
                               )}
                             </button>
                           );
@@ -625,14 +625,14 @@ export function CheckScreen() {
                     {/* Annual Income */}
                     <div className="flex flex-col gap-4">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-black text-black dark:text-white flex items-center gap-1.5 uppercase tracking-wider">
-                          <IndianRupee className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />{" "}
+                        <label className="text-xs font-semibold text-ink flex items-center gap-1.5 uppercase tracking-wider">
+                          <IndianRupee className="h-4 w-4 text-forest" />{" "}
                           Annual Household Income
                         </label>
                       </div>
 
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-black text-black/60 dark:text-white/60">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-ink">
                           ₹
                         </span>
                         <input
@@ -646,7 +646,7 @@ export function CheckScreen() {
                               annual_income: Number(e.target.value),
                             })
                           }
-                          className="w-full h-12 pl-10 pr-4 bg-[#FFFDF9] dark:bg-[#131F18] rounded-xl border-2 border-black dark:border-emerald-500 text-lg font-black text-black dark:text-white focus:outline-none shadow-[2px_2px_0px_#000]"
+                          className="w-full h-12 pl-10 pr-4 bg-surface rounded-xl border border-line text-lg font-semibold text-ink focus:outline-none"
                         />
                       </div>
 
@@ -664,10 +664,10 @@ export function CheckScreen() {
                                   annual_income: preset.value,
                                 })
                               }
-                              className={`px-3 py-1.5 rounded-lg text-xs font-black border-2 border-black transition-all cursor-pointer ${
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border border-line transition-all cursor-pointer ${
                                 isSelected
-                                  ? "bg-emerald-400 text-black shadow-[2px_2px_0px_#000]"
-                                  : "bg-[#F4EFEA] dark:bg-[#0B120E] text-black dark:text-white shadow-[1px_1px_0px_#000] hover:bg-[#FFFDF9]"
+                                  ? "bg-marigold text-ink "
+                                  : "bg-paper-2  text-ink   hover:bg-surface"
                               }`}
                             >
                               {preset.label}
@@ -680,7 +680,7 @@ export function CheckScreen() {
                 </div>
 
                 {/* Prev / Next Buttons */}
-                <div className="flex items-center justify-between gap-4 pt-6 border-t-2 border-black/10 dark:border-white/10">
+                <div className="flex items-center justify-between gap-4 pt-6 border-t border-line">
                   <NbButton
                     type="button"
                     nbVariant="outline"
@@ -713,14 +713,14 @@ export function CheckScreen() {
                     <NbBadge nbVariant="emerald">
                       Statutory Validations
                     </NbBadge>
-                    <span className="font-mono text-[11px] text-black/50 dark:text-white/50 font-bold">
+                    <span className="font-mono text-[11px] text-ink font-bold">
                       VAL-2024-Z
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
                     Step 3: Assets & Specific Criteria
                   </h2>
-                  <p className="text-sm text-black/70 dark:text-white/70 max-w-2xl font-medium leading-relaxed">
+                  <p className="text-sm text-ink max-w-2xl font-medium leading-relaxed">
                     Final attributes required to definitively cross-reference
                     eligibility across all cataloged initiatives.
                   </p>
@@ -729,14 +729,14 @@ export function CheckScreen() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Land Ownership */}
                   <div
-                    className={`p-5 rounded-xl border-2 border-black transition-all shadow-[2px_2px_0px_#000] ${formData.has_land ? "bg-emerald-100 dark:bg-emerald-950/40" : "bg-[#F4EFEA] dark:bg-[#0B120E]"}`}
+                    className={`p-5 rounded-xl border border-line transition-all  ${formData.has_land ? "bg-leaf/10 " : "bg-paper-2 "}`}
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-xs font-black text-black dark:text-white block mb-1">
+                        <span className="text-xs font-semibold text-ink block mb-1">
                           Agricultural Land Ownership
                         </span>
-                        <span className="text-[11px] text-black/60 dark:text-white/60 font-medium">
+                        <span className="text-[11px] text-ink font-medium">
                           Do you own cultivable agricultural land? (PM-Kisan, KCC)
                         </span>
                       </div>
@@ -749,15 +749,15 @@ export function CheckScreen() {
                             has_land: !formData.has_land,
                           })
                         }
-                        className={`w-12 h-7 rounded-full border-2 border-black transition-colors p-0.5 cursor-pointer flex items-center shadow-[1px_1px_0px_#000] ${
+                        className={`w-12 h-7 rounded-full border border-line transition-colors p-0.5 cursor-pointer flex items-center  ${
                           formData.has_land
-                            ? "bg-emerald-400 justify-end"
-                            : "bg-black/20 justify-start"
+                            ? "bg-marigold justify-end"
+                            : "bg-ink/20 justify-start"
                         }`}
                       >
-                        <span className="h-5 w-5 rounded-full bg-white border border-black shadow-xs flex items-center justify-center">
+                        <span className="h-5 w-5 rounded-full bg-surface border border-line shadow-xs flex items-center justify-center">
                           {formData.has_land && (
-                            <Check className="h-3 w-3 text-black" />
+                            <Check className="h-3 w-3 text-ink" />
                           )}
                         </span>
                       </button>
@@ -766,14 +766,14 @@ export function CheckScreen() {
 
                   {/* Disability PwD Status */}
                   <div
-                    className={`p-5 rounded-xl border-2 border-black transition-all shadow-[2px_2px_0px_#000] ${formData.is_differently_abled ? "bg-amber-100 dark:bg-amber-950/40" : "bg-[#F4EFEA] dark:bg-[#0B120E]"}`}
+                    className={`p-5 rounded-xl border border-line transition-all  ${formData.is_differently_abled ? "bg-mustard/15 " : "bg-paper-2 "}`}
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-xs font-black text-black dark:text-white block mb-1">
+                        <span className="text-xs font-semibold text-ink block mb-1">
                           Person with Disability (Divyangjan)
                         </span>
-                        <span className="text-[11px] text-black/60 dark:text-white/60 font-medium">
+                        <span className="text-[11px] text-ink font-medium">
                           Do you hold a UDID card or 40%+ disability certificate?
                         </span>
                       </div>
@@ -787,15 +787,15 @@ export function CheckScreen() {
                               !formData.is_differently_abled,
                           })
                         }
-                        className={`w-12 h-7 rounded-full border-2 border-black transition-colors p-0.5 cursor-pointer flex items-center shadow-[1px_1px_0px_#000] ${
+                        className={`w-12 h-7 rounded-full border border-line transition-colors p-0.5 cursor-pointer flex items-center  ${
                           formData.is_differently_abled
-                            ? "bg-amber-400 justify-end"
-                            : "bg-black/20 justify-start"
+                            ? "bg-mustard/40 justify-end"
+                            : "bg-ink/20 justify-start"
                         }`}
                       >
-                        <span className="h-5 w-5 rounded-full bg-white border border-black shadow-xs flex items-center justify-center">
+                        <span className="h-5 w-5 rounded-full bg-surface border border-line shadow-xs flex items-center justify-center">
                           {formData.is_differently_abled && (
-                            <Check className="h-3 w-3 text-black" />
+                            <Check className="h-3 w-3 text-ink" />
                           )}
                         </span>
                       </button>
@@ -803,8 +803,8 @@ export function CheckScreen() {
                   </div>
 
                   {/* Marital Status */}
-                  <div className="p-5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 space-y-2 shadow-[2px_2px_0px_#000]">
-                    <label className="text-xs font-black uppercase tracking-wider text-black dark:text-white">
+                  <div className="p-5 rounded-xl bg-paper-2 border border-line space-y-2">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink">
                       Marital Status
                     </label>
                     <select
@@ -815,7 +815,7 @@ export function CheckScreen() {
                           marital_status: e.target.value,
                         })
                       }
-                      className="w-full px-4 py-2.5 rounded-lg bg-[#FFFDF9] dark:bg-[#131F18] border-2 border-black dark:border-emerald-500 text-xs font-black text-black dark:text-white focus:outline-none cursor-pointer shadow-[2px_2px_0px_#000]"
+                      className="w-full px-4 py-2.5 rounded-lg bg-surface border border-line text-xs font-semibold text-ink focus:outline-none cursor-pointer"
                     >
                       <option value="Married">Married (विवाहित)</option>
                       <option value="Single">
@@ -828,8 +828,8 @@ export function CheckScreen() {
                   </div>
 
                   {/* Residence Area */}
-                  <div className="p-5 rounded-xl bg-[#F4EFEA] dark:bg-[#0B120E] border-2 border-black dark:border-emerald-500/40 space-y-2 shadow-[2px_2px_0px_#000]">
-                    <label className="text-xs font-black uppercase tracking-wider text-black dark:text-white">
+                  <div className="p-5 rounded-xl bg-paper-2 border border-line space-y-2">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-ink">
                       Residence Area Designation
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -843,10 +843,10 @@ export function CheckScreen() {
                             onClick={() =>
                               setFormData({ ...formData, residence_area: area })
                             }
-                            className={`py-2.5 px-3 rounded-lg text-xs font-black border-2 border-black transition-all cursor-pointer ${
+                            className={`py-2.5 px-3 rounded-lg text-xs font-semibold border border-line transition-all cursor-pointer ${
                               isSel
-                                ? "bg-emerald-400 dark:bg-emerald-500 text-black shadow-[2px_2px_0px_#000]"
-                                : "bg-[#FFFDF9] dark:bg-[#131F18] text-black dark:text-white shadow-[1px_1px_0px_#000] hover:bg-[#F4EFEA]"
+                                ? "bg-marigold  text-ink "
+                                : "bg-surface  text-ink   hover:bg-paper-2"
                             }`}
                           >
                             {area === "Rural"
@@ -860,7 +860,7 @@ export function CheckScreen() {
                 </div>
 
                 {/* Prev & Final Submit Button */}
-                <div className="flex items-center justify-between gap-4 pt-6 border-t-2 border-black/10 dark:border-white/10">
+                <div className="flex items-center justify-between gap-4 pt-6 border-t border-line">
                   <NbButton
                     type="button"
                     nbVariant="outline"
@@ -880,7 +880,7 @@ export function CheckScreen() {
                   >
                     {loading ? (
                       <span className="flex items-center gap-2">
-                        <span className="h-4 w-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                        <span className="h-4 w-4 border border-line border-t-transparent rounded-full animate-spin" />
                         Evaluating across cataloged schemes...
                       </span>
                     ) : (

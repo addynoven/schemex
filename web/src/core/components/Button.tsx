@@ -40,7 +40,7 @@ export function Button({
       {...props}
     >
       {isLoading ? (
-        <span className="inline-block h-4 w-4 border-2 border-white/20 border-t-white rounded-full animate-spin mr-2" />
+        <span className="inline-block h-4 w-4 border border-white/20 border-t-white rounded-full animate-spin mr-2" />
       ) : null}
       {children}
     </button>
